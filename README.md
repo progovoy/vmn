@@ -3,7 +3,7 @@
 <p align="center"><strong>git checkout for releases that span many repos.</strong></p>
 
 <p align="center">
-  Record a release once. Put the app and every repo it depends on back to exactly that state with one command.<br>
+  vmn gives an exact state of your code a name, and one command to go back to it.<br>
   No server. No database. Any language.
 </p>
 
@@ -13,10 +13,14 @@
   <a href="https://github.com/progovoy/vmn/blob/master/LICENSE.txt"><img src="https://img.shields.io/github/license/progovoy/vmn" alt="MIT license"></a>
 </p>
 
+## One version, every repo
 
-<p align="center"><img src="demo/vmn-goto.gif" alt="vmn stamp, then vmn goto restoring the app and both dependency repos" width="820"></p>
+A product often spans several repos. `vmn stamp` writes down which commit each
+one was on, inside a Git tag. `vmn goto` checks all of them out again.
 
-Production broke after last Tuesday's 2.1.0 deploy. Your product is four repos.
+<p align="center"><img src="https://raw.githubusercontent.com/progovoy/vmn/master/docs/images/vmn-stamp-goto.svg" alt="vmn stamp records the commit of three repos in one Git tag; vmn goto checks all three out again" width="820"></p>
+
+Production broke after last Tuesday's 2.1.0 deploy. Your product is three repos.
 Which commit of each one actually shipped? Without vmn, that is an afternoon of
 CI logs and container tags. With vmn:
 
@@ -28,6 +32,19 @@ vmn stores release metadata as readable YAML in annotated Git tags: the
 application revision, every dependency's revision and remote, the previous
 version, and release context. There is no vmn server and no external metadata
 database.
+
+## Uncommitted work gets a version too
+
+<p align="center"><img src="https://raw.githubusercontent.com/progovoy/vmn/master/docs/images/version-string.svg" alt="1.6.0 is a release; 1.6.0-dev.a1b2c3d.e4f5g6h names uncommitted work by last release, base commit and a hash of the changes" width="820"></p>
+
+| State | Command | Captures |
+| --- | --- | --- |
+| Release | `vmn stamp` → `vmn goto` | Committed application and dependency revisions |
+| Working | `vmn snapshot` | Release state plus local commits, tracked changes, and untracked files |
+
+## See it run
+
+<p align="center"><img src="https://raw.githubusercontent.com/progovoy/vmn/master/demo/vmn-goto.gif" alt="vmn stamp, then vmn goto restoring the app and both dependency repos" width="820"></p>
 
 > Developed continuously since 2019, vmn is used in daily production workflows
 > by teams managing multi-repository products. vmn versions its own releases.
@@ -52,13 +69,6 @@ database.
 | Release services independently | Root apps group independently versioned services under a monotonic composition version. |
 | Work without a hosted control plane | A standard Git remote is enough; internal and air-gapped Git servers are supported. |
 | Adopt without replacing build tooling | Version backends update npm, Cargo, Poetry, PEP 621, Jinja2, or regex-selected files. |
-
-A version is a handle to recorded source state, not only a string:
-
-| State | Command | Captures |
-| --- | --- | --- |
-| Release | `vmn stamp` → `vmn goto` | Committed application and dependency revisions |
-| Working | `vmn snapshot` | Release state plus local commits, tracked changes, and untracked files |
 
 > **Scope:** vmn restores recorded source revisions. It does not rebuild
 > artifacts, capture toolchains or runtime infrastructure, sign tags, or deploy

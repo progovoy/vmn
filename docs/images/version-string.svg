@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 762 120" width="762" height="120" role="img" aria-labelledby="t d">
+<title id="t">Anatomy of a vmn version</title><desc id="d">1.6.0 is a release. 1.6.0-dev.a1b2c3d.e4f5g6h is uncommitted work: the last release, the commit it is based on, and a hash of the uncommitted work.</desc>
+<style>text{font-family:"Avenir Next","Segoe UI",Helvetica,Arial,sans-serif}.m{font-family:Menlo,Consolas,"DejaVu Sans Mono",monospace}@media(prefers-color-scheme:dark){[fill="#0a6b5d"]{fill:#56c7b2}[stroke="#0a6b5d"]{stroke:#56c7b2}[fill="#b8481a"]{fill:#f0935f}[stroke="#b8481a"]{stroke:#f0935f}[fill="#17212b"]{fill:#e6edf3}[stroke="#17212b"]{stroke:#e6edf3}[fill="#5d6b78"]{fill:#9aa7b4}[stroke="#5d6b78"]{stroke:#9aa7b4}[fill="#c9d1d8"]{fill:#3d4853}[stroke="#c9d1d8"]{stroke:#3d4853}[fill="#fff"]{fill:#161c23}[stroke="#fff"]{stroke:#161c23}[fill="#eef6f4"]{fill:#14282a}[stroke="#eef6f4"]{stroke:#14282a}[fill="#fcf3ee"]{fill:#2b1e19}[stroke="#fcf3ee"]{stroke:#2b1e19}[fill="#8a97a3"]{fill:#7d8a96}[stroke="#8a97a3"]{stroke:#7d8a96}}</style>
+<defs><marker id="v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+<path d="M0 0L10 5L0 10z" fill="#0a6b5d"/></marker><marker id="x" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+<path d="M0 0L10 5L0 10z" fill="#b8481a"/></marker></defs>
+<rect x=".5" y=".5" width="761" height="119" rx="8" fill="#fff" stroke="#c9d1d8"/>
+<g transform="translate(24 24)">
+<text x="0" y="26" font-size="24" fill="#0a6b5d" class="m" text-anchor="start" font-weight="700">1.6.0</text>
+<text x="0" y="46" font-size="11" fill="#17212b" class="" text-anchor="start" font-weight="400">A release: every change committed,</text>
+<text x="0" y="60" font-size="11" fill="#17212b" class="" text-anchor="start" font-weight="400">named by <tspan class="m">vmn stamp</tspan></text>
+<text x="330" y="26" textLength="361" font-size="24" fill="#17212b" class="m" text-anchor="start" font-weight="700"><tspan fill="#0a6b5d">1.6.0</tspan><tspan fill="#5d6b78">-dev.</tspan><tspan fill="#b8481a">a1b2c3d</tspan><tspan fill="#5d6b78">.</tspan><tspan fill="#b8481a">e4f5g6h</tspan></text>
+<path d="M331.0 34v6H401.25v-6" fill="none" stroke="#0a6b5d" stroke-width="1.5"/>
+<text x="366.125" y="56" font-size="11" fill="#17212b" class="" text-anchor="middle" font-weight="400">last</text>
+<text x="366.125" y="70" font-size="11" fill="#17212b" class="" text-anchor="middle" font-weight="400">release</text>
+<path d="M475.5 34v6H574.65v-6" fill="none" stroke="#b8481a" stroke-width="1.5"/>
+<text x="525.075" y="56" font-size="11" fill="#17212b" class="" text-anchor="middle" font-weight="400">commit it</text>
+<text x="525.075" y="70" font-size="11" fill="#17212b" class="" text-anchor="middle" font-weight="400">is based on</text>
+<path d="M591.0999999999999 34v6H690.25v-6" fill="none" stroke="#b8481a" stroke-width="1.5"/>
+<text x="640.675" y="56" font-size="11" fill="#17212b" class="" text-anchor="middle" font-weight="400">hash of the</text>
+<text x="640.675" y="70" font-size="11" fill="#17212b" class="" text-anchor="middle" font-weight="400">uncommitted work</text>
+<path d="M225 22H305" stroke="#5d6b78" stroke-width="1.5" stroke-dasharray="3 3"/>
+<text x="265" y="14" font-size="11" fill="#5d6b78" class="" text-anchor="middle" font-weight="400">keep editing</text>
+</g></svg>

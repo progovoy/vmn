@@ -1,12 +1,20 @@
 # vmn-exp
 
-Local-first experiment tracking built on [vmn](../../README.md): every run is
-a snapshot of your code plus an append-only log of metrics and notes, stored
-as plain files locally or in an object store (S3, GCS, Azure).
+Local-first experiment tracking built on [vmn](../../README.md). Every run
+saves the code it ran on, uncommitted edits included, and appends its metrics
+and notes to its own log. One command puts that code back.
 
-**Storage is the source of truth; training never depends on a server.** No
-server or database is required to record or read runs, and the optional team
-server ([server.md](server.md)) keeps only a rebuildable cache.
+![Jobs write to the store, which keeps the code once and a log per run; the dashboard and CLI read it, and vmn-exp restore brings a run's code back](../images/vmn-exp-overview.svg)
+
+- **Runs of unchanged code share one copy**, so twenty trials of the same tree
+  cost almost nothing.
+- **Storage is the source of truth; training never depends on a server.** The
+  store is plain files, local or in an object store (S3, GCS, Azure). No server
+  or database is required to record or read runs, and the optional team server
+  ([server.md](server.md)) keeps only a rebuildable cache.
+- **A run's id is a vmn version**, which names its exact code:
+
+![1.6.0-dev.a1b2c3d.e4f5g6h: the last release, the commit it is based on, and a hash of the uncommitted work](../images/version-string.svg)
 
 ## Quickstart
 

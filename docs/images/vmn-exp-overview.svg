@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 762 290" width="762" height="290" role="img" aria-labelledby="t d">
+<title id="t">How vmn-exp records runs</title><desc id="d">Jobs on pods, clusters and laptops write to the store, a folder or a bucket. The store keeps the code once and one log per run. The dashboard and the CLI read it, and vmn-exp restore puts the code of a run back in your checkout.</desc>
+<style>text{font-family:"Avenir Next","Segoe UI",Helvetica,Arial,sans-serif}.m{font-family:Menlo,Consolas,"DejaVu Sans Mono",monospace}@media(prefers-color-scheme:dark){[fill="#0a6b5d"]{fill:#56c7b2}[stroke="#0a6b5d"]{stroke:#56c7b2}[fill="#b8481a"]{fill:#f0935f}[stroke="#b8481a"]{stroke:#f0935f}[fill="#17212b"]{fill:#e6edf3}[stroke="#17212b"]{stroke:#e6edf3}[fill="#5d6b78"]{fill:#9aa7b4}[stroke="#5d6b78"]{stroke:#9aa7b4}[fill="#c9d1d8"]{fill:#3d4853}[stroke="#c9d1d8"]{stroke:#3d4853}[fill="#fff"]{fill:#161c23}[stroke="#fff"]{stroke:#161c23}[fill="#eef6f4"]{fill:#14282a}[stroke="#eef6f4"]{stroke:#14282a}[fill="#fcf3ee"]{fill:#2b1e19}[stroke="#fcf3ee"]{stroke:#2b1e19}[fill="#8a97a3"]{fill:#7d8a96}[stroke="#8a97a3"]{stroke:#7d8a96}}</style>
+<defs><marker id="v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+<path d="M0 0L10 5L0 10z" fill="#0a6b5d"/></marker><marker id="x" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+<path d="M0 0L10 5L0 10z" fill="#b8481a"/></marker></defs>
+<rect x=".5" y=".5" width="761" height="289" rx="8" fill="#fff" stroke="#c9d1d8"/>
+<g transform="translate(24 24)">
+<text x="0" y="12" font-size="12" fill="#17212b" class="" text-anchor="start" font-weight="700">Jobs record</text>
+<text x="222" y="12" font-size="12" fill="#17212b" class="" text-anchor="start" font-weight="700">The store keeps</text>
+<text x="574" y="12" font-size="12" fill="#17212b" class="" text-anchor="start" font-weight="700">You read</text>
+<rect x="0" y="24" width="150" height="48" rx="6" fill="#fff" stroke="#c9d1d8" stroke-width="1.2"/>
+<text x="12" y="44" font-size="12" fill="#17212b" class="" text-anchor="start" font-weight="600">Pods without git</text>
+<text x="12" y="61" font-size="11" fill="#b8481a" class="m" text-anchor="start" font-weight="400">vmn-exp-sdk</text>
+<path d="M152 48H214" fill="none" stroke="#b8481a" stroke-width="2" stroke-dasharray="" marker-end="url(#x)"/>
+<rect x="0" y="86" width="150" height="48" rx="6" fill="#fff" stroke="#c9d1d8" stroke-width="1.2"/>
+<text x="12" y="106" font-size="12" fill="#17212b" class="" text-anchor="start" font-weight="600">Cluster</text>
+<text x="12" y="123" font-size="11" fill="#b8481a" class="m" text-anchor="start" font-weight="400">vmn-exp sweep</text>
+<path d="M152 110H214" fill="none" stroke="#b8481a" stroke-width="2" stroke-dasharray="" marker-end="url(#x)"/>
+<rect x="0" y="148" width="150" height="48" rx="6" fill="#fff" stroke="#c9d1d8" stroke-width="1.2"/>
+<text x="12" y="168" font-size="12" fill="#17212b" class="" text-anchor="start" font-weight="600">Your laptop</text>
+<text x="12" y="185" font-size="11" fill="#b8481a" class="m" text-anchor="start" font-weight="400">start_run()</text>
+<path d="M152 172H214" fill="none" stroke="#b8481a" stroke-width="2" stroke-dasharray="" marker-end="url(#x)"/>
+<rect x="222" y="24" width="282" height="172" rx="6" fill="#fcf3ee" stroke="#b8481a" stroke-width="1.6"/>
+<text x="236" y="44" font-size="11" fill="#5d6b78" class="" text-anchor="start" font-weight="400">A folder or a bucket (S3, GCS, Azure)</text>
+<rect x="236" y="82" width="96" height="76" rx="6" fill="#fff" stroke="#b8481a" stroke-width="1.2"/>
+<text x="284" y="104" font-size="12" fill="#17212b" class="" text-anchor="middle" font-weight="700">Code</text>
+<text x="284" y="122" font-size="11" fill="#5d6b78" class="" text-anchor="middle" font-weight="400">stored once</text>
+<text x="284" y="142" font-size="11" fill="#b8481a" class="m" text-anchor="middle" font-weight="700">e4f5g6h</text>
+<path d="M332 120C346 120 346 74 360 74" fill="none" stroke="#b8481a" stroke-width="1.5"/>
+<rect x="360" y="56" width="130" height="37" rx="6" fill="#fff" stroke="#c9d1d8" stroke-width="1.2"/>
+<text x="369" y="71" font-size="11" fill="#17212b" class="m" text-anchor="start" font-weight="700">run</text>
+<text x="369" y="85" font-size="11" fill="#5d6b78" class="" text-anchor="start" font-weight="400">log</text>
+<polyline fill="none" stroke="#b8481a" stroke-width="1.8" points="430.0,62.0 432.6,65.6 435.2,68.7 437.8,71.4 440.4,73.7 443.0,75.7 445.6,77.4 448.2,78.9 450.8,80.2 453.4,81.3 456.0,82.2 458.6,83.0 461.2,83.7 463.8,84.3 466.4,84.8 469.0,85.3 471.6,85.6 474.2,86.0 476.8,86.3 479.4,86.5 482.0,86.7"/>
+<path d="M332 120C346 120 346 119 360 119" fill="none" stroke="#b8481a" stroke-width="1.5"/>
+<rect x="360" y="101" width="130" height="37" rx="6" fill="#fff" stroke="#c9d1d8" stroke-width="1.2"/>
+<text x="369" y="116" font-size="11" fill="#17212b" class="m" text-anchor="start" font-weight="700">run .r2</text>
+<text x="369" y="130" font-size="11" fill="#5d6b78" class="" text-anchor="start" font-weight="400">log</text>
+<polyline fill="none" stroke="#b8481a" stroke-width="1.8" points="430.0,107.0 432.6,111.0 435.2,114.1 437.8,116.5 440.4,118.4 443.0,119.8 445.6,121.0 448.2,121.9 450.8,122.6 453.4,123.1 456.0,123.5 458.6,123.8 461.2,124.1 463.8,124.3 466.4,124.5 469.0,124.6 471.6,124.7 474.2,124.7 476.8,124.8 479.4,124.8 482.0,124.9"/>
+<path d="M332 120C346 120 346 164 360 164" fill="none" stroke="#b8481a" stroke-width="1.5"/>
+<rect x="360" y="146" width="130" height="37" rx="6" fill="#fff" stroke="#c9d1d8" stroke-width="1.2"/>
+<text x="369" y="161" font-size="11" fill="#17212b" class="m" text-anchor="start" font-weight="700">run .r3</text>
+<text x="369" y="175" font-size="11" fill="#5d6b78" class="" text-anchor="start" font-weight="400">log</text>
+<polyline fill="none" stroke="#b8481a" stroke-width="1.8" points="430.0,152.0 432.6,153.5 435.2,154.9 437.8,156.3 440.4,157.5 443.0,158.7 445.6,159.9 448.2,160.9 450.8,161.9 453.4,162.8 456.0,163.7 458.6,164.6 461.2,165.3 463.8,166.1 466.4,166.8 469.0,167.4 471.6,168.0 474.2,168.6 476.8,169.2 479.4,169.7 482.0,170.2"/>
+<rect x="574" y="24" width="139" height="48" rx="6" fill="#fff" stroke="#c9d1d8" stroke-width="1.2"/>
+<text x="586" y="44" font-size="12" fill="#17212b" class="" text-anchor="start" font-weight="600">Dashboard</text>
+<text x="586" y="61" font-size="11" fill="#b8481a" class="m" text-anchor="start" font-weight="400">vmn-exp ui</text>
+<path d="M506 48H566" fill="none" stroke="#b8481a" stroke-width="2" stroke-dasharray="" marker-end="url(#x)"/>
+<rect x="574" y="86" width="139" height="48" rx="6" fill="#fff" stroke="#c9d1d8" stroke-width="1.2"/>
+<text x="586" y="106" font-size="12" fill="#17212b" class="" text-anchor="start" font-weight="600">Best run</text>
+<text x="586" y="123" font-size="11" fill="#b8481a" class="m" text-anchor="start" font-weight="400">vmn-exp compare</text>
+<path d="M506 110H566" fill="none" stroke="#b8481a" stroke-width="2" stroke-dasharray="" marker-end="url(#x)"/>
+<rect x="574" y="148" width="139" height="48" rx="6" fill="#fff" stroke="#c9d1d8" stroke-width="1.2"/>
+<text x="586" y="168" font-size="12" fill="#17212b" class="" text-anchor="start" font-weight="600">Shipped model</text>
+<text x="586" y="185" font-size="11" fill="#b8481a" class="m" text-anchor="start" font-weight="400">vmn-exp model</text>
+<path d="M506 172H566" fill="none" stroke="#b8481a" stroke-width="2" stroke-dasharray="" marker-end="url(#x)"/>
+<path d="M363 198V222H75V204" fill="none" stroke="#b8481a" stroke-width="2" stroke-dasharray="" marker-end="url(#x)"/>
+<text x="90" y="240" font-size="12" fill="#b8481a" class="m" text-anchor="start" font-weight="700">vmn-exp restore my_app -v @3</text>
+<text x="302" y="240" font-size="11.5" fill="#17212b" class="" text-anchor="start" font-weight="400">puts that run’s exact code back in your checkout</text>
+</g></svg>

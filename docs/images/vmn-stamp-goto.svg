@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 762 260" width="762" height="260" role="img" aria-labelledby="t d">
+<title id="t">vmn stamp and vmn goto</title><desc id="d">Three repositories, each at a different commit. vmn stamp records the three commits in one Git tag, my_app_2.1.0. vmn goto checks all three out again.</desc>
+<style>text{font-family:"Avenir Next","Segoe UI",Helvetica,Arial,sans-serif}.m{font-family:Menlo,Consolas,"DejaVu Sans Mono",monospace}@media(prefers-color-scheme:dark){[fill="#0a6b5d"]{fill:#56c7b2}[stroke="#0a6b5d"]{stroke:#56c7b2}[fill="#b8481a"]{fill:#f0935f}[stroke="#b8481a"]{stroke:#f0935f}[fill="#17212b"]{fill:#e6edf3}[stroke="#17212b"]{stroke:#e6edf3}[fill="#5d6b78"]{fill:#9aa7b4}[stroke="#5d6b78"]{stroke:#9aa7b4}[fill="#c9d1d8"]{fill:#3d4853}[stroke="#c9d1d8"]{stroke:#3d4853}[fill="#fff"]{fill:#161c23}[stroke="#fff"]{stroke:#161c23}[fill="#eef6f4"]{fill:#14282a}[stroke="#eef6f4"]{stroke:#14282a}[fill="#fcf3ee"]{fill:#2b1e19}[stroke="#fcf3ee"]{stroke:#2b1e19}[fill="#8a97a3"]{fill:#7d8a96}[stroke="#8a97a3"]{stroke:#7d8a96}}</style>
+<defs><marker id="v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+<path d="M0 0L10 5L0 10z" fill="#0a6b5d"/></marker><marker id="x" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+<path d="M0 0L10 5L0 10z" fill="#b8481a"/></marker></defs>
+<rect x=".5" y=".5" width="761" height="259" rx="8" fill="#fff" stroke="#c9d1d8"/>
+<g transform="translate(24 24)">
+<text x="0" y="62" font-size="12" fill="#17212b" class="m" text-anchor="start" font-weight="600">my_app</text>
+<path d="M106 58H384" stroke="#c9d1d8" stroke-width="2"/>
+<text x="0" y="112" font-size="12" fill="#17212b" class="m" text-anchor="start" font-weight="600">lib_core</text>
+<path d="M106 108H384" stroke="#c9d1d8" stroke-width="2"/>
+<text x="0" y="162" font-size="12" fill="#17212b" class="m" text-anchor="start" font-weight="600">service_api</text>
+<path d="M106 158H384" stroke="#c9d1d8" stroke-width="2"/>
+<path d="M262 58L190 108L298 158" fill="none" stroke="#0a6b5d" stroke-width="2"/>
+<circle cx="118" cy="58" r="4.5" fill="#8a97a3" stroke="#8a97a3" stroke-width="1.5"/>
+<circle cx="154" cy="58" r="4.5" fill="#8a97a3" stroke="#8a97a3" stroke-width="1.5"/>
+<circle cx="190" cy="58" r="4.5" fill="#8a97a3" stroke="#8a97a3" stroke-width="1.5"/>
+<circle cx="226" cy="58" r="4.5" fill="#8a97a3" stroke="#8a97a3" stroke-width="1.5"/>
+<circle cx="262" cy="58" r="8" fill="#0a6b5d" stroke="#fff" stroke-width="2"/>
+<circle cx="298" cy="58" r="4.5" fill="#fff" stroke="#8a97a3" stroke-width="1.5"/>
+<circle cx="334" cy="58" r="4.5" fill="#fff" stroke="#8a97a3" stroke-width="1.5"/>
+<circle cx="370" cy="58" r="4.5" fill="#fff" stroke="#8a97a3" stroke-width="1.5"/>
+<circle cx="118" cy="108" r="4.5" fill="#8a97a3" stroke="#8a97a3" stroke-width="1.5"/>
+<circle cx="154" cy="108" r="4.5" fill="#8a97a3" stroke="#8a97a3" stroke-width="1.5"/>
+<circle cx="190" cy="108" r="8" fill="#0a6b5d" stroke="#fff" stroke-width="2"/>
+<circle cx="226" cy="108" r="4.5" fill="#fff" stroke="#8a97a3" stroke-width="1.5"/>
+<circle cx="262" cy="108" r="4.5" fill="#fff" stroke="#8a97a3" stroke-width="1.5"/>
+<circle cx="298" cy="108" r="4.5" fill="#fff" stroke="#8a97a3" stroke-width="1.5"/>
+<circle cx="334" cy="108" r="4.5" fill="#fff" stroke="#8a97a3" stroke-width="1.5"/>
+<circle cx="370" cy="108" r="4.5" fill="#fff" stroke="#8a97a3" stroke-width="1.5"/>
+<circle cx="118" cy="158" r="4.5" fill="#8a97a3" stroke="#8a97a3" stroke-width="1.5"/>
+<circle cx="154" cy="158" r="4.5" fill="#8a97a3" stroke="#8a97a3" stroke-width="1.5"/>
+<circle cx="190" cy="158" r="4.5" fill="#8a97a3" stroke="#8a97a3" stroke-width="1.5"/>
+<circle cx="226" cy="158" r="4.5" fill="#8a97a3" stroke="#8a97a3" stroke-width="1.5"/>
+<circle cx="262" cy="158" r="4.5" fill="#8a97a3" stroke="#8a97a3" stroke-width="1.5"/>
+<circle cx="298" cy="158" r="8" fill="#0a6b5d" stroke="#fff" stroke-width="2"/>
+<circle cx="334" cy="158" r="4.5" fill="#fff" stroke="#8a97a3" stroke-width="1.5"/>
+<circle cx="370" cy="158" r="4.5" fill="#fff" stroke="#8a97a3" stroke-width="1.5"/>
+<text x="272" y="48" font-size="10" fill="#0a6b5d" class="m" text-anchor="start" font-weight="400">e37201b</text>
+<text x="144" y="98" font-size="10" fill="#0a6b5d" class="m" text-anchor="start" font-weight="400">9c04d1f</text>
+<text x="308" y="148" font-size="10" fill="#0a6b5d" class="m" text-anchor="start" font-weight="400">51ab7e2</text>
+<path d="M262 46V20H462" fill="none" stroke="#0a6b5d" stroke-width="2" stroke-dasharray="" marker-end="url(#v)"/>
+<text x="272" y="13" font-size="12" fill="#0a6b5d" class="m" text-anchor="start" font-weight="700">vmn stamp</text>
+<path d="M470 196H298V172" fill="none" stroke="#0a6b5d" stroke-width="2" stroke-dasharray="" marker-end="url(#v)"/>
+<text x="284" y="213" font-size="12" fill="#0a6b5d" class="m" text-anchor="start" font-weight="700">vmn goto -v 2.1.0 my_app</text>
+<rect x="470" y="2" width="243" height="208" rx="6" fill="#eef6f4" stroke="#0a6b5d" stroke-width="1.6"/>
+<text x="484" y="24" font-size="11" fill="#5d6b78" class="" text-anchor="start" font-weight="400">Git tag</text>
+<text x="484" y="43" font-size="15" fill="#0a6b5d" class="m" text-anchor="start" font-weight="700">my_app_2.1.0</text>
+<path d="M470 56H713" stroke="#0a6b5d" stroke-opacity=".35"/>
+<text x="484" y="78" font-size="11.5" fill="#17212b" class="m" text-anchor="start" font-weight="400">my_app</text>
+<text x="699" y="78" font-size="11.5" fill="#0a6b5d" class="m" text-anchor="end" font-weight="700">e37201b</text>
+<text x="484" y="98" font-size="11.5" fill="#17212b" class="m" text-anchor="start" font-weight="400">lib_core</text>
+<text x="699" y="98" font-size="11.5" fill="#0a6b5d" class="m" text-anchor="end" font-weight="700">9c04d1f</text>
+<text x="484" y="118" font-size="11.5" fill="#17212b" class="m" text-anchor="start" font-weight="400">service_api</text>
+<text x="699" y="118" font-size="11.5" fill="#0a6b5d" class="m" text-anchor="end" font-weight="700">51ab7e2</text>
+<path d="M484 131H699" stroke="#0a6b5d" stroke-opacity=".25"/>
+<text x="484" y="150" font-size="11" fill="#5d6b78" class="" text-anchor="start" font-weight="400">previous version</text>
+<text x="699" y="150" font-size="11.5" fill="#17212b" class="m" text-anchor="end" font-weight="400">2.0.4</text>
+<text x="484" y="168" font-size="11" fill="#5d6b78" class="" text-anchor="start" font-weight="400">release mode</text>
+<text x="699" y="168" font-size="11.5" fill="#17212b" class="m" text-anchor="end" font-weight="400">minor</text>
+<text x="484" y="186" font-size="11" fill="#5d6b78" class="" text-anchor="start" font-weight="400">branch</text>
+<text x="699" y="186" font-size="11.5" fill="#17212b" class="m" text-anchor="end" font-weight="400">main</text>
+</g></svg>
