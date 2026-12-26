@@ -5,4 +5,4 @@
 # it does not fight other tools' resolvers (e.g. mlflow, dvc).  This file locks
 # the exact version used in CI and the Docker tester image.
 
-GitPython==3.1.50
+GitPython==3.2.1
