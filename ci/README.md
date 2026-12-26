@@ -118,6 +118,7 @@ graph LR
 | `tests_webui` | Builds the web UI (`make _build_ui`: `npm install`, `tsc -b`, `vite build`), then runs its vitest suite (`make _test_ui`, JUnit report `reports/tests_webui.xml`) and ESLint with `react-hooks/rules-of-hooks` and `react-hooks/exhaustive-deps` as errors (`make _lint_ui`). Blocking | Yes, on `packages/vmn-exp/webui` |
 | `tests_storage_emulators` | Runs the storage conformance kit against fake-gcs-server and Azurite containers through the real GCS and Azure SDKs, `pytest packages/vmn-exp/tests -m emulator` (one process; needs Docker), produces JUnit XML + HTML reports | Yes, on `packages`, `tests`, `pyproject.toml` |
 | `typecheck` | Runs `mypy` on `version_stamp/` | No |
+| `release_branch` | **Optional.** With `stamp`: puts a detached checkout (a Muster server's) on a branch `ci-release-<run>` that pushes to `master`, since `vmn stamp` refuses a detached HEAD | No |
 | `stamp` | **Optional.** `make _<mode>` (`vmn stamp`) when `--param stamp=<mode>` is set | No |
 | `build` | **Optional.** `make _build` (wheel) when `--param build=1` is set | No |
 | `upload` | **Optional.** `make upload` (twine) when `--param upload=1` is set | No |
@@ -155,8 +156,15 @@ $MUSTER run ci/pipeline.py --cache-dir .mtd/cache --param build=1
 | Param | Accepted values | Maps to |
 |-------|-----------------|---------|
 | `stamp` | `major` / `minor` / `patch` / `rc` | `make _major` / `_minor` / `_patch` / `_rc` |
+| `app` | `vmn` (default) / `vmn_exp` / `both` | `NAME=<app>`; `both` stamps vmn, then vmn_exp on top, and builds all three packages |
 | `build` | `1` / `true` / `yes` / `on` | `make _build` |
 | `upload` | `1` / `true` / `yes` / `on` | `make upload` |
+
+`rc` makes a prerelease of the next patch version (`0.11.3-rc.1`), or the next rc
+of a prerelease already started. An rc of `vmn` alone skips the vmn-exp stages
+(`tests_exp`, `tests_exp_unit`, `tests_webui`, `tests_storage_emulators`), so it
+does not show whether vmn-exp still works with that vmn; every other run tests
+everything.
 
 muster rejects an unknown `stamp` value against the declared choices before any
 stage runs, so a typo fails fast rather than silently skipping. `tests_webui`, `tests_exp` and `build`

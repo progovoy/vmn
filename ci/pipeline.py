@@ -74,9 +74,18 @@ REQUIRES = [
 ]
 
 
+# Left out of an rc of vmn alone, where a quick turnaround matters more.
+VMN_EXP_TESTS = {"tests_exp", "tests_exp_unit", "tests_webui", "tests_storage_emulators"}
+
+
 def _wanted(name):
-    """A check runs unless the run's `skip` param names it (ci/run_checks.py)."""
-    return lambda c: name not in c.params.get("skip", "").split()
+    """Whether a check runs. The run's `skip` param names more to leave out (ci/run_checks.py)."""
+
+    def wanted(c):
+        vmn_rc = c.params.get("stamp") == "rc" and c.params.get("app", "vmn") == "vmn"
+        return name not in c.params.get("skip", "").split() and not (vmn_rc and name in VMN_EXP_TESTS)
+
+    return wanted
 
 
 @stage(requires=REQUIRES, when=_wanted("lint"))
@@ -234,8 +243,8 @@ def typecheck(ctx):
 #   muster run ci/pipeline.py --param stamp=patch --param build=1 --param upload=1
 STAMP_MODES = ["major", "minor", "patch", "rc"]
 # Which vmn app to release: vmn (the vmn package) or vmn_exp (vmn-exp and
-# vmn-exp-sdk, one version). The Makefile's NAME picks the packages to build.
-RELEASE_APPS = ["vmn", "vmn_exp"]
+# vmn-exp-sdk, one version), or both, vmn first. The Makefile's NAME.
+RELEASE_APPS = ["vmn", "vmn_exp", "both"]
 
 
 def _make(ctx, target):
@@ -245,9 +254,23 @@ def _make(ctx, target):
     return cmd
 
 
+TESTED = ["tests_core", "tests_exp", "tests_webui", "tests_storage_emulators"]
+
+
+# `vmn stamp` needs a branch, and a Muster server checks a commit out detached.
+# The branch is made at the tested commit: if origin/master has moved on since,
+# the stamp's push is refused instead of releasing untested code.
+@stage(after=TESTED, when=lambda c: bool(c.params.get("stamp")))
+def release_branch(ctx):
+    if ctx.run(["git", "symbolic-ref", "--quiet", "HEAD"], check=False).returncode == 0:
+        return
+    ctx.run(["git", "checkout", "-b", f"ci-release-{ctx.run_id}"])
+    ctx.run(["git", "branch", "--set-upstream-to=origin/master"])
+
+
 @stage(
     requires=REQUIRES,
-    after=["tests_core", "tests_exp", "tests_webui", "tests_storage_emulators"],
+    after=[*TESTED, "release_branch"],
     when=lambda c: bool(c.params.get("stamp")),
     params=[
         Param(
@@ -259,7 +282,8 @@ def _make(ctx, target):
             "app",
             default="vmn",
             choices=RELEASE_APPS,
-            help="What to release: vmn, or vmn_exp (vmn-exp + vmn-exp-sdk)",
+            help="What to release: vmn, vmn_exp (vmn-exp + vmn-exp-sdk), or both. "
+            "An rc of vmn alone skips the vmn-exp tests",
         ),
     ],
 )
@@ -289,6 +313,6 @@ def upload(ctx):
 
 pipeline = Pipeline(
     "vmn-ci",
-    stages=[lint, tests_ci, tests_core, tests_webui, tests_exp_unit, tests_exp, tests_storage_emulators, typecheck, stamp, build, upload],
+    stages=[lint, tests_ci, tests_core, tests_webui, tests_exp_unit, tests_exp, tests_storage_emulators, typecheck, release_branch, stamp, build, upload],
     workspace="..",
 )

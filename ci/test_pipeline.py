@@ -324,7 +324,7 @@ def test_pipeline_declares_release_params(mod):
     # as typed fields (a stamp-mode dropdown, build/upload checkboxes).
     spec = {p.name: p for p in mod.pipeline.param_spec}
     assert set(spec) == {"stamp", "build", "upload", "app"}
-    assert spec["app"].choices == ["vmn", "vmn_exp"]
+    assert spec["app"].choices == ["vmn", "vmn_exp", "both"]
     assert spec["app"].default == "vmn"
     assert spec["stamp"].choices == ["major", "minor", "patch", "rc"]
     assert not spec["stamp"].required  # unset = skip

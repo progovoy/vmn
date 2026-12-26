@@ -1,7 +1,9 @@
 # NAME=vmn releases the vmn distribution; NAME=vmn_exp releases vmn-exp and
 # vmn-exp-sdk together (one version). `vmn stamp` writes the new version into
 # the packages' pyproject.toml files (version_backends in .vmn/<NAME>/conf.yml).
+# NAME=both releases vmn, then vmn_exp on top of it.
 NAME=vmn
+APPS=$(if $(filter both,${NAME}),vmn vmn_exp,${NAME})
 DIST=${CURDIR}/dist
 TWINE=twine
 
@@ -23,8 +25,8 @@ _lint_ui:
 
 # Builds at the version `vmn show ${NAME}` reports (the release after a
 # `vmn release`, not the rc the stamp wrote into the files); see build_dist.sh.
-_build: clean $(if $(filter vmn_exp,${NAME}),_build_ui)
-	${CURDIR}/build_dist.sh ${NAME} ${DIST}
+_build: clean $(if $(filter vmn_exp,${APPS}),_build_ui)
+	@for app in ${APPS}; do ${CURDIR}/build_dist.sh $$app ${DIST} || exit 1; done
 
 # Each file goes to its project's ~/.pypirc section (per-project tokens), or to
 # [pypi] when that section is missing (one account-wide token).
@@ -56,25 +58,27 @@ major: check _major _build
 
 _major:
 	@echo "Major Release"
-	vmn stamp -r major ${NAME}
+	@for app in ${APPS}; do vmn stamp -r major $$app || exit 1; done
 
 minor: check _minor _build
 
 _minor:
 	@echo "Minor Release"
-	vmn stamp -r minor ${NAME}
+	@for app in ${APPS}; do vmn stamp -r minor $$app || exit 1; done
 
 patch: check _patch _build
 
 _patch:
 	@echo "Patch Release"
-	vmn stamp -r patch ${NAME}
+	@for app in ${APPS}; do vmn stamp -r patch $$app || exit 1; done
 
 rc: check _rc _build
 
+# --pr makes it a prerelease: after a final version a plain `vmn stamp` makes
+# another final one. The next rc of a started prerelease keeps its base version.
 _rc:
 	@echo "RC Release"
-	vmn stamp ${NAME}
+	@for app in ${APPS}; do vmn stamp --orm patch --pr rc $$app || exit 1; done
 
 _run_black:
 	@echo "-~      Run Black                              --"

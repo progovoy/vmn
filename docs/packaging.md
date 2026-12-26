@@ -213,7 +213,7 @@ the PyPI release.
   work; a missing section falls back to `[pypi]`, for one account-wide token.
   `--skip-existing` makes a rerun safe.
 - `make patch` releases vmn; `make patch NAME=vmn_exp` releases vmn-exp and
-  vmn-exp-sdk. `_build` runs `uv build` for the matching packages (and builds
+  vmn-exp-sdk; `NAME=both` releases vmn, then vmn-exp and vmn-exp-sdk. `_build` runs `uv build` for the matching packages (and builds
   the web UI for vmn_exp) at the version `vmn show <app>` reports for HEAD
   (`build_dist.sh` writes it into the files for the build only), so a
   `vmn release` (a final tag on the rc commit) builds the release; a HEAD that

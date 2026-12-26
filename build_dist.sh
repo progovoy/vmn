@@ -16,7 +16,20 @@ else
     files=(packages/vmn/pyproject.toml packages/vmn/src/version_stamp/version.py)
 fi
 
-version=$(vmn show "${name}")
+# Releasing both puts vmn_exp's stamp on top of vmn's: read vmn's version from the
+# commit below, which differs only in vmn_exp's version files.
+stamped_version() {
+    local below
+    if [[ "${name}" = vmn && "$(git log -1 --format=%s)" == "vmn_exp: Stamped version "* ]]; then
+        below=$(mktemp -d)
+        git worktree add --quiet --detach "${below}" HEAD~1
+        (cd "${below}" && vmn show "${name}")
+        git worktree remove --force "${below}"
+    else
+        vmn show "${name}"
+    fi
+}
+version=$(stamped_version)
 if [[ "${version}" == *$'\n'* || -z "${version}" ]]; then
     echo "build_dist.sh: HEAD is not a stamped version of ${name}:" >&2
     echo "${version}" >&2
