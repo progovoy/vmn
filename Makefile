@@ -2,7 +2,7 @@
 # vmn-exp-sdk together (one version). `vmn stamp` writes the new version into
 # the packages' pyproject.toml files (version_backends in .vmn/<NAME>/conf.yml).
 NAME=vmn
-DIST=${PWD}/dist
+DIST=${CURDIR}/dist
 TWINE=twine
 
 .PHONY: build upload dist check docs major _major minor _minor patch _patch rc _rc _build _build_ui _changelog _test_ui _lint_ui _run_black
@@ -11,20 +11,20 @@ build: check _build
 
 _build_ui:
 	@echo "Building web UI"
-	npm install --prefix ${PWD}/packages/vmn-exp/webui
-	npm run build --prefix ${PWD}/packages/vmn-exp/webui
+	npm install --prefix ${CURDIR}/packages/vmn-exp/webui
+	npm run build --prefix ${CURDIR}/packages/vmn-exp/webui
 
 # The web client's unit tests, with a JUnit report for the CI stage.
 _test_ui:
-	npm test --prefix ${PWD}/packages/vmn-exp/webui -- --reporter=default --reporter=junit --outputFile.junit=${PWD}/reports/tests_webui.xml
+	npm test --prefix ${CURDIR}/packages/vmn-exp/webui -- --reporter=default --reporter=junit --outputFile.junit=${CURDIR}/reports/tests_webui.xml
 
 _lint_ui:
-	npm run lint --prefix ${PWD}/packages/vmn-exp/webui
+	npm run lint --prefix ${CURDIR}/packages/vmn-exp/webui
 
 # Builds at the version `vmn show ${NAME}` reports (the release after a
 # `vmn release`, not the rc the stamp wrote into the files); see build_dist.sh.
 _build: clean $(if $(filter vmn_exp,${NAME}),_build_ui)
-	${PWD}/build_dist.sh ${NAME} ${DIST}
+	${CURDIR}/build_dist.sh ${NAME} ${DIST}
 
 # Each file goes to its project's ~/.pypirc section (per-project tokens), or to
 # [pypi] when that section is missing (one account-wide token).
@@ -79,8 +79,8 @@ _rc:
 _run_black:
 	@echo "-~      Run Black                              --"
 	black --version
-	black --diff ${PWD}
-	black ${PWD}
+	black --diff ${CURDIR}
+	black ${CURDIR}
 
 check: _run_black
 	@echo "-------------------------------------------------------------"
@@ -88,15 +88,15 @@ check: _run_black
 	@echo "-~      Running static checks                              --"
 	@echo "-------------------------------------------------------------"
 	@echo "-~      Running unit tests                                 --"
-	${PWD}/tests/run_tests.sh
-	${PWD}/tests/run_tests.sh --suite exp
+	${CURDIR}/tests/run_tests.sh
+	${CURDIR}/tests/run_tests.sh --suite exp
 	@echo "-------------------------------------------------------------"
 	@echo "-------------------------------------------------------------"
 	@echo "-------------------------------------------------------------"
 
 clean:
 	rm -rf ${DIST}
-	rm -rf ${PWD}/build
+	rm -rf ${CURDIR}/build
 
 package: _package
 _package: 
