@@ -84,18 +84,22 @@ mkdir -p "$REPO_ROOT/.mtd/schedules"
 SCHED_FILE="$REPO_ROOT/.mtd/schedules/s-vmn-daily.json"
 if [ ! -f "$SCHED_FILE" ]; then
     echo "Creating daily schedule ..."
-    cat > "$SCHED_FILE" << 'SCHED'
+    cat > "$SCHED_FILE" << SCHED
 {
   "id": "s-vmn-daily",
   "name": "vmn nightly tests",
   "cron": "0 2 * * *",
-  "pipeline_file": "ci/pipeline.py",
+  "pipeline_file": "$REPO_ROOT/ci/pipeline.py",
   "params": {},
-  "cache_dir": ".mtd/cache",
+  "cache_dir": "$REPO_ROOT/.mtd/cache",
   "enabled": true
 }
 SCHED
 fi
+# Absolute, since the server starts a scheduled run in an empty folder: with the
+# relative path older schedules have, every nightly run died looking for the file.
+sed -i.bak -e "s|\"ci/pipeline.py\"|\"$REPO_ROOT/ci/pipeline.py\"|" \
+    -e "s|\".mtd/cache\"|\"$REPO_ROOT/.mtd/cache\"|" "$SCHED_FILE" && rm "$SCHED_FILE.bak"
 
 echo ""
 echo "Muster serve starting at http://localhost:$WEB_PORT"

@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Turned on once per clone: git config core.hooksPath ci/hooks
+exec python3 "$(dirname "$0")/../push_gate.py"

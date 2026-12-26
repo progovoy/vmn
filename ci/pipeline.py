@@ -74,7 +74,12 @@ REQUIRES = [
 ]
 
 
-@stage(requires=REQUIRES)
+def _wanted(name):
+    """A check runs unless the run's `skip` param names it (ci/run_checks.py)."""
+    return lambda c: name not in c.params.get("skip", "").split()
+
+
+@stage(requires=REQUIRES, when=_wanted("lint"))
 def lint(ctx):
     # ctx.run defaults to check=True: ruff finding lint errors (exit 1) fails the
     # stage so the pipeline goes red instead of reporting green on a broken lint.
@@ -111,6 +116,12 @@ def _pytest(ctx, suite_dir, report, workers=("-n", "29"), marker=None):
     )
 
 
+# The scripts around this pipeline: ci/run_checks.py and the push gate.
+@stage(requires=REQUIRES, when=_wanted("tests_ci"))
+def tests_ci(ctx):
+    _pytest(ctx, "ci/tests", "tests_ci", workers=())
+
+
 # Two suites (vmn-exp will become a separate product): tests/ is core vmn and
 # runs with vmn_exp unimportable (tests/conftest.py); packages/vmn-exp/tests is
 # vmn-exp and reuses tests/'s fixtures and helpers.
@@ -123,6 +134,7 @@ def _pytest(ctx, suite_dir, report, workers=("-n", "29"), marker=None):
 # muster's tree hashing ignores __pycache__ so bytecode never churns the key.
 @stage(
     requires=REQUIRES,
+    when=_wanted("tests_core"),
     deterministic=True,
     inputs=["packages/vmn", "tests", "pyproject.toml"],
     outputs=["reports/tests_core.xml", "reports/tests_core.html"],
@@ -136,6 +148,7 @@ def tests_core(ctx):
 # Its test count and wall time measure the IO-behind-interfaces migration.
 @stage(
     requires=REQUIRES,
+    when=_wanted("tests_exp_unit"),
     deterministic=True,
     inputs=["packages", "tests", "pyproject.toml"],
     outputs=["reports/tests_exp_unit.xml", "reports/tests_exp_unit.html"],
@@ -146,6 +159,7 @@ def tests_exp_unit(ctx):
 
 @stage(
     requires=REQUIRES,
+    when=_wanted("tests_exp"),
     deterministic=True,
     inputs=["packages", "tests", "pyproject.toml"],
     outputs=[
@@ -173,6 +187,7 @@ def tests_exp(ctx):
 # emulators of the real services. One process: the containers are per session.
 @stage(
     requires=REQUIRES,
+    when=_wanted("tests_storage_emulators"),
     deterministic=True,
     inputs=["packages", "tests", "pyproject.toml"],
     outputs=["reports/tests_storage_emulators.xml", "reports/tests_storage_emulators.html"],
@@ -186,6 +201,7 @@ def tests_storage_emulators(ctx):
 # `make _build_ui` installs the node modules and type-checks (tsc -b).
 @stage(
     requires=REQUIRES,
+    when=_wanted("tests_webui"),
     deterministic=True,
     inputs=["packages/vmn-exp/webui"],
     outputs=["reports/tests_webui.xml"],
@@ -196,7 +212,7 @@ def tests_webui(ctx):
     ctx.run(["make", "_lint_ui"])
 
 
-@stage(requires=REQUIRES)
+@stage(requires=REQUIRES, when=_wanted("typecheck"))
 def typecheck(ctx):
     # report-only.
     ctx.run(["mypy", "-p", "version_stamp", "-p", "vmn_exp", "--ignore-missing-imports"],
@@ -273,6 +289,6 @@ def upload(ctx):
 
 pipeline = Pipeline(
     "vmn-ci",
-    stages=[lint, tests_core, tests_webui, tests_exp_unit, tests_exp, tests_storage_emulators, typecheck, stamp, build, upload],
+    stages=[lint, tests_ci, tests_core, tests_webui, tests_exp_unit, tests_exp, tests_storage_emulators, typecheck, stamp, build, upload],
     workspace="..",
 )

@@ -1,9 +1,45 @@
 # vmn Local CI
 
-A daily test pipeline powered by [Muster](https://github.com/progovoy/multi_target_debugger),
-viewable in a web dashboard.
+A test pipeline powered by [Muster](https://github.com/progovoy/multi_target_debugger):
+run it on a commit with `ci/all.sh`, or daily from a server with a web dashboard.
 
-## Quick start
+## Checking a commit
+
+| Command | What it does |
+|---------|--------------|
+| `ci/all.sh` | the full run: every stage, on the commit checked out here, uncommitted changes left out |
+| `ci/all.sh --fast` | lint, typecheck and the quick suites, on this folder as it is |
+| `ci/all.sh --resume` | the last full run again, on the same commit: only the stages that did not pass |
+| `ci/all.sh --ui` | these runs in Muster's web page, live, until Ctrl-C |
+| `SKIP="lint typecheck" ci/all.sh` | leaves stages out by name |
+
+A full run has a checkout of its own, `~/.vmn-ci/checkout`, so commit first. Edits
+made while it runs do not reach it. One full run at a time on the machine; a
+second one says so and stops. It never takes a result from the cache: tests read
+files outside their stage's declared inputs (`docs/`, for one). The output of
+each stage is in `~/.vmn-ci/runs/<run>/<stage>/console.log`. `VMN_CI_HOME` moves
+the folder.
+
+Muster is found through `MUSTER`, then `PATH`, then `.mtd/muster_venv` (made by
+`ci/start.sh`), then `../multi_target_debugger/.venv`.
+
+### The push gate
+
+With the hook on, a push to `master` is refused until every `tests_*` stage of a
+full run has passed on that commit. `lint` and `typecheck` do not count, though a
+lint finding still makes the run red. Turn it on once per clone (worktrees share it):
+
+```bash
+git config core.hooksPath ci/hooks
+```
+
+Two kinds of commit on top of one that passed need no run: a vmn version stamp,
+and the generated `packages/vmn-exp/CHANGELOG.md`. So before a release
+(`release_exp.sh`, or the release lane below) run `ci/all.sh` on the commit you
+release, or the stamp's own push is refused. Other branches and tags are never
+asked about. `git push --no-verify` goes around it.
+
+## The daily server
 
 ```bash
 ./ci/start.sh
@@ -44,6 +80,7 @@ Instead of waiting for the 2am daily run:
 ```mermaid
 graph LR
     lint["lint<br/><i>ruff check</i>"]
+    tests_ci["tests_ci<br/><i>pytest ci/tests</i>"]
     tests_core["tests_core<br/><i>pytest tests -n 29</i>"]
     tests_exp_unit["tests_exp_unit<br/><i>pytest packages/vmn-exp/tests/unit</i>"]
     tests_exp["tests_exp<br/><i>pytest packages/vmn-exp/tests -n 29</i>"]
@@ -58,6 +95,7 @@ graph LR
     stamp --> build["build<br/><i>make _build</i>"]
     build --> upload["upload<br/><i>make upload</i>"]
 
+    style tests_ci fill:#264653,stroke:#1d3557,color:#fff
     style lint fill:#264653,stroke:#1d3557,color:#fff
     style tests_core fill:#264653,stroke:#1d3557,color:#fff
     style tests_exp_unit fill:#264653,stroke:#1d3557,color:#fff
@@ -73,6 +111,7 @@ graph LR
 | Stage | What it does | Cached? |
 |-------|-------------|---------|
 | `lint` | Runs `ruff check` on `version_stamp/` | No |
+| `tests_ci` | Runs the tests of `ci/all.sh` and the push gate, `pytest ci/tests` | No |
 | `tests_core` | Runs the core vmn suite, `pytest tests -n 29` (parallel, 29 workers; `vmn_exp` is unimportable in it), produces JUnit XML + HTML report | Yes, on `packages/vmn`, `tests`, `pyproject.toml` |
 | `tests_exp_unit` | Runs the vmn-exp unit lane, `pytest packages/vmn-exp/tests/unit` in one process (fakes only: its guard fails a test that sleeps, spawns a process or asks for Docker), produces JUnit XML + HTML report; its count and wall time track the IO-behind-interfaces migration | Yes, on `packages`, `tests`, `pyproject.toml` |
 | `tests_exp` | Builds the git-ignored web UI bundle (`make _build_ui`), then runs the vmn-exp suite, `pytest packages/vmn-exp/tests -n 29 -m "not serial and not emulator"`, then the `serial`-marked timing benchmarks alone (`tests_exp_serial` reports), produces JUnit XML + HTML reports | Yes, on `packages`, `tests`, `pyproject.toml` |
@@ -140,7 +179,7 @@ workspace against the pipeline file). That means a run tests the checked-out
 repo in place whether it's launched from the CLI, the UI **Trigger** button, or
 the daily schedule — muster doesn't drop it in an empty per-run scratch dir.
 
-`lint`, `typecheck`, `tests_core`, `tests_webui` and `tests_exp_unit` have no
+`lint`, `typecheck`, `tests_ci`, `tests_core`, `tests_webui` and `tests_exp_unit` have no
 dependencies, so they run in parallel; `tests_exp` waits for `tests_core` so only one 29-worker
 suite loads the host at a time, for `tests_webui` so two `make _build_ui`
 runs never share the web UI's `node_modules`, and for `tests_exp_unit` so a
@@ -160,7 +199,7 @@ in the run UI. `tests_core`/`tests_exp` additionally write
 `reports/tests_core.{xml,html}` / `reports/tests_exp.{xml,html}` (JUnit + HTML)
 as downloadable artifacts.
 
-Lint and typecheck are report-only — they don't fail the pipeline on warnings.
+Typecheck is report-only; a lint finding fails the `lint` stage.
 Each test stage fails (red) on any nonzero pytest or vitest exit — test failures
 (exit 1) as well as a pytest crash (exit >1); it never shows green over a broken
 suite. The JUnit/HTML report and the stage card are written before the failure,
@@ -271,11 +310,14 @@ Runs daily at 02:00 local time. The schedule is defined in
   "id": "s-vmn-daily",
   "name": "vmn nightly tests",
   "cron": "0 2 * * *",
-  "pipeline_file": "ci/pipeline.py",
-  "cache_dir": ".mtd/cache",
+  "pipeline_file": "/path/to/vmn/ci/pipeline.py",
+  "cache_dir": "/path/to/vmn/.mtd/cache",
   "enabled": true
 }
 ```
+
+The paths are absolute because the server starts a scheduled run in an empty
+folder. `ci/start.sh` writes them, and corrects a schedule that has relative ones.
 
 Edit the cron expression to change the schedule, or set `"enabled": false` to
 pause it. You can also edit schedules through the web UI.
@@ -285,7 +327,10 @@ pause it. You can also edit schedules through the web UI.
 | Path | Purpose |
 |------|---------|
 | `ci/pipeline.py` | Pipeline definition (stages, DAG) |
-| `ci/start.sh` | Bootstrap + launch script |
+| `ci/all.sh`, `ci/run_checks.py` | Run the pipeline on a commit, or on this folder |
+| `ci/push_gate.py`, `ci/hooks/` | The pre-push hook |
+| `ci/tests/` | Tests of the two above |
+| `ci/start.sh` | Bootstrap + launch script for the daily server |
 | `.mtd/envs/` | muster-built venvs for running tests, keyed by requirements contents |
 | `.mtd/muster_venv/` | Dedicated venv for muster itself |
 | `.mtd/runs/` | Run history (state.json, cards, console logs) |

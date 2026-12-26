@@ -153,8 +153,11 @@ python packages/vmn-exp/tests/uiload/run.py live --profile smoke --duration 0   
 VMN_UILOAD_PROFILE=smoke python -m pytest -s packages/vmn-exp/tests/test_uiload_profile.py
 ```
 
-CI is the local Muster pipeline in `ci/pipeline.py` (`./ci/start.sh`, see
-`ci/README.md`) — there is no GitHub Actions workflow.
+CI is the local Muster pipeline in `ci/pipeline.py` — there is no GitHub Actions
+workflow. `ci/all.sh` runs it on the current commit in a checkout of its own (once,
+at the end, before a push to `master`); `ci/all.sh --fast` runs the quick stages on
+the folder as it is. A pre-push hook can require a passed run; only the user may say
+to go around it. See `ci/README.md`.
 
 Skip a test:
 ```sh
