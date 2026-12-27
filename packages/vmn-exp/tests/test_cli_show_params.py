@@ -6,9 +6,8 @@ import argparse
 from similar_seed import seed, verstr
 from vmn_exp.cli.experiment import experiment_compare, experiment_show
 from vmn_exp.cli.views import split_params
-from vmn_exp.core.real_io import RealConsole
+from vmn_exp.core.real_io import RealClock, RealConsole
 from vmn_exp.storage.local import LocalSnapshotStorage
-from vmn_exp.core.real_io import RealClock
 
 APP = "app"
 

@@ -15,10 +15,15 @@ from dataclasses import dataclass
 from typing import Callable, List
 
 from vmn_exp.core.fork import rewind_run
-from vmn_exp.core.metric_compact import rebuild_compacted
 from vmn_exp.core.manage import set_archived, tag_run
+from vmn_exp.core.metric_compact import rebuild_compacted
 from vmn_exp.core.status import load_run_state
-from vmn_exp.core.writer import append_to_log, create_log_entry, flush_log, get_writer_id
+from vmn_exp.core.writer import (
+    append_to_log,
+    create_log_entry,
+    flush_log,
+    get_writer_id,
+)
 from vmn_exp.registry.log import set_alias, set_version_status
 from vmn_exp.registry.names import valid_model_name
 from vmn_exp.registry.store import ensure_model, register_version

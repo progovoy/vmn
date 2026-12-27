@@ -10,8 +10,8 @@ run (``run.release()``) is reopened the same way. A finished run is reopened
 only on request (``reopen=True`` / ``VMN_RESUME_REOPEN=1``): reopening clears
 its exit code, so a resubmitted job must not do it by accident.
 """
-from vmn_exp.core.fork import resolve_run
 from vmn_exp.core.app_conf import experiment_conf
+from vmn_exp.core.fork import resolve_run
 from vmn_exp.core.run_finish import FINISHED, RunRefusedError
 from vmn_exp.core.status import derive_status, load_run_state, parse_iso
 from vmn_exp.core.writer import is_true

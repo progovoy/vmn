@@ -9,9 +9,9 @@ from fakes.clock import FakeClock
 from similar_fixtures import FakeSnapshot, run
 from similar_seed import features, finished, seed, verstr
 from vmn_exp.core.index import ExperimentIndex
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.core.similar_rows import SnapshotRows, StoreRows
 from vmn_exp.snapshot import open_storage
-from vmn_exp.core.real_io import RealClock
 
 APP = "trainer"
 NOW = FakeClock().now()

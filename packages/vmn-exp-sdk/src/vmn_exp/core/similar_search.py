@@ -24,7 +24,12 @@ it just logged counts.
 from vmn_exp._base import VMN_LOGGER
 from vmn_exp.core.app_conf import read_experiment_conf
 from vmn_exp.core.fold import fold_log
-from vmn_exp.core.index import direct_snapshot, indexed_snapshot, shared_index, snapshot_of_folds
+from vmn_exp.core.index import (
+    direct_snapshot,
+    indexed_snapshot,
+    shared_index,
+    snapshot_of_folds,
+)
 from vmn_exp.core.index_point import index_path, point_view
 from vmn_exp.core.log import load_log
 from vmn_exp.core.query import filter_rows

@@ -7,8 +7,8 @@ import sys
 import types
 from dataclasses import dataclass, field
 from typing import List, Optional
-import pytest
 
+import pytest
 
 # ---------------------------------------------------------------------------
 # Fake MLflow object tree
@@ -175,7 +175,7 @@ def test_paginates_runs_multiple_pages():
     mod = fresh_import()
     results = list(mod.iter_runs("fake://uri", client=client))
     assert len(results) == 6
-    assert len(client.search_runs_calls) == 3  # 3 pages × 2 runs
+    assert len(client.search_runs_calls) == 3  # 3 pages x 2 runs
 
 
 def test_neutral_dict_fields_present():

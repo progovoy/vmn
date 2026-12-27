@@ -3,7 +3,6 @@
 legacy ``experiment.storage``. Outside a checkout there is no conf: the
 environment alone names the store."""
 import pytest
-
 from fakes.clock import FakeClock
 from fakes.env import FakeEnv
 from vmn_exp.core.app_conf import read_app_conf

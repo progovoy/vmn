@@ -6,7 +6,6 @@ import random
 import tracemalloc
 
 import pytest
-
 from vmn_exp.core import shared_map
 from vmn_exp.core.shared_map import SharedMap
 

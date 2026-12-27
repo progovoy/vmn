@@ -12,10 +12,8 @@ import tempfile
 
 import boto3
 import pytest
-from moto import mock_aws
-
 from exp_helpers import _bootstrap, _storage
-
+from moto import mock_aws
 from vmn_exp.sdk import start_run
 from vmn_exp.sdk.models import (
     download_model,
@@ -132,7 +130,7 @@ def test_alias_and_get_model_version(app_layout):
     assert by_latest2["n"] == 1
 
     # Move alias to a new version
-    meta2 = register_model("bert", run=run, storage=storage)
+    register_model("bert", run=run, storage=storage)
     set_alias("bert", "production", 2, storage=storage)
     updated = get_model_version("bert@production", storage=storage)
     assert updated["n"] == 2

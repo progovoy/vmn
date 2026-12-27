@@ -7,14 +7,13 @@ between two requests is put in by hand."""
 from datetime import datetime, timezone
 
 import pytest
-from fastapi.testclient import TestClient
-
 from fakes.clock import FakeClock
 from fakes.console import FakeConsole
 from fakes.env import FakeEnv
 from fakes.host import FakeHost
 from fakes.processes import FakeProcesses
 from fakes.random import FakeRandom
+from fastapi.testclient import TestClient
 from similar_seed import seed, verstr
 from version_stamp.core.logging import init_stamp_logger
 from vmn_exp.core.ports import IO

@@ -1,12 +1,12 @@
 """Run trees stay iterative however deep, and a run page's tree lookup costs a
 dict lookup when its edges provider is cheap."""
-from datetime import datetime, timezone
 from collections.abc import Mapping
+from datetime import datetime, timezone
 
 from vmn_exp.core import status as st
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.core.tree import annotate_tree, subtree_status
 from vmn_exp.ui.readers import experiment_detail
-from vmn_exp.core.real_io import RealClock
 
 DEPTH = 5000
 

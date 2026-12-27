@@ -12,11 +12,10 @@ import pytest
 
 pytest.importorskip("fastapi")
 from fastapi.testclient import TestClient
-
 from vmn_exp.core.output_log import OUTPUT_LOG_PATH
+from vmn_exp.core.real_io import RealClock, RealHost, RealRandom, real_io
 from vmn_exp.sdk.run import Run, _real_process_hooks
 from vmn_exp.storage.local import LocalSnapshotStorage
-from vmn_exp.core.real_io import RealClock, RealHost, RealRandom, real_io
 
 APP = "app"
 V = "1.0.0-dev.sym"

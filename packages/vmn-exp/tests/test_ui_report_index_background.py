@@ -2,11 +2,11 @@
 itself: a journal catch-up took minutes on a busy store and held every
 experiments list waiting on its comment counts."""
 import threading
+import time
 import types
 
 from vmn_exp.ui import report_index
 from vmn_exp.ui.report_index import ReportIndexes
-import time
 
 
 class _SlowIndex:

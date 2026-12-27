@@ -5,18 +5,16 @@ import os
 import pytest
 from exp_helpers import _bootstrap
 from s3_helpers import BUCKET, PREFIX, mocked_bucket, raw_keys
-
 from vmn_exp.core import writer
+from vmn_exp.core.real_io import RealClock, real_io
 from vmn_exp.core.storage_resolve import (
     _get_experiment_storage,
     resolve_experiment_storage,
 )
 from vmn_exp.core.writer import allocate_run_verstr
+from vmn_exp.storage.areas import local_store_root
 from vmn_exp.storage.local import LocalSnapshotStorage
 from vmn_exp.storage.uri import s3_uri
-from vmn_exp.storage.areas import local_store_root
-from vmn_exp.core.real_io import RealClock
-from vmn_exp.core.real_io import real_io
 from writer_args import process_suffix
 
 URI = s3_uri(BUCKET, PREFIX)

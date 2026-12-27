@@ -12,9 +12,8 @@ from anyio import to_thread, wait_all_tasks_blocked
 
 pytest.importorskip("fastapi")
 from fastapi.testclient import TestClient
-
-from vmn_exp.ui.thread_limiters import capacity_limiter
 from vmn_exp.core.real_io import real_io
+from vmn_exp.ui.thread_limiters import capacity_limiter
 
 
 async def _borrowed_after_a_newcomer_races_a_woken_waiter(limiter):

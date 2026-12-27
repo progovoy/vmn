@@ -1,7 +1,6 @@
 """vmn-exp rerun places each dep at its recorded base (``dep_base_commits``),
 not its stamp changeset, and a rerun's record keeps those bases."""
 from test_exp_rerun_workdir import _commit, _git, _metadata, _prepare, ws  # noqa: F401
-
 from version_stamp import api
 from version_stamp.devversion.apply import dep_base_commit
 from vmn_exp.core import rerun

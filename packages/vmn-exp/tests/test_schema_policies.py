@@ -9,7 +9,6 @@ import time
 
 import pytest
 from bench_timing import fastest
-
 from vmn_exp.core import metric_summary, step_metric
 from vmn_exp.core.index_views import SchemaRows
 

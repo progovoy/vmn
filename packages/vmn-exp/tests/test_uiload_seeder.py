@@ -9,11 +9,11 @@ import pytest
 from bench_timing import fastest
 from job_rollup_reference import settled_of
 from uiload import seeder
+from vmn_exp.core.real_io import RealClock, real_io
 from vmn_exp.core.tree import rollup_status
 from vmn_exp.sdk.reader import list_runs
 from vmn_exp.snapshot import open_storage
 from vmn_exp.storage.areas import local_store_root
-from vmn_exp.core.real_io import RealClock, real_io
 
 APP = "loadapp"
 SEED_SEC = 10.0

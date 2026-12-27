@@ -3,8 +3,9 @@ import contextlib
 import threading
 import time
 
-from uiload.ui_server import free_port
 from vmn_exp.core.real_io import real_io
+
+from uiload.ui_server import free_port
 
 START_TIMEOUT_SEC = 20
 

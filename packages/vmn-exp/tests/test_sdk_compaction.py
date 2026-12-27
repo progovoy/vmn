@@ -6,15 +6,13 @@ import threading
 import time
 
 from exp_helpers import _PY, _SRC_PATH
-
 from vmn_exp.core.metric_files import indexed_name, is_stream_file
-from vmn_exp.core.real_io import RealClock, RealHost, RealRandom
+from vmn_exp.core.real_io import RealClock, RealHost, RealRandom, real_io
 from vmn_exp.core.streams import display_writer
 from vmn_exp.core.writer import get_writer_id
 from vmn_exp.sdk.run import Run, _real_process_hooks
 from vmn_exp.snapshot import LocalSnapshotStorage
 from vmn_exp.storage.cached import CachedSnapshotStorage
-from vmn_exp.core.real_io import real_io
 
 APP = "app"
 VERSTR = "0.0.1-dev.aaaaaaa.bbbbbbb"

@@ -4,7 +4,7 @@ import pytest
 
 fastapi = pytest.importorskip("fastapi")
 
-from exp_helpers import _init_app, _run_vmn_init, _stamp_app
+from exp_helpers import _init_app, _run_vmn_init, _stamp_app  # noqa: E402
 from vmn_exp.core.real_io import real_io  # noqa: E402
 
 

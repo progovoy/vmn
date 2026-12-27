@@ -5,12 +5,11 @@ from types import SimpleNamespace
 import pytest
 
 pytest.importorskip("fastapi")
-from fastapi import HTTPException  # noqa: E402
-
-from vmn_exp.registry.names import valid_alias_name, valid_model_name  # noqa: E402
-from vmn_exp.ui.auth.device import DeviceFlow, DeviceFlowError  # noqa: E402
-from vmn_exp.ui.body_checks import comment_links, workspace_fields  # noqa: E402
-from vmn_exp.ui.routes_comments import parse_target  # noqa: E402
+from fastapi import HTTPException
+from vmn_exp.registry.names import valid_alias_name, valid_model_name
+from vmn_exp.ui.auth.device import DeviceFlow, DeviceFlowError
+from vmn_exp.ui.body_checks import comment_links, workspace_fields
+from vmn_exp.ui.routes_comments import parse_target
 
 WRONG = (7, [1], {"a": 1})
 

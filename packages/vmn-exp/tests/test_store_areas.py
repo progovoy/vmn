@@ -2,13 +2,12 @@
 import os
 
 import boto3
-
 from s3_helpers import BUCKET, mocked_bucket
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.storage import areas
 from vmn_exp.storage.local import LocalSnapshotStorage
 from vmn_exp.storage.open import open_storage
 from vmn_exp.storage.registry import open_store
-from vmn_exp.core.real_io import RealClock
 
 VERSTR = "1.0.0-dev.abc1234"
 

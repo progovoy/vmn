@@ -2,7 +2,6 @@
 import re
 
 from exp_helpers import _bootstrap, _exp, _storage
-
 from vmn_exp.core.log import experiment_row
 
 _ROW_RE = re.compile(r"^\s*\[(\d+)\]\s+(\S+)")

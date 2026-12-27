@@ -10,7 +10,6 @@ import os
 import pytest
 import yaml
 from exp_helpers import _storage
-
 from vmn_exp.core.index import indexed_status_rows
 from vmn_exp.sdk.reader import get_run, list_runs
 
@@ -37,10 +36,9 @@ def _write(app_layout, verstr, losses, second):
 def _append(app_layout, verstr, losses, start=0):
     os.makedirs(os.path.dirname(os.path.join(_exp_dir(app_layout, verstr), "log/w0.jsonl")), exist_ok=True)
     with open(os.path.join(_exp_dir(app_layout, verstr), "log/w0.jsonl"), "a") as f:
-        for i, loss in enumerate(losses, start):
-            f.write(json.dumps({"timestamp": f"2026-09-21T12:05:{i:02d}Z",
+        f.writelines(json.dumps({"timestamp": f"2026-09-21T12:05:{i:02d}Z",
                                 "type": "metrics", "step": i,
-                                "values": {"loss": loss}}) + "\n")
+                                "values": {"loss": loss}}) + "\n" for i, loss in enumerate(losses, start))
     os.utime(_exp_dir(app_layout, verstr))  # as vmn's own append does
 
 

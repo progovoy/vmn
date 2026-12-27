@@ -2,7 +2,6 @@
 only when that stored state is unfinished and of the same attempt, by one
 conditional write on the stored version token."""
 import yaml
-
 from vmn_exp.core.state_cas import publish_final_if_unfinished
 from vmn_exp.core.status import RUN_STATE_FILE
 

@@ -3,7 +3,12 @@
 per page — validated when settings are parsed, read tolerantly from a conf."""
 import pytest
 import yaml
-from vmn_exp.core.app_settings import MAX_VIEWS, SettingsError, parse_settings, views_entries
+from vmn_exp.core.app_settings import (
+    MAX_VIEWS,
+    SettingsError,
+    parse_settings,
+    views_entries,
+)
 
 GOOD = """\
 ui:

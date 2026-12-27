@@ -5,7 +5,6 @@ import os
 import pytest
 import yaml
 from exp_helpers import _storage
-
 from vmn_exp.core.lineage import artifact_ref_uri
 
 fastapi = pytest.importorskip("fastapi")
@@ -27,8 +26,7 @@ def _write_run(app_layout, verstr, entries, second):
         yaml.dump({"format_version": 1, **meta}, f)
     os.makedirs(os.path.dirname(os.path.join(path, "log/w0.jsonl")), exist_ok=True)
     with open(os.path.join(path, "log/w0.jsonl"), "w") as f:
-        for entry in entries:
-            f.write(json.dumps(entry) + "\n")
+        f.writelines(json.dumps(entry) + "\n" for entry in entries)
 
 
 def _chain(app_layout):

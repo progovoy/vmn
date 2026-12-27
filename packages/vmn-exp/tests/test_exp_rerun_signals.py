@@ -7,10 +7,9 @@ import subprocess
 import time
 
 import pytest
-from filelock import FileLock, Timeout
 from exp_helpers import _PY, _SRC_PATH, _storage
+from filelock import FileLock, Timeout
 from rerun_helpers import meta, original_run, run_names, worktrees
-
 from vmn_exp.core.status import load_run_state
 
 TIMEOUT = 90

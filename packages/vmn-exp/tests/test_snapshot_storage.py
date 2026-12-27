@@ -1,17 +1,17 @@
 """Snapshot storage backends: S3 round-trips, cached-storage error
 propagation and the collision-free dev verstr a new record claims."""
-from unittest.mock import ANY, MagicMock, patch as mock_patch
+from unittest.mock import ANY, MagicMock
+from unittest.mock import patch as mock_patch
 
 import boto3
 import pytest
 import yaml
 from moto import mock_aws
-
+from version_stamp.core.logging import init_stamp_logger
+from version_stamp.core.version_math import deserialize_vmn_version
 from vmn_exp.snapshot import LocalSnapshotStorage, _unique_snapshot_verstr
 from vmn_exp.storage.cached import CachedSnapshotStorage
 from vmn_exp.storage.s3 import S3SnapshotStorage
-from version_stamp.core.logging import init_stamp_logger
-from version_stamp.core.version_math import deserialize_vmn_version
 
 
 @mock_aws

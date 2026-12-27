@@ -12,7 +12,6 @@ import subprocess
 import pytest
 from exp_helpers import _experiment, _init_app, _run_vmn_init, _stamp_app
 from version_stamp.core.constants import INIT_COMMIT_MESSAGE
-
 from vmn_exp.sdk import start_run
 
 CUSTOM = "# kept by the user\nver.yml\n"

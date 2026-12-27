@@ -126,12 +126,11 @@ def _experiment(policy):
 
 
 def _case(kind, root, db, serve_sec):
+    import scale_store
     from vmn_exp.core.gc_pause import freeze_long_lived
     from vmn_exp.core.index import ExperimentIndex
     from vmn_exp.ui.diag.gc_pauses import GcPauses
     from vmn_exp.ui.leaderboard_cache import LeaderboardCache
-
-    import scale_store
 
     pauses, out = GcPauses(recent=10_000), {"kind": kind}
     gc.callbacks.append(pauses.callback)

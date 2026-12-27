@@ -5,20 +5,19 @@ before the next batch's rows held the board back (at 100k S3 runs half of
 the load's GETs were such segments)."""
 import threading
 
-from vmn_exp.core import index as index_module
-from vmn_exp.core import index_sweep_behind
-from vmn_exp.core.index import ExperimentIndex
-
 from test_fix_index_s3_rows_first import (  # noqa: F401  (the s3 fixture)
     APP,
-    N,
     SEGMENTS,
+    N,
     _hold_segment_reads,
     _rows_once,
     _seed,
     _storage,
     s3,
 )
+from vmn_exp.core import index as index_module
+from vmn_exp.core import index_sweep_behind
+from vmn_exp.core.index import ExperimentIndex
 
 
 def test_every_row_publishes_before_any_rest_is_read(s3, tmp_path, monkeypatch):  # noqa: F811

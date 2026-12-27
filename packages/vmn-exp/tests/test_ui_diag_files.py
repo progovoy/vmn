@@ -7,12 +7,11 @@ import threading
 import time
 
 import pytest
-
+from vmn_exp.core.real_io import real_io
 from vmn_exp.ui import diag
 from vmn_exp.ui.diag import dump_files
-from vmn_exp.core.real_io import real_io
 
-NAME = re.compile(r"^diag-\d{8}T\d{6}Z-%d\.json$" % os.getpid())
+NAME = re.compile(rf"^diag-\d{{8}}T\d{{6}}Z-{os.getpid()}\.json$")
 
 
 def _wait_for_files(directory, n=1, timeout=10):

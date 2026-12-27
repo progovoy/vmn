@@ -6,7 +6,6 @@ from types import SimpleNamespace
 import boto3
 import pytest
 from moto import mock_aws
-
 from version_stamp.cli.args import parse_user_commands
 from vmn_exp.cli.checkout_store import CwdCheckout
 from vmn_exp.core.real_io import RealClock

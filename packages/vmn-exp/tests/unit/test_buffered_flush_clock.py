@@ -3,7 +3,6 @@ handed (plan 44 G10)."""
 import pytest
 from deferred_ship_fakes import FakeBucket
 from fakes.clock import FakeClock
-
 from vmn_exp.core.metric_block import encode_block
 from vmn_exp.core.metric_columns import Columns
 from vmn_exp.storage import buffered

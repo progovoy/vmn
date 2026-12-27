@@ -4,10 +4,10 @@ Scores every param over the runs ``list --query`` would show (archived ones
 only with ``--archived``) — see :mod:`vmn_exp.core.importance` — and prints a
 table, most important first, or the raw entries with ``--json``.
 """
+from version_stamp.api import VMN_LOGGER
 from vmn_exp.cli.views import dumps
 from vmn_exp.core.query import QueryError
 from vmn_exp.sdk.reader import param_importance
-from version_stamp.api import VMN_LOGGER
 
 BAR_WIDTH = 20
 

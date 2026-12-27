@@ -4,7 +4,6 @@
 Core takes the time a writer stamps and waits on as parameters; this module
 adapts the SDK's :class:`~vmn_exp.core.ports.Clock` its callers are handed.
 """
-from vmn_exp.core.ports import wall_seconds
 from version_stamp.store import marker as _core
 from version_stamp.store.marker import (  # noqa: F401 - re-exported
     LAYOUT,
@@ -19,6 +18,7 @@ from version_stamp.store.marker import (  # noqa: F401 - re-exported
     require_store,
     root_of,
 )
+from vmn_exp.core.ports import wall_seconds
 
 
 def new_marker(clock):

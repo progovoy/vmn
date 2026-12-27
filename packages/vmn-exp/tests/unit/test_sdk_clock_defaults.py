@@ -2,7 +2,6 @@
 none falls back to the real one (plan 44 G11 Part A)."""
 import pytest
 from fakes.clock import FakeClock
-
 from vmn_exp.core.alerts.config import AlertConfig
 from vmn_exp.core.alerts.dispatch import Alerter
 from vmn_exp.core.index_vmx_check import VmxCheck

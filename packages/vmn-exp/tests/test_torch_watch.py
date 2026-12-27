@@ -7,14 +7,14 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from vmn_exp.core.histogram import histogram
-from vmn_exp.core.media import MAX_HISTOGRAM_STEPS, media_index
-from vmn_exp.integrations import torch_watch
-from vmn_exp.integrations.torch_watch import unwatch, watch
-from vmn_exp.sdk.run import Run, _real_process_hooks
-from vmn_exp.snapshot import LocalSnapshotStorage
-from vmn_exp.storage.cached import CachedSnapshotStorage
-from vmn_exp.core.real_io import RealClock, RealHost, RealRandom
+from vmn_exp.core.histogram import histogram  # noqa: E402
+from vmn_exp.core.media import MAX_HISTOGRAM_STEPS, media_index  # noqa: E402
+from vmn_exp.core.real_io import RealClock, RealHost, RealRandom  # noqa: E402
+from vmn_exp.integrations import torch_watch  # noqa: E402
+from vmn_exp.integrations.torch_watch import unwatch, watch  # noqa: E402
+from vmn_exp.sdk.run import Run, _real_process_hooks  # noqa: E402
+from vmn_exp.snapshot import LocalSnapshotStorage  # noqa: E402
+from vmn_exp.storage.cached import CachedSnapshotStorage  # noqa: E402
 
 APP = "app"
 VERSTR = "0.0.1-dev.aaaaaaa.ccccccc"

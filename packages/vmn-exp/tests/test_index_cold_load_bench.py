@@ -11,11 +11,11 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-import pytest  # noqa: E402
-from bench_timing import fastest_each  # noqa: E402
-from uiload import s3bench, s3bench_seed  # noqa: E402
-from vmn_exp.core.index import ExperimentIndex  # noqa: E402
-from vmn_exp.storage.registry import open_store  # noqa: E402
+import pytest
+from bench_timing import fastest_each
+from uiload import s3bench, s3bench_seed
+from vmn_exp.core.index import ExperimentIndex
+from vmn_exp.storage.registry import open_store
 
 PARAMS = {"runs": 6000, "stuck": 60, "segments": 30, "seed": 0}
 LATENCY_MS = 30

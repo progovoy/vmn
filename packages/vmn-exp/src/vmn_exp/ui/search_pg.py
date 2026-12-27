@@ -51,7 +51,7 @@ class PgRowSearch:
         with pg_pool.org_tx(self._dsn, key[0]) as conn:
             # Serializes writers across a leader handover (and git workspaces'
             # replicas, which each write their own index's rows).
-            conn.execute("SELECT pg_advisory_xact_lock(hashtext(%s))", ("search:%s:%s:%s" % key,))
+            conn.execute("SELECT pg_advisory_xact_lock(hashtext(%s))", ("search:{}:{}:{}".format(*key),))
             if entries:
                 conn.execute(_UPSERT, key + (verstrs, positions, data))
             if removed is None:

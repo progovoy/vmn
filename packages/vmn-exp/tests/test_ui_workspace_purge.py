@@ -1,6 +1,5 @@
 """Disconnecting a workspace purges its cache rows after 7 days (plan 11 §6.3)."""
 import pytest
-
 from vmn_exp.ui.purge import PURGE_AFTER_SEC, purge_disconnected
 from vmn_exp.ui.workspaces import WorkspaceManager
 

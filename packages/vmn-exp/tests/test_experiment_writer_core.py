@@ -10,6 +10,7 @@ import os
 
 import pytest
 import yaml
+from vmn_exp.core.real_io import real_io
 from vmn_exp.core.record_format import RECORD_FORMAT_VERSION
 from vmn_exp.core.status import CREATED, RUN_STATE_FILE, derive_status, load_run_state
 from vmn_exp.core.streams import display_writer
@@ -26,7 +27,6 @@ from vmn_exp.core.writer import (
     save_artifact,
     save_run_state,
 )
-from vmn_exp.core.real_io import real_io
 from writer_args import process_suffix, process_writer
 
 

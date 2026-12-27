@@ -6,20 +6,19 @@ supervisor, the SDK's finish). ``stuck`` cannot be — the process is gone — s
 """
 import datetime
 import os
+import time
 
 import yaml
 from alert_helpers import WebhookReceiver, dead_url
 from exp_helpers import _PY, _bootstrap, _experiment, _storage, extract_dev_verstr
-
 from vmn_exp.core.alerts import (
     ALERTS_FILE,
     Alerter,
     load_alert_config,
     watch_app,
 )
-from vmn_exp.core.status import RUN_STATE_FILE, load_run_state
-import time
 from vmn_exp.core.real_io import RealClock
+from vmn_exp.core.status import RUN_STATE_FILE, load_run_state
 
 
 def _iso(dt):

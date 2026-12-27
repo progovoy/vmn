@@ -1,7 +1,6 @@
 """The SDK's storage leaf modules are core's ``version_stamp.store`` ones
 (plan 45 P5b): one implementation, every SDK name still importable."""
 import pytest
-
 from version_stamp.store import areas as core_areas
 from version_stamp.store import per_process as core_per_process
 from version_stamp.store import uri as core_uri

@@ -6,7 +6,6 @@ produce, so these guard the one predicate the CLI, the REST API, the ui and the
 SDK all share.
 """
 import pytest
-
 from vmn_exp.core.query import (
     QueryError,
     compile_query,

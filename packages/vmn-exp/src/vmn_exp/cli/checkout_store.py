@@ -7,7 +7,10 @@ one, the flags and the environment alone (no git)."""
 from types import SimpleNamespace
 
 from vmn_exp.core.storage_resolve import (
-    _get_experiment_storage, resolve_experiment_storage, try_repo_root)
+    _get_experiment_storage,
+    resolve_experiment_storage,
+    try_repo_root,
+)
 
 APP_NAME_ENV = "VMN_APP_NAME"
 

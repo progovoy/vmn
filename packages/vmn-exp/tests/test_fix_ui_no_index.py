@@ -4,10 +4,10 @@ import os
 
 from vmn_exp.core.real_io import RealClock, real_io
 from vmn_exp.snapshot import open_storage
+from vmn_exp.storage.areas import local_store_root
 from vmn_exp.storage.files import INDEX_CACHE_FILE
 from vmn_exp.ui.experiment_source import ExperimentSource
 from vmn_exp.ui.workspaces import Workspace
-from vmn_exp.storage.areas import local_store_root
 
 APP = "app"
 

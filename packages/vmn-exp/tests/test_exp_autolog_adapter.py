@@ -13,13 +13,11 @@ import sys
 import types
 
 import pytest
-
 from vmn_exp.sdk import autolog as autolog_fn
 from vmn_exp.sdk import autolog_disable
 from vmn_exp.sdk import run as run_module
-from vmn_exp.sdk.autolog import SUPPORTED_FRAMEWORKS, _PATCH_MARKER
+from vmn_exp.sdk.autolog import _PATCH_MARKER, SUPPORTED_FRAMEWORKS
 from vmn_exp.sdk.autolog_adapter import _adapter
-
 
 # ---------------------------------------------------------------------------
 # Shared helpers
@@ -122,7 +120,7 @@ def test_watch_submodule_patches_on_submodule_import(tmp_path):
         autolog_fn(frameworks=[pkg])
 
         # Import top-level — must NOT trigger patching (top-level is not watched)
-        top = importlib.import_module(pkg)
+        importlib.import_module(pkg)
         assert full_sub not in sys.modules, "submodule must not be imported yet"
 
         # Import submodule — MUST trigger patching

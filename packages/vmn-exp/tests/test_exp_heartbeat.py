@@ -9,7 +9,6 @@ import threading
 import time
 
 import pytest
-
 from vmn_exp.sdk.heartbeat import Heartbeat
 
 TICK = 0.02

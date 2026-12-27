@@ -1,9 +1,9 @@
 """``vmn-exp lineage <app> -v <ref> [--depth N] [--json]``: the runs a run
 consumed from and fed, the registry versions it used and the ones registered
 from it."""
+from version_stamp.api import VMN_LOGGER
 from vmn_exp.cli.views import dumps
 from vmn_exp.sdk.reader import get_lineage
-from version_stamp.api import VMN_LOGGER
 
 
 def _node_line(node, app_name):

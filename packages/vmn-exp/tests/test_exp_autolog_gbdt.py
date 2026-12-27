@@ -11,7 +11,6 @@ import sys
 import types
 
 import pytest
-
 from vmn_exp.sdk import autolog, autolog_disable
 from vmn_exp.sdk import run as run_module
 

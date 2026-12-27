@@ -18,7 +18,12 @@ from vmn_exp.core.log import load_log
 from vmn_exp.registry.digest import local_digest
 from vmn_exp.registry.fold import fold_registry
 from vmn_exp.registry.log import read_entries
-from vmn_exp.registry.store import ensure_model, get_version, list_versions, register_version
+from vmn_exp.registry.store import (
+    ensure_model,
+    get_version,
+    list_versions,
+    register_version,
+)
 
 
 def producer_output(storage, app, verstr, path) -> dict | None:

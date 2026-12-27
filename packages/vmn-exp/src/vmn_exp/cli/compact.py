@@ -9,9 +9,16 @@ Running runs are never compacted: their writer still appends to the stream.
 from vmn_exp._base import VMN_LOGGER
 from vmn_exp.core import index as experiment_index
 from vmn_exp.core.fork import resolve_run
-from vmn_exp.core.metric_compact import compact_record
 from vmn_exp.core.log_compact import compact_record_logs
-from vmn_exp.core.status import FAILED, MIN_STALE_SEC, RUNNING, STUCK, SUCCEEDED, derive_status
+from vmn_exp.core.metric_compact import compact_record
+from vmn_exp.core.status import (
+    FAILED,
+    MIN_STALE_SEC,
+    RUNNING,
+    STUCK,
+    SUCCEEDED,
+    derive_status,
+)
 
 FINISHED = (SUCCEEDED, FAILED)
 DEAD = (FAILED, STUCK)

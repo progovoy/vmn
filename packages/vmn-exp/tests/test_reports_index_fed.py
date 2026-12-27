@@ -1,8 +1,8 @@
 """A report index fed by the workspace's journal follower reads no journal of
 its own; unfed (or once its feeder stops) it follows the journal itself."""
 import pytest
-
 from vmn_exp.core.journal_reader import JournalReader
+from vmn_exp.core.real_io import RealRandom, real_io
 from vmn_exp.reports import comments
 from vmn_exp.reports import index as rindex
 from vmn_exp.reports import store as rstore
@@ -10,8 +10,6 @@ from vmn_exp.reports.index import ReportIndex
 from vmn_exp.storage.journal import journaled
 from vmn_exp.storage.journal_sinks import journal_list_fn
 from vmn_exp.storage.local import LocalSnapshotStorage
-from vmn_exp.core.real_io import RealRandom
-from vmn_exp.core.real_io import real_io
 
 TARGET = ("run", "trainer", "0.1.0-dev.a")
 

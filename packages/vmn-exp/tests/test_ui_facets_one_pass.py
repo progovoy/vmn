@@ -5,9 +5,8 @@ before anything is computed."""
 import pytest
 from fakes.clock import FakeClock
 from leaderboard_fleet import T0, Fleet
-from vmn_exp.ui.leaderboard_cache import LeaderboardCache
-
 from vmn_exp.ui import leaderboard_answers, leaderboard_cache
+from vmn_exp.ui.leaderboard_cache import LeaderboardCache
 
 
 @pytest.fixture

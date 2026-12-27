@@ -1,6 +1,5 @@
 """The pure log-folding core shared by the CLI, the ui readers and the SDK."""
 import pytest
-
 from vmn_exp.core.log import (
     effective_params,
     entry_params,

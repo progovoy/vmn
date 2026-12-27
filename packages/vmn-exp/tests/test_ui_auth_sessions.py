@@ -5,10 +5,10 @@ import pytest
 
 pytest.importorskip("fastapi")
 
+from vmn_exp.core.real_io import RealRandom
 from vmn_exp.ui.auth.principal import ADMIN, Principal
 from vmn_exp.ui.auth.sessions import SessionService
 from vmn_exp.ui.control_plane import SQLiteControlPlane
-from vmn_exp.core.real_io import RealRandom
 
 
 class _Clock:

@@ -111,10 +111,10 @@ def register(app, api_prefix, inputs, cache, comments_of=None, aggregate_of=None
         request: Request,
         ws_name: str,
         app_tag: str,
-        page: PageParams = Depends(),
-        grouping: GroupParams = Depends(),
-        tree: TreeParams = Depends(),
-        job_agg: JobAggParams = Depends(),
+        page: PageParams = Depends(),  # noqa: B008 (how FastAPI declares it)
+        grouping: GroupParams = Depends(),  # noqa: B008 (how FastAPI declares it)
+        tree: TreeParams = Depends(),  # noqa: B008 (how FastAPI declares it)
+        job_agg: JobAggParams = Depends(),  # noqa: B008 (how FastAPI declares it)
     ):
         snapshot, schema = inputs(ws_name, app_tag)
         _check_order(page.order)

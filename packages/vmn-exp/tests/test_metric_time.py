@@ -2,7 +2,6 @@
 import datetime
 
 import pytest
-
 from vmn_exp._base import now_iso
 from vmn_exp.core.metric_time import iso_to_us, us_to_iso
 

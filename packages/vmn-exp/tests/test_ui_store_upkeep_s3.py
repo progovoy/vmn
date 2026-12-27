@@ -10,16 +10,15 @@ import yaml
 
 moto = pytest.importorskip("moto")
 import boto3  # noqa: E402
-
 from vmn_exp.core import index as experiment_index  # noqa: E402
 from vmn_exp.core.metric_stream import MetricWriter  # noqa: E402
+from vmn_exp.core.real_io import RealClock  # noqa: E402
 from vmn_exp.core.status import RUN_STATE_FILE  # noqa: E402
 from vmn_exp.core.writer import create_run  # noqa: E402
 from vmn_exp.storage import s3_stats  # noqa: E402
 from vmn_exp.storage.s3 import S3SnapshotStorage  # noqa: E402
 from vmn_exp.ui.store_upkeep import AppUpkeep  # noqa: E402
-from vmn_exp.core.real_io import RealClock
-from writer_args import process_suffix, process_writer
+from writer_args import process_suffix, process_writer  # noqa: E402
 
 APP = "my_app"
 CODE = "0.0.1-dev.abc.def"

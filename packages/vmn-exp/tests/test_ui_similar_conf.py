@@ -8,11 +8,11 @@ import yaml
 from fakes.clock import FakeClock
 from similar_ui_fixture import OTHER, TARGET, TWIN, client_for
 from vmn_exp.core.app_conf import read_experiment_conf
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.core.similar_search import find
 from vmn_exp.core.similar_weights import SIGNALS
 from vmn_exp.snapshot import open_storage
 from vmn_exp.storage.areas import local_store_root
-from vmn_exp.core.real_io import RealClock
 
 pytest.importorskip("fastapi")
 

@@ -8,7 +8,7 @@ import logging
 import tempfile
 
 import pytest
-
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.core.status import load_run_state
 from vmn_exp.sdk import start_run
 from vmn_exp.sdk.state_publisher import RunStatePublisher
@@ -16,7 +16,6 @@ from vmn_exp.storage import buffered
 from vmn_exp.storage.buffered import BufferedRemoteStorage
 from vmn_exp.storage.files import METADATA_FILE
 from vmn_exp.storage.local import LocalSnapshotStorage
-from vmn_exp.core.real_io import RealClock
 
 APP = "app"
 CODE = "2.0.251-dev.852cb2d.0000000"

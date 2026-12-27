@@ -3,14 +3,12 @@ the model/dataset versions it used, and ``version_lineage`` answers "who made
 version V and which runs used it" (plan 06)."""
 import pytest
 from test_sdk_usage import FakeRun, _model, _storage
-
-from vmn_exp.core.real_io import RealClock
+from vmn_exp.core.real_io import RealClock, real_io
 from vmn_exp.registry.lineage import app_indexes, version_lineage
 from vmn_exp.registry.log import set_version_status
 from vmn_exp.sdk.datasets import register_dataset
 from vmn_exp.sdk.reader import get_lineage
 from vmn_exp.sdk.usage import use_dataset, use_model
-from vmn_exp.core.real_io import real_io
 
 PRODUCER = ("trainer", "0.0.1-dev.aaa")
 

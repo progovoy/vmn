@@ -38,7 +38,12 @@ from vmn_exp.core.status import (
     parse_iso,
     run_state_observed_at,
 )
-from vmn_exp.core.writer import append_to_log, create_log_entry, flush_log, save_run_state
+from vmn_exp.core.writer import (
+    append_to_log,
+    create_log_entry,
+    flush_log,
+    save_run_state,
+)
 
 # What a previous ending left in the state; a new ending says its own.
 _ENDING_FIELDS = ("error", "end_reason", "signal", "received_signal")

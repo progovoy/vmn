@@ -13,7 +13,6 @@ import pytest
 pytest.importorskip("fastapi")
 
 from test_fix_ui_perf_series import APP, BASE, _client, _run
-
 from vmn_exp.core.metric_columns import Columns
 from vmn_exp.core.metric_index_file import build_index
 from vmn_exp.core.series_reader import SeriesReader

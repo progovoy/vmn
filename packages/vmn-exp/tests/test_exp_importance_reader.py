@@ -1,11 +1,11 @@
 """vmn_exp.sdk.reader.param_importance: importance over an app's filtered runs."""
 import os
-import pytest
 
+import pytest
 from vmn_exp.core.query import QueryError
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.sdk.reader import param_importance
 from vmn_exp.storage.open import open_storage
-from vmn_exp.core.real_io import RealClock
 
 APP = "app"
 

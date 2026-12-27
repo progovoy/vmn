@@ -4,13 +4,12 @@ import os
 import boto3
 import pytest
 from moto import mock_aws
-
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.registry.store import ensure_model
+from vmn_exp.storage.areas import local_store_root
 from vmn_exp.storage.open import open_storage
 from vmn_exp.storage.s3 import S3SnapshotStorage
 from vmn_exp.ui.readers.experiments import list_apps, list_apps_from_storage
-from vmn_exp.storage.areas import local_store_root
-from vmn_exp.core.real_io import RealClock
 
 BUCKET = "vmn-test-bucket"
 PREFIX = "exps"

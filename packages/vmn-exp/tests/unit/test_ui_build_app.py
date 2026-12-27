@@ -4,16 +4,16 @@ ones from the given IO, and ``create_app`` requires that IO."""
 import argparse
 
 import pytest
-from fastapi.testclient import TestClient
-
 from fakes.clock import FakeClock
 from fakes.console import FakeConsole
 from fakes.env import FakeEnv
 from fakes.host import FakeHost
 from fakes.processes import FakeProcesses
 from fakes.random import FakeRandom
+from fastapi.testclient import TestClient
 from vmn_exp.core import writer
 from vmn_exp.core.ports import IO
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.storage.open import open_storage
 from vmn_exp.ui.app_deps import ServerDeps, real_deps
 from vmn_exp.ui.cli import server_app
@@ -23,7 +23,6 @@ from vmn_exp.ui.refresher import InlineRefresher, Refresher
 from vmn_exp.ui.server import build_app, create_app
 from vmn_exp.ui.store_upkeep import StoreUpkeep
 from vmn_exp.ui.workspaces import WorkspaceManager
-from vmn_exp.core.real_io import RealClock
 
 RUN = "0.0.1-dev.a"
 SERVER = dict(control_plane=None, background_refresh=False, read_only=False, keep_warm=None)

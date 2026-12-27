@@ -29,9 +29,6 @@ from __future__ import annotations
 from vmn_exp._base import yaml_safe_load
 from vmn_exp.core.record_format import readable, stamped
 from vmn_exp.registry.fold import now_iso
-from vmn_exp.storage.areas import REGISTRY
-from vmn_exp.storage.files import METADATA_FILE
-from vmn_exp.storage.s3_base import parallel_map
 from vmn_exp.registry.names import (
     HEADER_RECORD,
     KINDS,
@@ -40,6 +37,9 @@ from vmn_exp.registry.names import (
     valid_model_name,
     version_record_name,
 )
+from vmn_exp.storage.areas import REGISTRY
+from vmn_exp.storage.files import METADATA_FILE
+from vmn_exp.storage.s3_base import parallel_map
 
 _MAX_REGISTER_RETRIES = 200
 

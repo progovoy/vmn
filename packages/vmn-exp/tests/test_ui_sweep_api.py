@@ -4,7 +4,6 @@
 import os
 
 import pytest
-
 from test_sweep_cli import _status, _trials, _vmn_exp
 from test_sweep_sdk_trials import _sdk_sweep
 

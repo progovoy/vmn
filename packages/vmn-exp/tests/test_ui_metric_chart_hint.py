@@ -5,16 +5,15 @@ from exp_helpers import _bootstrap
 
 pytest.importorskip("fastapi")
 
-from test_ui_metric_schema import (  # noqa: E402
+from test_ui_metric_schema import (
     APP,
     _base,
     _client,
     _set_metrics,
     _store_run,
+    s3_client,  # noqa: F401  (fixture)
 )
-from test_ui_metric_schema import s3_client  # noqa: E402,F401  (fixture)
-
-from vmn_exp.sdk import start_run  # noqa: E402
+from vmn_exp.sdk import start_run
 
 
 def test_detail_lists_metric_charts_from_run_and_conf(app_layout):

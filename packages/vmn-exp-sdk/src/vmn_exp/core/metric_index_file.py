@@ -22,7 +22,13 @@ from their columns (:mod:`~vmn_exp.core.vmx_write_order`).
 import json
 import zlib
 
-from vmn_exp.core.metric_columns import Columns, key_summary, pack_deltas, pack_floats, point
+from vmn_exp.core.metric_columns import (
+    Columns,
+    key_summary,
+    pack_deltas,
+    pack_floats,
+    point,
+)
 from vmn_exp.core.metric_index_layout import (
     CHUNK_POINTS,
     LOD_SIZES,

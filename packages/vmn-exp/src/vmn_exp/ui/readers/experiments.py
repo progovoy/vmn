@@ -12,8 +12,8 @@ from vmn_exp.core.log import load_log as _load_log
 from vmn_exp.core.query import filter_rows
 from vmn_exp.core.query_extra import lean_extra
 from vmn_exp.core.status import load_run_state
-from vmn_exp.core.values import is_finite_number
 from vmn_exp.core.tree import annotate_rows
+from vmn_exp.core.values import is_finite_number
 from vmn_exp.storage.areas import RUNS, SNAPSHOTS, local_store_root
 from vmn_exp.storage.open import open_storage
 from vmn_exp.ui.facet_values import distinct_count, value_key

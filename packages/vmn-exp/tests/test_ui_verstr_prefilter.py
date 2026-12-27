@@ -5,9 +5,8 @@ import pytest
 from fakes.clock import FakeClock
 from leaderboard_fleet import T0
 from test_ui_search_index_query import SCHEMA, _expected, _fleet
-from vmn_exp.ui.leaderboard_cache import LeaderboardCache
-
 from vmn_exp.ui import leaderboard_cache
+from vmn_exp.ui.leaderboard_cache import LeaderboardCache
 
 
 def _in(verstrs):

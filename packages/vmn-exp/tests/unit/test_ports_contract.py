@@ -8,7 +8,6 @@ from collections.abc import Mapping
 from datetime import timedelta
 
 import pytest
-
 from fakes.clock import FakeClock
 from fakes.console import FakeConsole
 from fakes.env import FakeEnv

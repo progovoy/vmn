@@ -5,7 +5,7 @@ import pytest
 
 pytest.importorskip("fastapi")
 
-from test_ui_board_indexing import BASE, PARENT, board  # noqa: E402,F401
+from test_ui_board_indexing import BASE, PARENT, board  # noqa: F401
 
 ANSWERS = [
     f"{BASE}/experiments/{PARENT}/summary",

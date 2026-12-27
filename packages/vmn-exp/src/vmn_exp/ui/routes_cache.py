@@ -3,7 +3,6 @@
 Prometheus-text ``/metrics``: ``vmn_cache_drift_total``, then the apps'
 rollup gauges (plan 28 T2a, :mod:`~vmn_exp.ui.metrics_feed`)."""
 from fastapi.responses import PlainTextResponse
-
 from vmn_exp.ui.auth.authz import require
 from vmn_exp.ui.auth.principal import ADMIN, VIEWER
 from vmn_exp.ui.prometheus import Family, exposition

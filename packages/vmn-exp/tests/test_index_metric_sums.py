@@ -2,13 +2,13 @@
 (:mod:`vmn_exp.core.fold_sums`) instead of reading their streams: the rows
 are what a fresh index folds, NaNs, params and several writers alike."""
 import random
+import time
 
 from vmn_exp.core.fold_sums import add_block
 from vmn_exp.core.index import ExperimentIndex
 from vmn_exp.core.metric_stream import MetricWriter
 from vmn_exp.core.metric_time import us_to_iso
 from vmn_exp.snapshot import LocalSnapshotStorage
-import time
 
 APP = "app"
 V = "0.0.1-dev.abc.r1"
@@ -90,7 +90,11 @@ def test_the_streams_grown_since_fold_only_their_growth(tmp_path):
 
 def test_a_state_persisted_before_sums_still_folds_and_refolds(tmp_path):
     from vmn_exp.core.fold import new_fold
-    from vmn_exp.core.index_metrics import metric_signatures, refold_metrics, update_metrics
+    from vmn_exp.core.index_metrics import (
+        metric_signatures,
+        refold_metrics,
+        update_metrics,
+    )
     from vmn_exp.core.metric_compact import compact_writer
 
     st = _storage(tmp_path)

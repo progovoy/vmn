@@ -17,13 +17,13 @@ import logging
 
 from vmn_exp.core.cache_store import FULL_LOAD
 from vmn_exp.core.index_store import TOMBSTONE_TTL_SEC, _state_of, _without_state
-from vmn_exp.core.real_io import real_io
 from vmn_exp.core.index_store_schema import (
     RECORDS_VERSION,
     SCHEMA_VERSION,
     records_mark,
     records_version,
 )
+from vmn_exp.core.real_io import real_io
 from vmn_exp.ui import pg_pool
 from vmn_exp.ui.control_plane_pg import PostgresControlPlane  # noqa: F401
 from vmn_exp.ui.tenancy import DefaultOrg

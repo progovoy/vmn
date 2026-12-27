@@ -6,10 +6,9 @@ import datetime
 import json
 
 from vmn_exp.core.index_snapshot import IndexSnapshot
-from vmn_exp.ui.live_events import StreamSlots, event_stream, snapshot_change
-
-from vmn_exp.ui import live_events
 from vmn_exp.core.real_io import RealClock
+from vmn_exp.ui import live_events
+from vmn_exp.ui.live_events import StreamSlots, event_stream, snapshot_change
 
 
 def _row(verstr, parent=None):

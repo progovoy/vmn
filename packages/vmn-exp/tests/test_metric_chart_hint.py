@@ -4,7 +4,6 @@
 ``hidden`` and served in run detail's ``metric_charts``."""
 import pytest
 from exp_helpers import _bootstrap, _exp, _storage
-
 from vmn_exp.core.app_settings import SettingsError, parse_settings
 from vmn_exp.core.metric_schema import (
     chart_fields,

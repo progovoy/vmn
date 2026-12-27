@@ -6,18 +6,16 @@ import pytest
 
 pytest.importorskip("fastapi")
 
-from fastapi import FastAPI, Request  # noqa: E402
-from fastapi.testclient import TestClient  # noqa: E402
-
-from vmn_exp.ui import tenancy  # noqa: E402
-from vmn_exp.ui.tenancy import org_context  # noqa: E402
+from fastapi import FastAPI, Request
+from fastapi.testclient import TestClient
+from vmn_exp.ui import tenancy
+from vmn_exp.ui.tenancy import org_context
 
 
 @pytest.fixture
 def app_dsn(pg_dsn):
     """A non-superuser DSN (superusers bypass RLS) on a migrated, RLS-on DB."""
     import psycopg
-
     from vmn_exp.ui import migrations
 
     role = f"r_{uuid.uuid4().hex[:12]}"

@@ -3,13 +3,13 @@
 store from the store flags / ``VMN_EXPERIMENT_*`` and the app from the
 positional name — no ``--from-snapshot`` needed."""
 import os
+
 import pytest
 import yaml
-
 from vmn_exp.cli.main import vmn_exp_run
+from vmn_exp.core.real_io import RealClock, real_io
 from vmn_exp.core.writer import create_run
 from vmn_exp.storage.open import open_storage
-from vmn_exp.core.real_io import RealClock, real_io
 from writer_args import process_suffix, process_writer
 
 APP = "trainer"

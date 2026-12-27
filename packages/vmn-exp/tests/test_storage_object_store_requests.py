@@ -1,12 +1,16 @@
 """Request economy of the GCS/Azure adapters: a GCS read is one download
 (no metadata GET first), an Azure full listing reads each blob once (Azure
 has no server-side StartAfter), and a missing boto3 names the extra."""
-import os
 import builtins
+import os
 
 import pytest
-
-from object_store_fakes import FakeContainerClient, FakeGCSBucket, FakeGCSClient, MatchConditions
+from object_store_fakes import (
+    FakeContainerClient,
+    FakeGCSBucket,
+    FakeGCSClient,
+    MatchConditions,
+)
 
 APP = "trainer"
 V1 = "1.2.0-dev.abc1234.0000001"

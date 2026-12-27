@@ -6,12 +6,11 @@ import socket
 
 from deferred_ship_fakes import FakeBucket
 from s3_helpers import entry
-
 from vmn_exp.core.metric_block import encode_block
 from vmn_exp.core.metric_columns import Columns
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.storage.buffer_host import LocalBufferHost
 from vmn_exp.storage.buffered import BufferedRemoteStorage
-from vmn_exp.core.real_io import RealClock
 
 APP, V, W = "app", "v", "w"
 

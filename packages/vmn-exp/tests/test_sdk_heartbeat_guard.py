@@ -14,13 +14,12 @@ import time
 import pytest
 from pg_locks import until
 from s3_helpers import meta, mocked_bucket, record_calls, s3_storage
-
+from vmn_exp.core.real_io import RealClock, RealHost, RealRandom
 from vmn_exp.core.status import RUN_STATE_FILE, load_run_state
 from vmn_exp.sdk.heartbeat import Heartbeat
 from vmn_exp.sdk.run import Run, _real_process_hooks
 from vmn_exp.sdk.state_publisher import RunStatePublisher
 from vmn_exp.snapshot import LocalSnapshotStorage
-from vmn_exp.core.real_io import RealClock, RealHost, RealRandom
 
 APP = "app"
 X = "0.0.1-dev.abc1234.0000001"
@@ -202,7 +201,7 @@ def test_a_steady_remote_beat_is_one_conditional_put_and_no_get(bucket):
         if seq == 2:
             calls = record_calls(storage._s3)
         publisher.publish(_running(seq, "mine"), heartbeat=seq > 0)
-        until(lambda: (load_run_state(s3_storage(), APP, X) or {}).get("heartbeat_seq") == seq)
+        until(lambda seq=seq: (load_run_state(s3_storage(), APP, X) or {}).get("heartbeat_seq") == seq)
     assert publisher.close(10)
 
     assert _state_calls(calls) == [("PutObject", True)] * 10

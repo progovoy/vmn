@@ -7,15 +7,15 @@ import time
 from pathlib import Path
 
 import yaml
-
 from vmn_exp import _base
 from vmn_exp._base import VMN_LOGGER, parse_record_metadata
-from vmn_exp.core.record_format import with_format_version
 from vmn_exp.core.record_files import read_file, read_file_from
-from vmn_exp.storage.areas import SNAPSHOTS, app_key, app_name_of
-from vmn_exp.storage.base import SnapshotStorage, content_token as _content_token
-from vmn_exp.storage.child_markers import LocalChildren
+from vmn_exp.core.record_format import with_format_version
 from vmn_exp.storage import host_dirs, ship_state
+from vmn_exp.storage.areas import SNAPSHOTS, app_key, app_name_of
+from vmn_exp.storage.base import SnapshotStorage
+from vmn_exp.storage.base import content_token as _content_token
+from vmn_exp.storage.child_markers import LocalChildren
 from vmn_exp.storage.files import (
     METADATA_FILE,
     apply_metadata_updates,
@@ -23,10 +23,10 @@ from vmn_exp.storage.files import (
     artifact_name_for,
     atomic_write,
     checked_app_path,
-    merged_log,
     group_log_names,
     log_object_name,
     log_sizes_of,
+    merged_log,
     parse_jsonl,
     read_patches_from_dir,
     safe_dep_name,
@@ -34,8 +34,6 @@ from vmn_exp.storage.files import (
     unsafe_verstr,
     write_patches_to_dir,
 )
-from vmn_exp.storage.local_metrics import LocalMetrics
-from vmn_exp.storage.local_streams import LocalStreams
 from vmn_exp.storage.listing import (
     SIGNED_SUBDIRS,
     RecordListings,
@@ -43,6 +41,8 @@ from vmn_exp.storage.listing import (
     map_dirs,
     settle_ns,
 )
+from vmn_exp.storage.local_metrics import LocalMetrics
+from vmn_exp.storage.local_streams import LocalStreams
 
 
 def _ensure_parent(path):

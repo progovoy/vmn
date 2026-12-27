@@ -3,7 +3,6 @@ never on real time (CLAUDE.md "IO behind interfaces")."""
 from datetime import datetime, timezone
 
 import yaml
-
 from fakes.clock import FakeClock
 from vmn_exp.storage import store_marker
 

@@ -1,8 +1,15 @@
 """ui/job_argv.py: every request-derived argv token of a ui job is built here,
 an option always as the single token ``--flag=value``."""
 import pytest
-
-from vmn_exp.ui.job_argv import ACTIONS, EMITTED, LONG_FLAGS, SWITCHES, opt, positional, switch
+from vmn_exp.ui.job_argv import (
+    ACTIONS,
+    EMITTED,
+    LONG_FLAGS,
+    SWITCHES,
+    opt,
+    positional,
+    switch,
+)
 
 
 def test_opt_renders_one_token():

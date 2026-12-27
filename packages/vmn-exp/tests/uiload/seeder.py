@@ -21,6 +21,8 @@ if __package__ in (None, ""):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from uiload import seed_records
 
+WORKERS = os.cpu_count()
+
 STATUSES = ("succeeded", "failed", "stuck", "created")
 SHARDS_PER_WORKER = 4
 
@@ -113,7 +115,7 @@ def _run_shards(tasks, workers):
 
 def seed(root, app="loadapp", runs=1000, sweeps=0, inner_per_sweep=0,
          max_metric_keys=20, max_steps=1000, max_params=20, rng_seed=0,
-         workers=os.cpu_count(), progress=False):
+         workers=WORKERS, progress=False):
     """Seed *runs* historical runs (sweeps included) into *root*; returns counts."""
     if sweeps * (1 + inner_per_sweep) > runs:
         raise ValueError("sweeps * (1 + inner_per_sweep) exceeds runs")

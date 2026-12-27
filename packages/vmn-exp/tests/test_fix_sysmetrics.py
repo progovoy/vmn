@@ -13,9 +13,8 @@ import time
 import types
 
 import pytest
-
-from vmn_exp.sdk import sysmetrics
 from vmn_exp.core.real_io import RealClock
+from vmn_exp.sdk import sysmetrics
 
 _MB = 1024 * 1024
 

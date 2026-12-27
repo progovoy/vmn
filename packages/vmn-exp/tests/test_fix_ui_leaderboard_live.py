@@ -7,7 +7,6 @@ import datetime
 import random
 
 import pytest
-
 from fakes.clock import FakeClock
 from vmn_exp.core.index_snapshot import IndexSnapshot
 from vmn_exp.core.log import experiment_row

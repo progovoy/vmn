@@ -9,7 +9,6 @@ import pytest
 
 moto = pytest.importorskip("moto")
 import boto3  # noqa: E402
-
 import vmn_exp.core.index as index_module  # noqa: E402
 from vmn_exp.core.index import ExperimentIndex  # noqa: E402
 from vmn_exp.core.index_freshness import listing_progress  # noqa: E402

@@ -6,7 +6,6 @@ import time
 import uuid
 
 import pytest
-
 from vmn_exp.core.activity import activity, background_section
 
 

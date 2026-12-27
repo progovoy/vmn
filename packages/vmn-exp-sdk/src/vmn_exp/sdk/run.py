@@ -26,7 +26,11 @@ from vmn_exp.core.metric_compact import compact_by
 from vmn_exp.core.real_io import real_io
 from vmn_exp.core.rerun import RUNNER_SDK, repo_relative_cwd
 from vmn_exp.core.run_error import error_from_exception
-from vmn_exp.core.run_intervals import DEFAULT_SYNC_INTERVAL_SEC, resolve_heartbeat_sec, resolve_sync_sec
+from vmn_exp.core.run_intervals import (
+    DEFAULT_SYNC_INTERVAL_SEC,
+    resolve_heartbeat_sec,
+    resolve_sync_sec,
+)
 from vmn_exp.core.state_cas import new_attempt_id
 from vmn_exp.core.status import positive_env_sec
 from vmn_exp.core.storage_resolve import try_repo_root
@@ -42,40 +46,35 @@ from vmn_exp.sdk import (
     _resolve_app_name,  # noqa: F401  (one shared resolver)
     context,
     fork,
+    fork_safety,  # noqa: F401  (registers the fork handlers)
     release,
     resume,
+    run_repr,
     signals,
     sysmetrics,
 )
-from vmn_exp.sdk.context import (  # noqa: F401  (re-exported API)
-    _OPEN_RUNS,
-    EXPERIMENT_ID_ENV,
-    current_run,
-    owner_only,
-)
-from vmn_exp.sdk.create import SNAPSHOT_METADATA_ENV, create_record  # noqa: F401
-from vmn_exp.sdk import fork_safety  # noqa: F401  (registers the fork handlers)
 from vmn_exp.sdk.background_gate import BackgroundGate, RunBackground
+from vmn_exp.sdk.context import _OPEN_RUNS, EXPERIMENT_ID_ENV, current_run, owner_only  # noqa: F401  (re-exported API)
+from vmn_exp.sdk.create import SNAPSHOT_METADATA_ENV, create_record
 from vmn_exp.sdk.exit_code import ExitCodeNote
 from vmn_exp.sdk.heartbeat import Heartbeat
 from vmn_exp.sdk.log_buffer import LogBuffer
 from vmn_exp.sdk.log_sync import LogSync
+from vmn_exp.sdk.media_uploads import MediaUploads
 from vmn_exp.sdk.metric_defs import MetricDefinitions
 from vmn_exp.sdk.mode import is_disabled
 from vmn_exp.sdk.output_capture import RunOutput
 from vmn_exp.sdk.process_hooks import ProcessHooks
-from vmn_exp.sdk import run_repr
 from vmn_exp.sdk.ranks import NoOpRun, is_secondary_rank, process_rank
 from vmn_exp.sdk.run_alerts import RunAlerts
 from vmn_exp.sdk.run_artifacts import RunArtifacts
 from vmn_exp.sdk.run_close import RunClose
-from vmn_exp.storage.ship_state import finalizing
-from vmn_exp.sdk.media_uploads import MediaUploads
 from vmn_exp.sdk.run_media import RunMedia
 from vmn_exp.sdk.run_metrics import RunMetrics
 from vmn_exp.sdk.run_records import RunRecords
 from vmn_exp.sdk.state_publisher import RunStatePublisher
 from vmn_exp.sdk.steps import StepCounter, first_step
+from vmn_exp.storage.ship_state import finalizing
 
 # Stdlib logging, not VMN_LOGGER: an SDK user never calls init_stamp_logger, and
 # a library emits records rather than configuring handlers.

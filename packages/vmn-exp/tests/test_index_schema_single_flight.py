@@ -5,7 +5,6 @@ import threading
 import time
 
 import pytest
-
 from vmn_exp.core import index_views
 from vmn_exp.core.index_snapshot import IndexSnapshot
 
@@ -41,7 +40,7 @@ def _together(target, n=THREADS):
         barrier.wait()
         try:
             out[i] = target()
-        except Exception as exc:  # noqa: BLE001 - collected for the assertion
+        except Exception as exc:  # collected for the assertion
             errors.append(exc)
 
     threads = [threading.Thread(target=run, args=(i,)) for i in range(n)]

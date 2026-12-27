@@ -6,11 +6,10 @@ import sqlite3
 import pytest
 
 pytest.importorskip("fastapi")
-from filelock import FileLock  # noqa: E402
-
-from vmn_exp.core import index_store_upgrade, sqlite_files  # noqa: E402
-from vmn_exp.core.index_store import SqliteStore  # noqa: E402
-from vmn_exp.ui.cache_health import SqliteHealth  # noqa: E402
+from filelock import FileLock
+from vmn_exp.core import index_store_upgrade, sqlite_files
+from vmn_exp.core.index_store import SqliteStore
+from vmn_exp.ui.cache_health import SqliteHealth
 
 
 @pytest.fixture

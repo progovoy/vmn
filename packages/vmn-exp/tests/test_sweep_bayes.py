@@ -2,7 +2,6 @@
 import builtins
 
 import pytest
-
 from vmn_exp.core.sweep.spec import SpecError, parse_spec
 from vmn_exp.core.sweep.suggest import suggest
 

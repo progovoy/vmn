@@ -5,6 +5,7 @@
 up on :mod:`vmn_exp.cli.experiment` at call time, so a test's patch there
 still reaches these commands (plan 44 G15). Their text goes to the given
 console (plan 44 G16)."""
+from version_stamp.api import VMN_LOGGER, measure_runtime_decorator
 from vmn_exp.cli.provenance import print_provenance_diff_section, refuse_no_code
 from vmn_exp.cli.views import (
     dumps,
@@ -20,7 +21,6 @@ from vmn_exp.core.log import effective_params, load_log
 from vmn_exp.core.metric_summary import SchemaPolicies
 from vmn_exp.core.refs import placement_snapshot, recent_verstrs
 from vmn_exp.snapshot import _diff_real_tree, _diff_with_external_tool, get_git_difftool
-from version_stamp.api import VMN_LOGGER, measure_runtime_decorator
 
 
 def _compare_run(meta, log, schema, policies):

@@ -4,9 +4,7 @@ import subprocess
 import pytest
 
 fastapi = pytest.importorskip("fastapi")
-from fastapi.testclient import TestClient
-
-from exp_helpers import (
+from exp_helpers import (  # noqa: E402
     _experiment,
     _init_app,
     _run_vmn_init,
@@ -14,8 +12,9 @@ from exp_helpers import (
     _storage,
     extract_dev_verstr,
 )
-from job_wait import wait_job_http
-from vmn_exp.core.real_io import real_io
+from fastapi.testclient import TestClient  # noqa: E402
+from job_wait import wait_job_http  # noqa: E402
+from vmn_exp.core.real_io import real_io  # noqa: E402
 
 
 def _client(app_layout, read_only=False, extra=None):

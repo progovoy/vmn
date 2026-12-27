@@ -2,12 +2,12 @@
 flags / ``VMN_EXPERIMENT_*`` variables, the app from the positional name —
 no ``--from-snapshot`` needed."""
 import os
+
 import pytest
 import yaml
-
 from vmn_exp.cli.main import vmn_exp_run
-from vmn_exp.storage.open import open_storage
 from vmn_exp.core.real_io import RealClock, real_io
+from vmn_exp.storage.open import open_storage
 
 APP = "trainer"
 RUNS = [f"1.2.0-dev.abc1234.r{i}" for i in range(3)]

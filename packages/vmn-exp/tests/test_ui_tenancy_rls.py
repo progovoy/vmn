@@ -5,9 +5,9 @@ import pytest
 
 psycopg = pytest.importorskip("psycopg")
 
+from vmn_exp.core.real_io import RealRandom  # noqa: E402
 from vmn_exp.ui import migrations, tenancy  # noqa: E402
 from vmn_exp.ui.cache_pg import PostgresControlPlane, PostgresStore  # noqa: E402
-from vmn_exp.core.real_io import RealRandom  # noqa: E402
 
 
 @pytest.fixture

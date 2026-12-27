@@ -122,6 +122,7 @@ def _exp_run_without_repo(args):
     from vmn_exp.cli.experiment import (
         _get_experiment_storage,
         experiment_add,
+        experiment_backfill_children,
         experiment_compact,
         experiment_compare,
         experiment_create,
@@ -133,7 +134,6 @@ def _exp_run_without_repo(args):
         experiment_show,
         experiment_similar,
         experiment_similar_backfill,
-        experiment_backfill_children,
         experiment_storage_params,
     )
 
@@ -229,8 +229,8 @@ def register_dev_version() -> None:
 
 def register_all() -> None:
     """Every command `vmn-exp` serves. Idempotent."""
-    from vmn_exp.cli.experiment import READ_ONLY_ACTIONS as EXP_READ_ONLY_ACTIONS
     from vmn_exp.cli.checkout_store import CwdCheckout
+    from vmn_exp.cli.experiment import READ_ONLY_ACTIONS as EXP_READ_ONLY_ACTIONS
     from vmn_exp.cli.model_cmd import add_model_parser, model_run_without_repo
 
     register_dev_version()

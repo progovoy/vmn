@@ -6,17 +6,17 @@ of ``--help``); :data:`.actions.ACTION_FLAGS` says which action owns which.
 import argparse
 
 from vmn_exp.cli.define_metric_args import add_define_metric_flags
+from vmn_exp.cli.exp_parser import flags_create as create
+from vmn_exp.cli.exp_parser import flags_list as listing
+from vmn_exp.cli.exp_parser import flags_misc as misc
 from vmn_exp.cli.exp_parser import (
-    flags_create as create,
-    flags_list as listing,
-    flags_misc as misc,
     flags_mlflow,
     flags_prune,
     flags_rerun,
     flags_run,
-    flags_select as select,
     flags_storage,
 )
+from vmn_exp.cli.exp_parser import flags_select as select
 from vmn_exp.cli.exp_parser.actions import ACTION_FLAGS, EXPERIMENT_ACTIONS
 from vmn_exp.cli.finish_args import add_finish_flags
 from vmn_exp.cli.intent_arg import add_intent_flags

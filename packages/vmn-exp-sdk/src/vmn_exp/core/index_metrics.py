@@ -30,7 +30,12 @@ from vmn_exp.core.fold_blocks import (
 from vmn_exp.core.fold_sums import add_block
 from vmn_exp.core.index_metric_adopt import adopted, note_tail
 from vmn_exp.core.index_metric_reads import object_read
-from vmn_exp.core.metric_block import Block, decode_blocks, has_restart_points, header_at
+from vmn_exp.core.metric_block import (
+    Block,
+    decode_blocks,
+    has_restart_points,
+    header_at,
+)
 from vmn_exp.core.metric_columns import Columns
 from vmn_exp.core.metric_files import (
     is_indexed_file,
@@ -185,7 +190,7 @@ def _fold_object(fold, state, writer, name, size, reader):
         header, length = found
         start = consumed
         _fold_block(fold, state, writer, header,
-                    lambda: decode_blocks(reader(start, length) or b""))
+                    lambda start=start, length=length: decode_blocks(reader(start, length) or b""))
         for entry in header["keys"]:
             added[entry["k"]] = added.get(entry["k"], 0) + entry["n"]
         consumed += length

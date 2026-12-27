@@ -7,16 +7,14 @@ import threading
 
 import pytest
 from exp_helpers import _PY, _bootstrap, _exec_script, _exp, _storage
-
 from vmn_exp.core.code_store import code_key, find_code_key, store_code
 from vmn_exp.core.fold import fold_row, new_fold
 from vmn_exp.core.log import experiment_row
 from vmn_exp.core.query import filter_rows
-from vmn_exp.core.real_io import real_io
+from vmn_exp.core.real_io import RealClock, real_io
 from vmn_exp.core.rerun import RUNNER_CLI, RUNNER_SDK
 from vmn_exp.core.status import load_run_state
 from vmn_exp.snapshot import LocalSnapshotStorage
-from vmn_exp.core.real_io import RealClock
 
 META = {"verstr": "0.0.1-dev.a.r2", "timestamp": "2026-01-01T00:00:00Z"}
 
@@ -91,7 +89,7 @@ def test_webui_query_suggest_knows_rerun_of():
 
 def _latest(app_layout):
     storage = _storage(app_layout)
-    return storage, sorted(storage.list_record_names(app_layout.app_name))[-1]
+    return storage, max(storage.list_record_names(app_layout.app_name))
 
 
 def _latest_state(app_layout):

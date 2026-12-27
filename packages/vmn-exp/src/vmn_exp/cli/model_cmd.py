@@ -21,15 +21,15 @@ import json
 import logging
 
 from vmn_exp.cli.checkout_store import command_storage
-from vmn_exp.registry.log import remove_alias as _remove_alias, set_alias as _set_alias
+from vmn_exp.cli.model_parser import add_model_parser  # noqa: F401  (re-exported)
 from vmn_exp.registry.datasets import copied_fields, reference_fields, register_dataset_version
 from vmn_exp.registry.log import read_uses, set_version_status
-from vmn_exp.registry.names import valid_model_name, valid_alias_name, parse_ref
-from vmn_exp.registry.store import (
-    artifact_uri_of, ensure_model, list_models, model_kind, register_version,
-)
+from vmn_exp.registry.log import remove_alias as _remove_alias
+from vmn_exp.registry.log import set_alias as _set_alias
+from vmn_exp.registry.names import parse_ref, valid_alias_name, valid_model_name
+
+from vmn_exp.registry.store import artifact_uri_of, ensure_model, list_models, model_kind, register_version  # isort: skip
 from vmn_exp.registry.view import model_state, resolve_ref
-from vmn_exp.cli.model_parser import add_model_parser  # noqa: F401  (re-exported)
 
 _LOG = logging.getLogger(__name__)
 

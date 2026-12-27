@@ -3,15 +3,15 @@ answers the current snapshot (only a first load refreshes); a caller that
 needs freshness passes a positive age: the sweep agent's early-stop check
 its check interval. One-shot readers keep refreshing."""
 import os
-import pytest
 
+import pytest
 from test_fix_index_refresh_scale import Clock
 from vmn_exp.cli.sweep.agent import _EarlyStopCheck
 from vmn_exp.core.alerts import watch_app
 from vmn_exp.core.index import ExperimentIndex, indexed_snapshot
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.sdk import reader
 from vmn_exp.storage.open import open_storage
-from vmn_exp.core.real_io import RealClock
 
 APP = "my_app"
 FINISHED = "state: finished\nexit_code: 0\n"

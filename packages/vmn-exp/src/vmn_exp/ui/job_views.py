@@ -14,8 +14,8 @@ from operator import itemgetter
 from vmn_exp.core.settle import LOST, NEVER_STARTED, split_slots
 from vmn_exp.ui.job_failures import failure_clusters
 from vmn_exp.ui.job_rollup_cache import minute
-from vmn_exp.ui.leaderboard_facets import visible
 from vmn_exp.ui.job_units import own_value
+from vmn_exp.ui.leaderboard_facets import visible
 from vmn_exp.ui.leaderboard_scope import children_positions, is_flat, scope_positions
 
 TOP = 10

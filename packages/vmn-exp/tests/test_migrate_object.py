@@ -1,17 +1,22 @@
 """``vmn-exp migrate`` on object stores: S3 (moto), GCS and Azure (fakes)."""
 import os
+
 import boto3
 import pytest
 import yaml
-from moto import mock_aws
-
 from migrate_fixtures import (
-    ObjectRaw, expected_v2_keys, log_paths, object_key, v1_records, write_v1,
+    ObjectRaw,
+    expected_v2_keys,
+    log_paths,
+    object_key,
+    v1_records,
+    write_v1,
 )
+from moto import mock_aws
 from object_store_fakes import FakeContainerClient, FakeGCSClient, MatchConditions
 from vmn_exp.cli.migrate import migrate_objects, run_migrate
-from vmn_exp.storage.store_marker import forget_checked
 from vmn_exp.core.real_io import RealClock, real_io
+from vmn_exp.storage.store_marker import forget_checked
 
 
 @pytest.fixture(autouse=True)

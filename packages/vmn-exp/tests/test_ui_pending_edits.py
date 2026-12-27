@@ -5,7 +5,6 @@ upload, and the failed job says the edit is pending until it ships.
 Pure unit: the edit storage is an in-memory fake.
 """
 import pytest
-
 from vmn_exp.ui.pending_edits import PendingEditError, ship_pending_first
 
 

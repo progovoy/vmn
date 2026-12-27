@@ -18,7 +18,6 @@ from vmn_exp.ui.leaderboard_answers import TOP_NOTE_SIGS
 from vmn_exp.ui.leaderboard_cache import LeaderboardCache
 from vmn_exp.ui.query_sql import compile_sql
 
-
 SIGTERM = "Received SIGTERM at step <n>"
 OOM = "OOMKilled, retry <n>"
 

@@ -158,7 +158,7 @@ class JobRunner:
             logs = []
             for at in range(0, len(verstrs), MAX_ARCHIVE_BATCH):
                 batch = verstrs[at : at + MAX_ARCHIVE_BATCH]
-                logs.append(str(self._bounded(lambda: act(batch))() or ""))
+                logs.append(str(self._bounded(lambda batch=batch: act(batch))() or ""))
                 job.progress["done"] += len(batch)
             return "\n".join(logs)
 

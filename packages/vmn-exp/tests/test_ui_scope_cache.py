@@ -13,7 +13,6 @@ from vmn_exp.ui.leaderboard_cache import LeaderboardCache
 from vmn_exp.ui.leaderboard_facets import visible
 from vmn_exp.ui.readers.experiments import apply_filters, facets, sort_rows
 
-
 VOLATILE = ("stale_sec", "duration_sec", "job")  # job: test_ui_jobs_view.py
 SCHEMAS = [{}, {"loss": {"goal": "min", "primary": True}}]
 SORTS = [None, "loss", "acc", "timestamp"]

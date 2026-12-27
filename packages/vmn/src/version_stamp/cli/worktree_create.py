@@ -7,31 +7,30 @@ import shutil
 
 # The underscore aliases are the names tests monkeypatch.
 from version_stamp.cli.worktree_carry import carry_changes
+from version_stamp.cli.worktree_git import cleanup_island as _cleanup_island
+from version_stamp.cli.worktree_git import create_dep_worktree as _create_dep_worktree
+from version_stamp.cli.worktree_git import create_main_worktree as _create_main_worktree
 from version_stamp.cli.worktree_git import (
-    cleanup_island as _cleanup_island,
-    create_dep_worktree as _create_dep_worktree,
-    create_main_worktree as _create_main_worktree,
     ensure_readonly_remote,
     fetch_readonly_branch,
-    git_current_branch as _git_current_branch,
     git_head,
     is_dirty,
     remove_readonly_remote_if_unused,
-    shallow_clone_dep as _shallow_clone_dep,
     track_privately,
 )
+from version_stamp.cli.worktree_git import git_current_branch as _git_current_branch
+from version_stamp.cli.worktree_git import shallow_clone_dep as _shallow_clone_dep
+from version_stamp.cli.worktree_sources import find_dep_repo_path as _find_dep_repo_path
+from version_stamp.cli.worktree_sources import resolve_deps as _resolve_deps
 from version_stamp.cli.worktree_sources import (
-    find_dep_repo_path as _find_dep_repo_path,
-    resolve_deps as _resolve_deps,
     resolve_version_source as _resolve_version_source,
 )
-from version_stamp.cli.worktree_state import (
-    island_branch_name as _island_branch_name,
-    write_manifest as _write_manifest,
-)
+from version_stamp.cli.worktree_state import island_branch_name as _island_branch_name
+from version_stamp.cli.worktree_state import write_manifest as _write_manifest
 from version_stamp.core.constants import VMN_READONLY_REMOTE
 from version_stamp.core.git_cmd import remote_url
 from version_stamp.core.logging import VMN_LOGGER
+
 
 def worktree_create(vmn_ctx):
     args = vmn_ctx.args

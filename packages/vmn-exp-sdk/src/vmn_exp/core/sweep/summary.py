@@ -14,9 +14,9 @@ import weakref
 from collections import Counter
 
 from vmn_exp.core import index as experiment_index
-from vmn_exp.core.values import is_finite_number
 from vmn_exp.core.status import FAILED, MIN_STALE_SEC, STOPPED, STUCK, SUCCEEDED
 from vmn_exp.core.tree import annotate_rows, children_by_parent, subtree_verstrs
+from vmn_exp.core.values import is_finite_number
 
 RETRYABLE = (FAILED, STUCK)
 _CHILDREN = weakref.WeakKeyDictionary()  # IndexSnapshot -> {parent: [child]}

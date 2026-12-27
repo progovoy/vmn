@@ -1,19 +1,18 @@
 """``vmn exp --backend`` is gone: the bucket (flag > ``VMN_EXPERIMENT_BUCKET`` >
 conf.yml) alone selects S3.
 """
-from vmn_exp.storage.uri import s3_uri
 import os
 import subprocess
 
 import boto3
 import pytest
 import yaml
-from moto import mock_aws
-
 from exp_helpers import _PY, _SRC_PATH
+from moto import mock_aws
 from vmn_exp.cli.main import vmn_exp_run
-from vmn_exp.snapshot import open_storage
 from vmn_exp.core.real_io import RealClock, real_io
+from vmn_exp.snapshot import open_storage
+from vmn_exp.storage.uri import s3_uri
 
 BUCKET = "ml-exps"
 APP = "trainer"

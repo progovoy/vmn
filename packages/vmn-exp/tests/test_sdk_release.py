@@ -6,14 +6,20 @@ stops, and ``run_state.yml`` says ``state: released`` with no exit code, so
 the run derives as ``created`` (waiting) at once instead of ``running`` until
 it goes ``stuck``. ``start_run(run_id=...)`` reopens it, counting the attempt.
 """
-from datetime import datetime, timezone
 import time
+from datetime import datetime, timezone
 
 import pytest
 from exp_helpers import _bootstrap, _storage
-
-from vmn_exp.core.status import CREATED, RUNNING, SUCCEEDED, derive_status, load_run_state
-from vmn_exp.sdk import current_run, run as run_module, start_run
+from vmn_exp.core.status import (
+    CREATED,
+    RUNNING,
+    SUCCEEDED,
+    derive_status,
+    load_run_state,
+)
+from vmn_exp.sdk import current_run, start_run
+from vmn_exp.sdk import run as run_module
 from vmn_exp.sdk.context import open_runs
 from vmn_exp.sdk.ranks import NoOpRun
 from vmn_exp.sdk.reader import list_runs

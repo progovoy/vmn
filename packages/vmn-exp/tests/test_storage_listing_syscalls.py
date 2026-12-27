@@ -12,7 +12,6 @@ import os
 import time
 
 import pytest
-
 from vmn_exp.storage import listing
 
 HOUR_NS = 3600 * 10**9

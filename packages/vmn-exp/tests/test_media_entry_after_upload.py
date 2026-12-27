@@ -13,7 +13,6 @@ import time
 
 import pytest
 import yaml
-
 from vmn_exp.core.png import encode_png
 from vmn_exp.sdk import start_run
 from vmn_exp.sdk.reader import get_run

@@ -3,7 +3,6 @@ import math
 import sys
 
 import pytest
-
 from vmn_exp.core.sweep.command import trial_command
 from vmn_exp.core.sweep.spec import SpecError, grid_size, parse_spec, trial_limit
 from vmn_exp.core.sweep.suggest import grid_point, random_point, suggest

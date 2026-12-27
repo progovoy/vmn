@@ -7,7 +7,6 @@ from island_helpers import (  # noqa: F401 (_no_ci_env is an autouse fixture)
     _no_ci_env,
     _out,
 )
-
 from vmn_exp.sdk import start_run
 
 

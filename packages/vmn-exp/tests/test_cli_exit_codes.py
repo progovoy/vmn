@@ -6,14 +6,13 @@ import os
 from types import SimpleNamespace
 
 import pytest
-
 from version_stamp.cli.args import parse_user_commands
 from version_stamp.core.logging import init_stamp_logger
+from vmn_exp.cli.checkout_store import CwdCheckout
 from vmn_exp.cli.experiment import handle_experiment
 from vmn_exp.cli.plugin import _exp_run_without_repo, register_all
 from vmn_exp.cli.run import experiment_run
 from vmn_exp.cli.run_disabled import exec_if_disabled
-from vmn_exp.cli.checkout_store import CwdCheckout
 from vmn_exp.cli.settings import settings_run_without_repo
 from vmn_exp.core.real_io import real_io
 

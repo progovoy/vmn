@@ -4,8 +4,8 @@ import multiprocessing
 import sqlite3
 import time
 
-from vmn_exp.ui.control_plane import SQLiteControlPlane
 from vmn_exp.core.real_io import RealRandom
+from vmn_exp.ui.control_plane import SQLiteControlPlane
 
 KEYS = 300
 STEPS = ["0002_identity.sql", "0003_audit.sql", "0006_control_plane_queries.sql"]

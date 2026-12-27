@@ -1,18 +1,18 @@
 """Metric streams of local-first and buffered storage (plan 12 §4.2): appends
 land locally and ship as ``metrics/<w>@<seq>.vms`` segments on sync; every
 write is journaled."""
+import time
+
 import pytest
 from s3_helpers import cached_host, meta, mocked_bucket, raw_keys, s3_storage
-
 from vmn_exp.core.journal_keys import decode_key
 from vmn_exp.core.metric_block import decode_blocks, encode_block
 from vmn_exp.core.metric_columns import Columns
 from vmn_exp.core.metric_files import indexed_name, stream_name
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.storage.buffered import BufferedRemoteStorage
 from vmn_exp.storage.journal import journaled
 from vmn_exp.storage.local import LocalSnapshotStorage
-from vmn_exp.core.real_io import RealClock
-import time
 from writer_args import process_writer
 
 APP, V, W = "app", "1.0.0-dev.abc.0001", "w"

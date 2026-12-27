@@ -4,18 +4,34 @@ import os
 
 import pytest
 from push_helpers import (
-    APP, KEY, PAYLOAD, WRITER, X, add_lines, line, local_log, local_root, make_run,
-    remote_log, run_meta, set_state,
+    APP,
+    KEY,
+    PAYLOAD,
+    WRITER,
+    X,
+    add_lines,
+    line,
+    local_log,
+    local_root,
+    make_run,
+    remote_log,
+    run_meta,
+    set_state,
 )
 from s3_helpers import mocked_bucket, put_raw, record_calls, s3_storage
-
-from vmn_exp.core.code_store import code_storage, stored_code
 from vmn_exp.cli.pushing.push_code import CodePusher
 from vmn_exp.cli.pushing.push_identity import run_identity
 from vmn_exp.cli.pushing.push_ledger import PushLedger, remote_id
 from vmn_exp.cli.pushing.push_run import (
-    COLLISION, FAILED, NEW, UP_TO_DATE, UPDATE, push_run, require_push_target,
+    COLLISION,
+    FAILED,
+    NEW,
+    UP_TO_DATE,
+    UPDATE,
+    push_run,
+    require_push_target,
 )
+from vmn_exp.core.code_store import code_storage, stored_code
 from vmn_exp.core.status import RUN_STATE_FILE
 from vmn_exp.storage.files import log_object_name
 from vmn_exp.storage.s3_records import CLAIM_FILE

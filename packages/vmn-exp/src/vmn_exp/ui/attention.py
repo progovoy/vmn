@@ -18,7 +18,12 @@ from the live rows instead, and are shown only while they count any.
 from collections import Counter, namedtuple
 
 from vmn_exp.core.query import QueryError, pin_ago
-from vmn_exp.ui.attention_built_in import built_in_count, built_in_rows, is_built_in, shown
+from vmn_exp.ui.attention_built_in import (
+    built_in_count,
+    built_in_rows,
+    is_built_in,
+    shown,
+)
 from vmn_exp.ui.job_rollup_cache import minute
 from vmn_exp.ui.memo import LRU
 

@@ -25,7 +25,6 @@ from __future__ import annotations
 
 from version_stamp.store import config as store_config
 from version_stamp.store.config import STORE_ENV
-
 from vmn_exp.core.app_conf import experiment_conf
 from vmn_exp.storage.areas import DEFAULT_ROOT, RUNS, local_store_root
 
@@ -99,12 +98,12 @@ def reader_params(*, conf, env, dir=None, store=None, bucket=None, prefix=None,
 
 def resolve_experiment_storage(
     *,
-    dir: "str | None" = None,
-    store: "str | None" = None,
-    bucket: "str | None" = None,
-    prefix: "str | None" = None,
-    endpoint_url: "str | None" = None,
-    repo_root: "str | None" = None,
+    dir: str | None = None,
+    store: str | None = None,
+    bucket: str | None = None,
+    prefix: str | None = None,
+    endpoint_url: str | None = None,
+    repo_root: str | None = None,
     conf=None,
     clock,
     env,
@@ -173,7 +172,7 @@ def _open(root, params, writer=True, *, clock, env):
                         clock=clock, env=env)
 
 
-def try_repo_root() -> "str | None":
+def try_repo_root() -> str | None:
     """Return the .vmn / .git root for the current working directory, or None."""
     try:
         from vmn_exp._base import resolve_root_path

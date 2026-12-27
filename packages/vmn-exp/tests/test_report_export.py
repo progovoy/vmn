@@ -5,7 +5,6 @@ import shutil
 import subprocess
 
 import pytest
-
 from vmn_exp.cli import report_export as rx
 
 PNG = b"\x89PNG\r\n\x1a\nfake"
@@ -97,8 +96,11 @@ def test_exported_html_renders_offline_in_jsdom(tmp_path):
               "media": {"img": [{"step": 1, "path": "media/img/1.png"}]}}
     key = ["experiment", "w", "my_app", "v1"]
     payload = {"ws": "w", "app": "my_app", "verstrs": ["v1"], "media": [], "queries": [{"key": key, "data": detail}]}
-    block = lambda pid, typ, extra="": (f'```vmn-panel\n{{"v": 1, "id": "{pid}", "app": "my_app", '
-                                         f'"type": "{typ}", "runs": {{"verstrs": ["v1"]}}{extra}}}\n```\n\n')
+
+    def block(pid, typ, extra=""):
+        return (f'```vmn-panel\n{{"v": 1, "id": "{pid}", "app": "my_app", '
+                f'"type": "{typ}", "runs": {{"verstrs": ["v1"]}}{extra}}}\n```\n\n')
+
     body = "# Exported heading\n\n" + block("card", "run") + block("pic", "media", ', "key": "img"') + \
         block("none", "run")
     data = {"title": "T", "rev": 1, "body": body, "panels": {"card": payload, "pic": payload},

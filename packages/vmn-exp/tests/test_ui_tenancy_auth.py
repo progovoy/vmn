@@ -8,13 +8,12 @@ import pytest
 pytest.importorskip("fastapi")
 pytest.importorskip("psycopg")
 
-from fastapi.testclient import TestClient  # noqa: E402
-
-from vmn_exp.ui.auth.principal import Principal  # noqa: E402
-from vmn_exp.ui.auth.sessions import SessionService  # noqa: E402
-from vmn_exp.ui.auth.tokens import TokenService  # noqa: E402
-from vmn_exp.ui.tenancy import current_org, org_context  # noqa: E402
-from vmn_exp.core.real_io import RealRandom, real_io  # noqa: E402
+from fastapi.testclient import TestClient
+from vmn_exp.core.real_io import RealRandom, real_io
+from vmn_exp.ui.auth.principal import Principal
+from vmn_exp.ui.auth.sessions import SessionService
+from vmn_exp.ui.auth.tokens import TokenService
+from vmn_exp.ui.tenancy import current_org, org_context
 
 
 @pytest.fixture

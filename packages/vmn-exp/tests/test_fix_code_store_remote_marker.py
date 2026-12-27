@@ -11,12 +11,11 @@ import os
 import boto3
 import pytest
 from exp_helpers import _bootstrap, _storage
-
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.sdk import start_run
 from vmn_exp.storage.areas import local_store_root
 from vmn_exp.storage.open import open_storage
 from vmn_exp.storage.s3 import S3SnapshotStorage
-from vmn_exp.core.real_io import RealClock
 
 BUCKET = "vmn-code-marker"
 URI = f"s3://{BUCKET}/exp"

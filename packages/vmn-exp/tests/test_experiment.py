@@ -2,23 +2,19 @@ import os
 import subprocess
 import tarfile
 
-import pytest
 import yaml
-
-from vmn_exp.cli.main import vmn_exp_run
-from version_stamp.core.logging import reset_logger
 from exp_helpers import (
-    DEV_VERSION_RE,
-    extract_dev_verstr,
-    _experiment,
     _exp,
+    _experiment,
     _init_app,
     _run_vmn_init,
-    _show,
     _stamp_app,
+    extract_dev_verstr,
 )
-from vmn_exp.storage.areas import local_store_root
+from version_stamp.core.logging import reset_logger
+from vmn_exp.cli.main import vmn_exp_run
 from vmn_exp.core.real_io import RealClock, real_io
+from vmn_exp.storage.areas import local_store_root
 
 
 def _make_dirty(app_layout, filename="dirty.txt", content="dirty"):
@@ -242,7 +238,7 @@ def test_experiment_list_sort_top(app_layout, capfd):
     err = _experiment(app_layout.app_name, action="list", sort="loss")
     assert err == 0
     captured = capfd.readouterr()
-    lines = [l for l in captured.out.strip().split("\n") if l.strip().startswith("[")]
+    lines = [line for line in captured.out.strip().split("\n") if line.strip().startswith("[")]
     assert len(lines) == 3
     assert "loss=0.3" in lines[0]
 
@@ -250,7 +246,7 @@ def test_experiment_list_sort_top(app_layout, capfd):
     err = _experiment(app_layout.app_name, action="list", sort="loss", top=2)
     assert err == 0
     captured = capfd.readouterr()
-    lines = [l for l in captured.out.strip().split("\n") if l.strip().startswith("[")]
+    lines = [line for line in captured.out.strip().split("\n") if line.strip().startswith("[")]
     assert len(lines) == 2
 
 
@@ -407,7 +403,7 @@ def test_experiment_prune(app_layout, capfd):
     err = _experiment(app_layout.app_name, action="list")
     assert err == 0
     captured = capfd.readouterr()
-    lines = [l for l in captured.out.strip().split("\n") if l.strip().startswith("[")]
+    lines = [line for line in captured.out.strip().split("\n") if line.strip().startswith("[")]
     assert len(lines) == 1
 
 
@@ -427,7 +423,7 @@ def test_experiment_prune_keep_zero(app_layout, capfd):
     err = _experiment(app_layout.app_name, action="list")
     assert err == 0
     captured = capfd.readouterr()
-    lines = [l for l in captured.out.strip().split("\n") if l.strip().startswith("[")]
+    lines = [line for line in captured.out.strip().split("\n") if line.strip().startswith("[")]
     assert len(lines) == 3
 
     capfd.readouterr()
@@ -441,7 +437,7 @@ def test_experiment_prune_keep_zero(app_layout, capfd):
     err = _experiment(app_layout.app_name, action="list")
     assert err == 0
     captured = capfd.readouterr()
-    lines = [l for l in captured.out.strip().split("\n") if l.strip().startswith("[")]
+    lines = [line for line in captured.out.strip().split("\n") if line.strip().startswith("[")]
     assert len(lines) == 0
 
 
@@ -723,7 +719,7 @@ def test_experiment_metrics_schema_goal_max_sorts_descending(app_layout, capfd):
 
     capfd.readouterr()
     assert _experiment(app_layout.app_name, action="list", sort="acc") == 0
-    lines = [l for l in capfd.readouterr().out.strip().split("\n") if l.startswith("[")]
+    lines = [line for line in capfd.readouterr().out.strip().split("\n") if line.startswith("[")]
     assert "acc=0.91" in lines[0]
     assert "acc=0.8" in lines[-1]
 
@@ -734,7 +730,7 @@ def test_experiment_metrics_schema_goal_min_sorts_ascending(app_layout, capfd):
 
     capfd.readouterr()
     assert _experiment(app_layout.app_name, action="list", sort="loss") == 0
-    lines = [l for l in capfd.readouterr().out.strip().split("\n") if l.startswith("[")]
+    lines = [line for line in capfd.readouterr().out.strip().split("\n") if line.startswith("[")]
     assert "loss=0.3" in lines[0]
     assert "loss=0.5" in lines[-1]
 
@@ -749,7 +745,7 @@ def test_experiment_metrics_schema_primary_default_sort(app_layout, capfd):
 
     capfd.readouterr()
     assert _experiment(app_layout.app_name, action="list") == 0
-    lines = [l for l in capfd.readouterr().out.strip().split("\n") if l.startswith("[")]
+    lines = [line for line in capfd.readouterr().out.strip().split("\n") if line.startswith("[")]
     assert "loss=0.3" in lines[0]
 
 
@@ -764,7 +760,7 @@ def test_experiment_metrics_schema_sort_key_removed(app_layout, capfd):
     capfd.readouterr()
     assert _experiment(app_layout.app_name, action="list", sort="acc") == 0
     captured = capfd.readouterr()
-    lines = [l for l in captured.out.strip().split("\n") if l.startswith("[")]
+    lines = [line for line in captured.out.strip().split("\n") if line.startswith("[")]
     # No goal: ascending applies; `sort: desc` has no effect.
     assert "acc=0.8 " in lines[0]  # run0, the lowest acc (0.80)
 
@@ -839,7 +835,7 @@ def test_exp_list_last_n(app_layout, capfd):
 
     capfd.readouterr()
     assert _experiment(app_layout.app_name, action="list", last=2) == 0
-    lines = [l for l in capfd.readouterr().out.strip().split("\n") if l.startswith("[")]
+    lines = [line for line in capfd.readouterr().out.strip().split("\n") if line.startswith("[")]
     assert len(lines) == 2
     # The oldest experiment is excluded.
     assert verstrs[0] not in "\n".join(lines)
@@ -922,7 +918,7 @@ def test_exp_show_at_index(app_layout, capfd):
 # W7: vmn exp run — one-command experiment execution
 # ---------------------------------------------------------------------------
 
-import sys as _sys
+import sys as _sys  # noqa: E402
 
 _PY = _sys.executable or "python3"
 

@@ -8,7 +8,6 @@ recorded on the ``create`` entry.
 import os
 
 from exp_helpers import _bootstrap, _experiment, _storage, extract_dev_verstr
-
 from vmn_exp.core.log import effective_params
 
 

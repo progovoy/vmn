@@ -5,7 +5,6 @@ follower saw."""
 import time
 
 import pytest
-
 from vmn_exp.ui.cache_health import PgHealth
 
 pytest.importorskip("psycopg")

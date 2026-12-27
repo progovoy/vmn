@@ -2,6 +2,7 @@
 the rest of the app's runs are neither copied nor status-annotated, and the
 parent -> children map is built once per snapshot."""
 from datetime import datetime, timezone
+
 from vmn_exp.core import tree
 from vmn_exp.core.index_snapshot import IndexSnapshot
 from vmn_exp.core.sweep import summary

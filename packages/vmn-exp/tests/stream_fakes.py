@@ -2,7 +2,6 @@
 adoption tests (plan 38 A5): every writer of a record copy gets the copy's
 one owner, as a shared local copy answers."""
 from empty_storage import EmptyStorage
-
 from vmn_exp.core.status import RUN_STATE_FILE
 
 APP, V = "app", "1.0.0-dev.abc.r1"

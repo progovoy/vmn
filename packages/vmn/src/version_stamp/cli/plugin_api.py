@@ -19,7 +19,7 @@ Usage:
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Callable, FrozenSet, Optional, Tuple, Union
+from typing import Callable
 
 
 @dataclass
@@ -54,14 +54,14 @@ class CommandSpec:
         before the command runs.
     """
 
-    names: Tuple[str, ...]
+    names: tuple[str, ...]
     add_parser: Callable
     handle: Callable
     access: str = "local"
-    read_only_actions: FrozenSet[str] = field(default_factory=frozenset)
+    read_only_actions: frozenset[str] = field(default_factory=frozenset)
     split_after_double_dash: bool = False
-    run_without_repo: Optional[Callable] = None
-    commits: Union[bool, Callable] = False
+    run_without_repo: Callable | None = None
+    commits: bool | Callable = False
 
 
 @dataclass(frozen=True)
@@ -71,9 +71,9 @@ class Frontend:
     epilog. The default is ``vmn`` itself."""
 
     prog: str = "vmn"
-    version: Optional[str] = None
+    version: str | None = None
     builtins: bool = True
-    epilog: Optional[str] = None
+    epilog: str | None = None
 
 
 # ---------------------------------------------------------------------------
@@ -93,7 +93,7 @@ def specs() -> list:
     return list(_registry)
 
 
-def find(name: str) -> Optional[CommandSpec]:
+def find(name: str) -> CommandSpec | None:
     """Return the first registered spec whose ``names`` tuple includes *name*."""
     for spec in _registry:
         if name in spec.names:
@@ -105,7 +105,7 @@ def find(name: str) -> Optional[CommandSpec]:
 # Dev-version loader hook
 # ---------------------------------------------------------------------------
 
-_dev_version_loader: Optional[Callable] = None
+_dev_version_loader: Callable | None = None
 
 
 def register_dev_version_loader(fn: Callable) -> None:

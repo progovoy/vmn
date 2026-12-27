@@ -12,18 +12,12 @@ states only through the reader its caller passes in.
 """
 from collections import Counter
 
-from vmn_exp.core.settle import (
-    ENDED,
-    LOST,
-    NEVER_STARTED,
-    SETTLED,
-    counted_as,
-    settled_as,
-    settled_runs,
-    split_slots,
+from vmn_exp.core.settle import (  # isort: skip
+    ENDED, LOST, NEVER_STARTED, SETTLED, counted_as, settled_as, settled_runs, split_slots,
     subtree_settled,
 )
-from vmn_exp.core.status import (
+
+from vmn_exp.core.status import (  # isort: skip
     CREATED, FAILED, MIN_STALE_SEC, RUNNING, STUCK, SUCCEEDED, derive_status, settle_status,
     status_fields, with_queue_sec,
 )

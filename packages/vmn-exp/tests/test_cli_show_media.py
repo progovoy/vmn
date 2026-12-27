@@ -1,5 +1,6 @@
 """``vmn-exp show`` summarizes a run's logged images, tables and histograms."""
 from datetime import datetime, timezone
+
 from vmn_exp.cli.experiment import _describe_log_entry
 from vmn_exp.cli.media_view import media_lines
 from vmn_exp.cli.views import show_payload

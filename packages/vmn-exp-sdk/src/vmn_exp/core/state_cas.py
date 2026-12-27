@@ -11,7 +11,6 @@ again. Two finishers racing cannot both land.
 """
 
 import yaml
-
 from vmn_exp import _base
 from vmn_exp.core.status import RUN_STATE_FILE
 from vmn_exp.storage.cached import CachedSnapshotStorage, local_side

@@ -10,12 +10,11 @@ from types import SimpleNamespace
 import pytest
 import yaml
 from exp_helpers import _bootstrap, _exp, _storage
-
-from vmn_exp.cli.prune import experiment_prune
-from vmn_exp.storage.local import LocalSnapshotStorage
-from vmn_exp.core import status as st
 from version_stamp.core.logging import init_stamp_logger
+from vmn_exp.cli.prune import experiment_prune
+from vmn_exp.core import status as st
 from vmn_exp.core.real_io import RealClock
+from vmn_exp.storage.local import LocalSnapshotStorage
 
 NOW = datetime.datetime(2026, 9, 21, 12, 0, 0, tzinfo=datetime.timezone.utc)
 

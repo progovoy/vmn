@@ -11,7 +11,6 @@ import os
 import subprocess
 import sys
 
-
 # Subprocesses must import the version_stamp under test, not any editable
 # install from a different checkout — mirror the pattern from tests/helpers.py.
 _PY = sys.executable or "python3"

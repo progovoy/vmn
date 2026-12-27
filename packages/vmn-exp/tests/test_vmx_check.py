@@ -3,15 +3,14 @@
 its fold must be read again — an old footer out of write order, or a metric
 whose last write is below its highest step."""
 import glob
+import time
 
-from test_vmx_write_order import APP, STEPS, T0, TS, V, VALUES, _as_old
-
+from test_vmx_write_order import APP, STEPS, T0, TS, VALUES, V, _as_old
 from vmn_exp.core.metric_compact import compact_writer
 from vmn_exp.core.metric_files import is_indexed_file
 from vmn_exp.core.metric_stream import MetricWriter
 from vmn_exp.core.vmx_check import needs_refold
 from vmn_exp.snapshot import LocalSnapshotStorage
-import time
 
 
 def _run(tmp_path, steps, old=False, values=None):

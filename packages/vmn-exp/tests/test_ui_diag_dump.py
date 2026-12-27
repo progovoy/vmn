@@ -5,7 +5,6 @@ import os
 import threading
 
 import pytest
-
 from vmn_exp.ui import diag
 from vmn_exp.ui.diag import registry
 from vmn_exp.ui.diag.redact import redact_uri

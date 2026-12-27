@@ -7,7 +7,6 @@ from fakes.clock import FakeClock
 from leaderboard_fleet import T0, Fleet
 from vmn_exp.ui.leaderboard_cache import LeaderboardCache
 
-
 SCHEMA = {"loss": {"goal": "min", "primary": True}}
 
 

@@ -5,7 +5,6 @@ import sys
 import threading
 
 import pytest
-
 from fakes.processes import HANG, FakeProcesses
 from fakes.random import FakeRandom
 from vmn_exp.ui.jobs import JobRunner

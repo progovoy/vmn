@@ -3,18 +3,16 @@
 newer format are skipped), the format version it writes (2, not core's 1),
 the children flag its listings note, and which classes define its record
 API (R3: a core base must not shadow a format-gated SDK method)."""
+import boto3
 import pytest
 import yaml
 from s3_helpers import BUCKET, PREFIX, mocked_bucket, put_raw, s3_storage
-from writer_args import process_suffix, process_writer
-
-import boto3
-
 from vmn_exp.core.writer import create_run
 from vmn_exp.storage import children_flag
 from vmn_exp.storage.azure import AzureSnapshotStorage
 from vmn_exp.storage.gcs import GCSSnapshotStorage
 from vmn_exp.storage.s3 import S3SnapshotStorage
+from writer_args import process_suffix, process_writer
 
 APP = "my_app"
 CODE = "0.0.1-dev.abc.def"

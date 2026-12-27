@@ -4,8 +4,7 @@ of every record's ``parent`` field."""
 import os
 
 import pytest
-from s3_helpers import mocked_bucket, raw_keys, record_calls, op_counts, s3_storage
-
+from s3_helpers import mocked_bucket, op_counts, raw_keys, record_calls, s3_storage
 from vmn_exp.storage.cached import CachedSnapshotStorage
 from vmn_exp.storage.local import LocalSnapshotStorage
 

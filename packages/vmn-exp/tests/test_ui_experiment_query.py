@@ -12,8 +12,8 @@ import pytest
 import yaml
 
 fastapi = pytest.importorskip("fastapi")
-from fastapi.testclient import TestClient
-from vmn_exp.core.real_io import real_io
+from fastapi.testclient import TestClient  # noqa: E402
+from vmn_exp.core.real_io import real_io  # noqa: E402
 
 API = "/api/v1/workspaces/main/apps"
 
@@ -263,7 +263,6 @@ def test_indexed_and_direct_paths_agree(app_layout):
 def _storage_page(app_layout, tmp_path, query):
     """The S3 workspace list pipeline: index snapshot, then the leaderboard memo."""
     from exp_helpers import _storage
-
     from vmn_exp.ui.index import app_snapshot
     from vmn_exp.ui.leaderboard_cache import LeaderboardCache
 

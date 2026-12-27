@@ -8,8 +8,8 @@ import types
 import pytest
 from vmn_exp.core import identity
 from vmn_exp.core.code_patches import run_dep_paths
-from vmn_exp.gitmode.features import rerun_features
 from vmn_exp.core.real_io import real_io
+from vmn_exp.gitmode.features import rerun_features
 
 DEP_DIFF = (
     "diff --git a/util.py b/util.py\n"

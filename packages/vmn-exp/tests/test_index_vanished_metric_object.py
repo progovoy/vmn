@@ -7,10 +7,9 @@ subscriptable`` — every retry the same, so the index stopped updating at
 145,761 of 576k runs. The index lists the record afresh and folds what is
 there now. And any record that still fails to read is set aside and retried
 later instead of failing the whole refresh."""
-import pytest
+import vmn_exp.core.index as index_module
 from s3_helpers import meta
 from test_index_metric_reads_s3 import APP, V, _index, _live_run, _put_rollup, _row, s3  # noqa: F401
-import vmn_exp.core.index as index_module
 
 
 def _swap_after_listing(index, storage, covers):
@@ -38,7 +37,7 @@ def _swap_after_listing(index, storage, covers):
         index._storage.list_files_between = list_files_between
 
 
-def test_a_vmx_replaced_after_the_listing_is_folded_from_a_fresh_listing(s3, tmp_path):
+def test_a_vmx_replaced_after_the_listing_is_folded_from_a_fresh_listing(s3, tmp_path):  # noqa: F811
     _live_run(s3, segments=13)
     _put_rollup(s3, covers=11)
     index = _index(tmp_path)
@@ -49,7 +48,7 @@ def test_a_vmx_replaced_after_the_listing_is_folded_from_a_fresh_listing(s3, tmp
     assert got == _row(_index(tmp_path, "fresh.sqlite"))
 
 
-def test_a_record_that_fails_to_read_is_set_aside_not_the_refresh(s3, tmp_path, monkeypatch):
+def test_a_record_that_fails_to_read_is_set_aside_not_the_refresh(s3, tmp_path, monkeypatch):  # noqa: F811
     bad = "1.0.0-dev.b"
     s3.save(APP, bad, meta(bad), {})
     real = index_module.refresh_record

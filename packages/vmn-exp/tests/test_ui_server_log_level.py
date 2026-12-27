@@ -8,7 +8,7 @@ import logging
 import pytest
 
 pytest.importorskip("fastapi")
-from version_stamp.core.logging import VMN_LOGGER  # noqa: E402
+from version_stamp.core.logging import VMN_LOGGER
 from vmn_exp.core.real_io import real_io
 
 

@@ -1,16 +1,15 @@
 """Log views never merge two points of one key logged at the same timestamp:
 the stream and the compacted ``.vmx`` read as the same entries, so a row over
 the merged log keeps the key's summary either way."""
-import pytest
+import time
 
+import pytest
 from s3_helpers import meta
 from test_series_reader import APP, V, _storage
-
 from vmn_exp.core.log import experiment_row
 from vmn_exp.core.metric_compact import compact_writer
 from vmn_exp.core.metric_entries import points_to_entries
 from vmn_exp.core.metric_stream import MetricWriter
-import time
 
 CASES = {
     "same_step": [("sys_cpu", 10.0, None), ("sys_cpu", 30.0, None)],

@@ -8,12 +8,11 @@ import logging
 import pytest
 
 pytest.importorskip("fastapi")
-from fastapi import FastAPI, HTTPException  # noqa: E402
-from fastapi.testclient import TestClient  # noqa: E402
-
-from vmn_exp.storage.files import safe_verstr  # noqa: E402
-from vmn_exp.ui import api_errors  # noqa: E402
-from vmn_exp.core.real_io import real_io  # noqa: E402
+from fastapi import FastAPI, HTTPException
+from fastapi.testclient import TestClient
+from vmn_exp.core.real_io import real_io
+from vmn_exp.storage.files import safe_verstr
+from vmn_exp.ui import api_errors
 
 
 def _client():

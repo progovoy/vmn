@@ -14,7 +14,7 @@ import os
 
 from version_stamp.store.areas import app_key  # noqa: F401  (re-exported)
 from version_stamp.store.s3_base import S3_WORKERS, S3ObjectBase
-from version_stamp.store.s3_client import (  # noqa: F401  (re-exported)
+from version_stamp.store.s3_client import (
     CONNECT_TIMEOUT_SEC,
     MAX_POOL_CONNECTIONS,
     READ_TIMEOUT_SEC,
@@ -28,12 +28,12 @@ from version_stamp.store.s3_errors import (  # noqa: F401  (re-exported)
     is_taken,
     put_condition,
 )
-from vmn_exp.storage.registry import missing_extra
-from vmn_exp.storage.s3_prefix_cap import cap_prefixes
-from vmn_exp.storage.s3_stats import instrument
 from vmn_exp.storage.fanout import fan_out
 from vmn_exp.storage.fork_proxies import child_factory, environment_proxies_only
 from vmn_exp.storage.per_process import PerProcess
+from vmn_exp.storage.registry import missing_extra
+from vmn_exp.storage.s3_prefix_cap import cap_prefixes
+from vmn_exp.storage.s3_stats import instrument
 
 
 def parallel_map(fn, items):

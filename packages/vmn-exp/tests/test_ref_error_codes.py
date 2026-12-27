@@ -1,7 +1,6 @@
 """Run-ref resolution errors carry a typed reason (``code``) next to their
 unchanged message, so callers (the ui's error bodies) never parse messages."""
 import pytest
-
 from vmn_exp.core.index_snapshot import IndexSnapshot
 from vmn_exp.core.resolve_ref import (
     AMBIGUOUS_REF,

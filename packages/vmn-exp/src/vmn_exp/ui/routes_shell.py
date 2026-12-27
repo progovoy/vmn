@@ -17,8 +17,10 @@ import hashlib
 import json
 
 from fastapi import HTTPException, Request
-
-from vmn_exp.core.app_settings import DEFAULT_FAILED_PCT_THRESHOLD, failed_pct_threshold_of
+from vmn_exp.core.app_settings import (
+    DEFAULT_FAILED_PCT_THRESHOLD,
+    failed_pct_threshold_of,
+)
 from vmn_exp.ui.api_errors import CodedError
 from vmn_exp.ui.attention import attention_key, attention_payload
 from vmn_exp.ui.auth.authz import require

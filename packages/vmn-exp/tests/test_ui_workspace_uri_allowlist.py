@@ -1,6 +1,5 @@
 """Workspace store URI allowlist in multi tenancy (plan 11 §6.3, SSRF guard)."""
 import pytest
-
 from vmn_exp.ui.config import parse_config
 from vmn_exp.ui.workspaces import WorkspaceError, WorkspaceManager
 

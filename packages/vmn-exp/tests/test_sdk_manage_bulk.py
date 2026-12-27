@@ -5,7 +5,6 @@ writes spread over threads; a run already in the wanted state is skipped, and
 a dry run only reports.
 """
 import pytest
-
 from vmn_exp.core.query import QueryError
 from vmn_exp.sdk import manage, reader
 from vmn_exp.snapshot import LocalSnapshotStorage

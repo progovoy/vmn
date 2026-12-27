@@ -5,7 +5,6 @@ import boto3
 import pytest
 import yaml
 from exp_helpers import _bootstrap, _exp, _storage
-
 from version_stamp.core.utils import now_iso
 
 BUCKET = "vmn-prune-bucket"

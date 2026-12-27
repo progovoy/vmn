@@ -1,13 +1,12 @@
 """Storage URIs and the scheme registry: ``s3://``, ``file://``, ``gs://``,
 ``az://`` and third-party schemes declared under the ``vmn_exp.storage``
 entry-point group."""
-import os
 import builtins
+import os
 import sys
 from importlib.metadata import EntryPoint
 
 import pytest
-
 from vmn_exp.storage import registry
 from vmn_exp.storage.uri import parse_store_uri, s3_uri
 
@@ -18,7 +17,7 @@ _REAL_STORAGE_ENTRY_POINTS = registry._storage_entry_points  # the fixture below
 def _fresh_registry(monkeypatch):
     monkeypatch.setattr(registry, "_registered", {})
     monkeypatch.setattr(registry, "_entry_points_loaded", False)
-    monkeypatch.setattr(registry, "_storage_entry_points", lambda: [])
+    monkeypatch.setattr(registry, "_storage_entry_points", list)
 
 
 # -- parsing ------------------------------------------------------------------

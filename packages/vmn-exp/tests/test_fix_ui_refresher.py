@@ -4,9 +4,8 @@ import threading
 import time
 
 import pytest
-
-from vmn_exp.ui.refresher import Refresher
 from vmn_exp.core.real_io import real_io
+from vmn_exp.ui.refresher import Refresher
 
 
 class FakeIndex:

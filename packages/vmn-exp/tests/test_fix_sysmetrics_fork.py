@@ -11,8 +11,8 @@ import sys
 import threading
 import time
 
-from vmn_exp.sdk import sysmetrics
 from vmn_exp.core.real_io import RealClock
+from vmn_exp.sdk import sysmetrics
 
 
 def _wait_built(sampler, timeout=5.0):

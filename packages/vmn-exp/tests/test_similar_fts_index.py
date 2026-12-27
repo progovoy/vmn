@@ -9,8 +9,8 @@ import pytest
 from fakes.clock import FakeClock
 from similar_seed import WRITER, features, finished, seed, verstr
 from vmn_exp.core.index import ExperimentIndex
-from vmn_exp.snapshot import open_storage
 from vmn_exp.core.real_io import RealClock
+from vmn_exp.snapshot import open_storage
 
 APP = "trainer"
 

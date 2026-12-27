@@ -11,7 +11,12 @@ transaction so row-level security holds. Credential lookups and sweeps use the
 """
 from vmn_exp.ui import pg_pool
 from vmn_exp.ui.control_plane import (
-    _NON_EXPIRING, _TABLES, EXPIRING, SCAN_BATCH, ControlPlaneStore, keyset_scan,
+    _NON_EXPIRING,
+    _TABLES,
+    EXPIRING,
+    SCAN_BATCH,
+    ControlPlaneStore,
+    keyset_scan,
 )
 from vmn_exp.ui.tenancy import SINGLE_TENANT_ORG, DefaultOrg, enable_rls
 

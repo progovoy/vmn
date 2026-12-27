@@ -4,7 +4,6 @@ load and on ``reconcile``, never per tick."""
 import os
 
 import pytest
-
 from test_fix_index_refresh_scale import Clock
 from vmn_exp.core import status
 from vmn_exp.core.index import ExperimentIndex

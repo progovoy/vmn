@@ -9,6 +9,7 @@ import uuid
 from vmn_exp.core.index import ExperimentIndex
 from vmn_exp.core.index_snapshot import IndexSnapshot
 from vmn_exp.core.log import experiment_row
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.storage.local import LocalSnapshotStorage
 from vmn_exp.ui import diag
 from vmn_exp.ui.diag import registry
@@ -16,7 +17,6 @@ from vmn_exp.ui.leaderboard_cache import LeaderboardCache
 from vmn_exp.ui.refresher import Refresher
 from vmn_exp.ui.report_index import ReportIndexes
 from vmn_exp.ui.store_upkeep import StoreUpkeep
-from vmn_exp.core.real_io import RealClock
 
 
 def _unique(prefix):

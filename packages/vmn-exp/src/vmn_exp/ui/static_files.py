@@ -13,7 +13,6 @@ import os
 
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-
 from vmn_exp.ui.api_errors import error_body
 from vmn_exp.ui.security import within
 

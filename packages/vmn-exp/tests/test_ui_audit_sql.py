@@ -8,7 +8,7 @@ import pytest
 
 pytest.importorskip("fastapi")
 from fastapi.testclient import TestClient
-
+from vmn_exp.core.real_io import RealRandom, real_io
 from vmn_exp.ui.audit import AuditLog
 from vmn_exp.ui.auth import AuthenticatorChain
 from vmn_exp.ui.auth.principal import ADMIN, Principal
@@ -16,7 +16,6 @@ from vmn_exp.ui.auth.sessions import SessionService
 from vmn_exp.ui.config import ConfigError, parse_config
 from vmn_exp.ui.control_plane import SQLiteControlPlane
 from vmn_exp.ui.control_plane_sweep import ControlPlaneSweeper
-from vmn_exp.core.real_io import RealRandom, real_io
 
 DAY = 86400.0
 ADMIN_HDR = {"Authorization": "Bearer a"}

@@ -20,8 +20,8 @@ Storage is duck-typed (``list_files``, ``load_file``, and optionally
 import logging
 import threading
 
-from vmn_exp.core.fold import fold_row
 from vmn_exp.core import index_freshness
+from vmn_exp.core.fold import fold_row
 from vmn_exp.core.index_baseline import ListingBaseline
 from vmn_exp.core.index_bulk import BulkPublish
 from vmn_exp.core.index_direct import (  # noqa: F401  (importers' names)
@@ -33,23 +33,23 @@ from vmn_exp.core.index_direct import (  # noqa: F401  (importers' names)
 from vmn_exp.core.index_first_rows import first_rows, first_rows_of, kept_parts
 from vmn_exp.core.index_io_process import IOProcessError  # noqa: F401
 from vmn_exp.core.index_journal_mark import JournalMark
-from vmn_exp.core.index_load import BEHIND_REFRESH_SEC, MIGRATING_PUBLISH_SEC, IndexLoad  # noqa: F401
-from vmn_exp.core.index_pending import PendingSave
-from vmn_exp.core.index_point import index_path, shared_store
-from vmn_exp.core.index_record import refresh_record, update_record
-from vmn_exp.core.index_unreadable import Unreadable
-from vmn_exp.core.index_vmx_check import VmxCheck
-from vmn_exp.core.index_persist import IndexPersist
 from vmn_exp.core.index_lean_store import sort_timestamp as _timestamp
+from vmn_exp.core.index_load import BEHIND_REFRESH_SEC, MIGRATING_PUBLISH_SEC, IndexLoad  # noqa: F401
+from vmn_exp.core.index_load_pool import LoadPool
+from vmn_exp.core.index_pending import PendingSave
+from vmn_exp.core.index_persist import IndexPersist
+from vmn_exp.core.index_point import index_path, shared_store
 from vmn_exp.core.index_publish import _BISECT_NEW, IndexPublish  # noqa: F401
 from vmn_exp.core.index_read import IndexRead
+from vmn_exp.core.index_record import refresh_record, update_record
 from vmn_exp.core.index_refresh import IndexRefresh
 from vmn_exp.core.index_rows import row_copies as _row_copies
 from vmn_exp.core.index_snapshot import IndexSnapshot, RowCache  # noqa: F401  (importers' name)
 from vmn_exp.core.index_store import IndexStore
 from vmn_exp.core.index_surface import FIRST_SNAPSHOT_WAIT_SEC, IndexSurface  # noqa: F401
 from vmn_exp.core.index_sweep import DEFAULT_FULL_SWEEP_SEC, Sweep
-from vmn_exp.core.index_load_pool import LoadPool
+from vmn_exp.core.index_unreadable import Unreadable
+from vmn_exp.core.index_vmx_check import VmxCheck
 from vmn_exp.core.log import load_log
 from vmn_exp.core.ports import wall_seconds
 from vmn_exp.core.real_io import real_io

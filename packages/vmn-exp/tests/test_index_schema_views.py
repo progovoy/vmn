@@ -10,7 +10,6 @@ import os
 import pytest
 import yaml
 from exp_helpers import _storage
-
 from vmn_exp.core import index as experiment_index
 from vmn_exp.core.index import indexed_snapshot, indexed_status_rows
 
@@ -29,10 +28,9 @@ def _write(app_layout, verstr, losses, second):
         yaml.dump({"format_version": 1, **meta}, f)
     os.makedirs(os.path.dirname(os.path.join(path, "log/w0.jsonl")), exist_ok=True)
     with open(os.path.join(path, "log/w0.jsonl"), "w") as f:
-        for i, loss in enumerate(losses):
-            f.write(json.dumps({"timestamp": f"2026-09-21T12:05:{i:02d}Z",
+        f.writelines(json.dumps({"timestamp": f"2026-09-21T12:05:{i:02d}Z",
                                 "type": "metrics", "step": i,
-                                "values": {"loss": loss}}) + "\n")
+                                "values": {"loss": loss}}) + "\n" for i, loss in enumerate(losses))
 
 
 def _seed(app_layout):

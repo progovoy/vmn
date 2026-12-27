@@ -14,13 +14,18 @@ import os
 import sqlite3
 
 import pytest
-
+from test_fix_index_refresh_scale import (  # noqa: F401  (fixtures)
+    APP,
+    M,
+    N,
+    Store,
+    _churn,
+    _now_iso,
+    clock,
+    live_store,
+)
 from vmn_exp.core import index as experiment_index
 from vmn_exp.core.index import ExperimentIndex
-
-from test_fix_index_refresh_scale import (  # noqa: F401  (fixtures)
-    APP, M, N, Store, _churn, _now_iso, clock, live_store,
-)
 
 FULL_SWEEP_SEC = 300
 _FS_CALLS = ("stat", "lstat", "scandir", "listdir", "open")
@@ -49,7 +54,7 @@ def fs_calls(monkeypatch):
 
 
 @pytest.fixture
-def offloaded(live_store, tmp_path, clock):
+def offloaded(live_store, tmp_path, clock):  # noqa: F811
     index = ExperimentIndex(live_store.st, APP, cache_path=str(tmp_path / "idx.sqlite"),
                             full_sweep_sec=FULL_SWEEP_SEC, clock=clock)
     assert index.use_io_process()
@@ -58,7 +63,7 @@ def offloaded(live_store, tmp_path, clock):
 
 
 def test_a_refresh_makes_no_filesystem_calls_in_the_index_process(
-    offloaded, live_store, clock, fs_calls
+    offloaded, live_store, clock, fs_calls  # noqa: F811
 ):
     fs_calls["on"] = True
     offloaded.refresh()  # the cold load too: listing, reads and SQLite
@@ -76,7 +81,7 @@ def test_a_refresh_makes_no_filesystem_calls_in_the_index_process(
     assert fs_calls["n"] == []
 
 
-def test_the_rows_match_a_direct_read(offloaded, live_store, clock):
+def test_the_rows_match_a_direct_read(offloaded, live_store, clock):  # noqa: F811
     offloaded.refresh()
     for cycle in range(1, 4):
         _churn(live_store, cycle)
@@ -90,7 +95,7 @@ def test_the_rows_match_a_direct_read(offloaded, live_store, clock):
     assert snap.run_states == states
 
 
-def test_the_helper_persists_what_a_restart_loads(offloaded, live_store, clock, tmp_path):
+def test_the_helper_persists_what_a_restart_loads(offloaded, live_store, clock, tmp_path):  # noqa: F811
     offloaded.refresh()
     _churn(live_store, 1)
     clock.advance(1)
@@ -104,7 +109,7 @@ def test_the_helper_persists_what_a_restart_loads(offloaded, live_store, clock, 
     assert all(warm_records[v]["fold"]["metrics"]["loss"][0] == 1 for v in live_store.live)
 
 
-def test_unchanged_records_keep_their_row_and_run_state_objects(offloaded, live_store, clock):
+def test_unchanged_records_keep_their_row_and_run_state_objects(offloaded, live_store, clock):  # noqa: F811
     offloaded.refresh()
     before = offloaded.snapshot()
     _churn(live_store, 1)
@@ -117,7 +122,7 @@ def test_unchanged_records_keep_their_row_and_run_state_objects(offloaded, live_
     assert all(after.row(v) is not before.row(v) for v in live_store.live)
 
 
-def test_a_dead_helper_is_replaced(offloaded, live_store, clock):
+def test_a_dead_helper_is_replaced(offloaded, live_store, clock):  # noqa: F811
     offloaded.refresh()
     offloaded._io.kill_for_tests()
     _churn(live_store, 1)
@@ -138,7 +143,7 @@ def test_storage_the_helper_cannot_read_stays_in_process(tmp_path):
 
 
 def test_the_helper_sweeps_a_slice_per_refresh_never_everything_at_once(
-    offloaded, live_store, clock, monkeypatch
+    offloaded, live_store, clock, monkeypatch  # noqa: F811
 ):
     """A full listing of 100k records keeps one refresh busy for seconds; the
     helper re-lists known records a time-proportional slice per refresh, so
@@ -166,7 +171,7 @@ def test_the_helper_sweeps_a_slice_per_refresh_never_everything_at_once(
 
 
 def test_a_slow_refresh_does_not_make_the_next_one_sweep_everything(
-    offloaded, live_store, clock, monkeypatch
+    offloaded, live_store, clock, monkeypatch  # noqa: F811
 ):
     """A cold load can take longer than full_sweep_sec; the refresh after it
     still lists only a slice, not every record at once."""

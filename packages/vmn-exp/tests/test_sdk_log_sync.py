@@ -4,7 +4,6 @@ retried and reported by close().
 import logging
 
 from final_upload_fakes import WAIT_SEC, FailingJob, FakeAbandon
-
 from vmn_exp.sdk.background_gate import BackgroundGate
 from vmn_exp.sdk.log_sync import LogSync
 

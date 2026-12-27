@@ -2,7 +2,6 @@
 the arrangement an adopted run rests on (plan 38 A5): the supervisor's
 ``<host>`` and its child's ``<host>-sdk``."""
 from s3_helpers import meta
-
 from vmn_exp.core.metric_compact import compact_writer
 from vmn_exp.core.streams import guest_writer_id, owner_of
 from vmn_exp.core.writer import append_metric_entries, create_log_entry, own_stream

@@ -8,37 +8,15 @@ import os
 from dataclasses import dataclass
 from typing import List, Optional
 
-import yaml
-
-from vmn_exp.cli.manage import experiment_manage
-
-# `vmn-exp run` lives in its own module; these names stay importable from here.
-from vmn_exp.cli.run import (  # noqa: F401
-    _MetricsTailer,
-    _parse_metric_line,
-    _parse_metrics,
-    experiment_run,
-)
-from vmn_exp.cli.exp_parser.actions import MANAGE_ACTIONS
-from vmn_exp.cli.exp_parser.ownership import refuse_usage_errors
-from vmn_exp.cli.intent_arg import read_intent
-from vmn_exp.cli.snapshot_arg import from_snapshot_metadata
-from vmn_exp.core.storage_resolve import _get_experiment_storage, store_uri
-from vmn_exp.storage.store_marker import require_store
-from vmn_exp.gitmode.coldstart import cold_start_notice, init_tracking
 import vmn_exp.core.writer as experiment_writer
-from vmn_exp.core.refs import resolve_experiment, resolve_parent
-from vmn_exp.core.writer import append_to_log, get_writer_id, merge_conf_into_params
-from version_stamp.api import VMN_LOGGER, measure_runtime_decorator, now_iso
-from vmn_exp.cli.inputs_arg import parse_input_arg
-from vmn_exp.core.inputs import create_input_entry
-
-# Names tests and other modules import, or patch, on this module.
-from vmn_exp.core.from_snapshot import (  # noqa: F401
-    create_from_snapshot as _experiment_create_from_snapshot,
+import yaml
+from version_stamp.api import (  # noqa: F401
+    VMN_LOGGER,
+    export_tree,
+    measure_runtime_decorator,
+    now_iso,
+    relative_timestamp,
 )
-from vmn_exp.core.status import load_run_state, min_stale_sec  # noqa: F401
-from version_stamp.api import export_tree, relative_timestamp  # noqa: F401
 
 # The commands, one module each.
 from vmn_exp.cli.compare_view import (  # noqa: F401
@@ -46,27 +24,29 @@ from vmn_exp.cli.compare_view import (  # noqa: F401
     experiment_compare,
     experiment_diff,
 )
-from vmn_exp.cli.experiment_create import (  # noqa: F401
-    _experiment_create_core,
-    experiment_add,
-    experiment_create,
-)
-from vmn_exp.cli.experiment_export import (  # noqa: F401
-    experiment_export,
-    experiment_prune,
-    experiment_restore,
-)
-from vmn_exp.cli.experiment_show import (  # noqa: F401
-    _describe_log_entry,
-    _print_status_block,
-    experiment_show,
-)
-from vmn_exp.cli.list_layout import (  # noqa: F401
-    _format_list_row,
-    _list_rows,
-    _status_token,
-    experiment_list,
-)
+from vmn_exp.cli.exp_parser.actions import MANAGE_ACTIONS
+from vmn_exp.cli.exp_parser.ownership import refuse_usage_errors
+from vmn_exp.cli.experiment_create import _experiment_create_core, experiment_add, experiment_create  # noqa: F401
+from vmn_exp.cli.experiment_export import experiment_export, experiment_prune, experiment_restore
+from vmn_exp.cli.experiment_show import _describe_log_entry, _print_status_block, experiment_show  # noqa: F401
+from vmn_exp.cli.inputs_arg import parse_input_arg
+from vmn_exp.cli.intent_arg import read_intent
+from vmn_exp.cli.list_layout import _format_list_row, _list_rows, _status_token, experiment_list  # noqa: F401
+from vmn_exp.cli.manage import experiment_manage
+
+# `vmn-exp run` lives in its own module; these names stay importable from here.
+from vmn_exp.cli.run import _MetricsTailer, _parse_metric_line, _parse_metrics, experiment_run  # noqa: F401
+from vmn_exp.cli.snapshot_arg import from_snapshot_metadata
+
+# Names tests and other modules import, or patch, on this module.
+from vmn_exp.core.from_snapshot import create_from_snapshot as _experiment_create_from_snapshot  # noqa: F401
+from vmn_exp.core.inputs import create_input_entry
+from vmn_exp.core.refs import resolve_experiment, resolve_parent
+from vmn_exp.core.status import load_run_state, min_stale_sec  # noqa: F401
+from vmn_exp.core.storage_resolve import _get_experiment_storage, store_uri
+from vmn_exp.core.writer import append_to_log, get_writer_id, merge_conf_into_params
+from vmn_exp.gitmode.coldstart import cold_start_notice, init_tracking
+from vmn_exp.storage.store_marker import require_store
 
 
 def _append_inputs(storage, app_name, verstr, inputs_list, writer):

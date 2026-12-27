@@ -7,19 +7,18 @@ import threading
 import time
 
 import pytest
-
 from unit_guard import no_real_io, refuse_docker_fixtures
 
 
 def test_real_sleep_fails_a_unit_test():
     with no_real_io():
-        with pytest.raises(pytest.fail.Exception, match="time.sleep"):
+        with pytest.raises(pytest.fail.Exception, match=r"time\.sleep"):
             time.sleep(0)
 
 
 def test_real_popen_fails_a_unit_test():
     with no_real_io():
-        with pytest.raises(pytest.fail.Exception, match="subprocess.Popen"):
+        with pytest.raises(pytest.fail.Exception, match=r"subprocess\.Popen"):
             subprocess.run([sys.executable, "-c", "pass"])
 
 

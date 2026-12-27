@@ -1,7 +1,6 @@
 """``start_run(run_id=...)`` on a run the store does not hold: the error says
 that ``run_id=`` reopens and points at ``create_run`` (plan 41 D6)."""
 import pytest
-
 from vmn_exp.sdk import resume
 
 

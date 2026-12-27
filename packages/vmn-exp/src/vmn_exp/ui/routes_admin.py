@@ -3,7 +3,6 @@ from dataclasses import asdict
 
 from fastapi import HTTPException, Request, Response
 from fastapi.responses import StreamingResponse
-
 from vmn_exp.ui.auth.authz import require
 from vmn_exp.ui.auth.principal import ADMIN
 from vmn_exp.ui.auth.sessions import SessionService

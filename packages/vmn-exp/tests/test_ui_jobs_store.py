@@ -3,27 +3,26 @@
 Each action, run as a store job, must leave the store exactly as the CLI
 leaves an identical store (timestamps and writer ids aside).
 """
-import os
 import argparse
+import os
 import threading
 import time
 from types import SimpleNamespace
 
 import pytest
-
 from job_wait import HANG_SEC, wait_job
+from vmn_exp.cli.checkout_store import CwdCheckout
 from vmn_exp.cli.manage import experiment_manage
-from vmn_exp.cli.rewind import experiment_rewind
-from vmn_exp.core.writer import append_to_log, create_log_entry, flush_log
 from vmn_exp.cli.model_cmd import model_run_without_repo
 from vmn_exp.cli.model_parser import add_model_parser
+from vmn_exp.cli.rewind import experiment_rewind
+from vmn_exp.core.real_io import RealClock, RealProcesses, RealRandom, real_io
+from vmn_exp.core.writer import append_to_log, create_log_entry, flush_log
 from vmn_exp.registry.log import read_entries
 from vmn_exp.storage.areas import RUNS
 from vmn_exp.storage.open import open_storage
 from vmn_exp.ui.jobs import MAX_ARCHIVE_BATCH, JobRunner, start_daemon
 from vmn_exp.ui.jobs_store import STORE_ACTIONS, build_store_action
-from vmn_exp.cli.checkout_store import CwdCheckout
-from vmn_exp.core.real_io import RealClock, RealProcesses, RealRandom, real_io
 from writer_args import process_writer
 
 APP = "my_app"

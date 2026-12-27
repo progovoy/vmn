@@ -18,7 +18,6 @@ import threading
 import types
 
 import pytest
-
 from vmn_exp.sdk.autolog_sklearn import _discover_sklearn
 
 SHIM = "sklearn.externals.array_api_compat.torch"

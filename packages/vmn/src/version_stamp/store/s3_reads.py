@@ -11,7 +11,12 @@ from version_stamp.core.utils import (
     yaml_safe_load,
 )
 from version_stamp.store.code import resolve_code
-from version_stamp.store.names import METADATA_FILE, PATCH_FILES, safe_verstr, unsafe_verstr
+from version_stamp.store.names import (
+    METADATA_FILE,
+    PATCH_FILES,
+    safe_verstr,
+    unsafe_verstr,
+)
 from version_stamp.store.s3_base import LOGGER
 from version_stamp.store.s3_errors import is_missing
 

@@ -10,7 +10,7 @@ import threading
 import pytest
 
 pytest.importorskip("fastapi")
-from version_stamp.core.logging import VMN_LOGGER  # noqa: E402
+from version_stamp.core.logging import VMN_LOGGER
 from vmn_exp.core.real_io import real_io
 
 STAMP = r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z"
@@ -32,7 +32,6 @@ def _boom():
 def _serve_logging_everything(tmp_path):
     def serve(*a, **k):
         import uvicorn
-
         from vmn_exp.ui.diag import dump_files
 
         uvicorn.Config(*a, **k)  # configures uvicorn's loggers as uvicorn.run does

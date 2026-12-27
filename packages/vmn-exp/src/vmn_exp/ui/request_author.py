@@ -1,6 +1,5 @@
 """Who a report/comment write is attributed to, and the author-or-admin rule."""
 from fastapi import HTTPException
-
 from vmn_exp.registry.log import actor_identity
 from vmn_exp.ui.auth.authz import effective_role
 from vmn_exp.ui.auth.principal import ADMIN

@@ -4,9 +4,8 @@ dashboard says so instead of a silent wait."""
 import pytest
 
 pytest.importorskip("fastapi")
-from test_ui_status_freshness import HEALTHY, IDLE, KEYS, OCT_22  # noqa: E402
-
-from vmn_exp.ui.freshness import freshness, freshness_key  # noqa: E402
+from test_ui_status_freshness import HEALTHY, IDLE, KEYS, OCT_22
+from vmn_exp.ui.freshness import freshness, freshness_key
 
 CHECKING = {"done": 120_000, "total": 734_000}
 

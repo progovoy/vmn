@@ -12,12 +12,11 @@ import pytest
 import yaml
 
 pytest.importorskip("fastapi")
-from fastapi.testclient import TestClient  # noqa: E402
-
-from vmn_exp.core.app_settings_store import write_settings  # noqa: E402
-from vmn_exp.storage.areas import RUNS  # noqa: E402
-from vmn_exp.storage.open import open_storage  # noqa: E402
+from fastapi.testclient import TestClient
+from vmn_exp.core.app_settings_store import write_settings
 from vmn_exp.core.real_io import RealClock, real_io
+from vmn_exp.storage.areas import RUNS
+from vmn_exp.storage.open import open_storage
 
 APP = "my_app"
 BASE = f"/api/v1/workspaces/ws/apps/{APP}"

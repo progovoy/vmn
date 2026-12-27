@@ -3,10 +3,14 @@ only by ``start_run(code=False)`` / ``VMN_EXP_CODE=none`` (plan 38 A10)."""
 import contextlib
 
 import pytest
-
 from memory_storage import MemoryStorage
 from vmn_exp.core.writer import create_run as record_run
-from vmn_exp.sdk.codeless import CODELESS_KEY, CODELESS_VERSTR, CodelessIO, codeless_source
+from vmn_exp.sdk.codeless import (
+    CODELESS_KEY,
+    CODELESS_VERSTR,
+    CodelessIO,
+    codeless_source,
+)
 from vmn_exp.sdk.create import CHECKOUT, CODELESS, SNAPSHOT, source_kind
 from writer_args import process_suffix, process_writer
 

@@ -15,7 +15,7 @@ def tag_protected(candidates, protect_tags):
     for meta in candidates:
         hit = protect & set((meta.get("tags") or {}).keys())
         if hit:
-            protected[meta["verstr"]] = sorted(hit)[0]
+            protected[meta["verstr"]] = min(hit)
     return protected
 
 

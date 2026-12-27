@@ -13,17 +13,12 @@ Verifies:
 No Docker required — unit tests drive fake storage and monkeypatch
 real storage for integration; app_layout tests create actual git repos.
 """
-import logging
 import os
-import threading
-import types
 
 import pytest
 import yaml
-from vmn_exp.core.real_io import RealClock
+from vmn_exp.core.real_io import RealClock, real_io
 from writer_args import process_suffix, process_writer
-from vmn_exp.core.real_io import real_io
-
 
 # ---------------------------------------------------------------------------
 # Shared fake storage helpers (duck-typed)
@@ -261,7 +256,7 @@ def test_arg_overrides_conf(app_layout):
 # ---------------------------------------------------------------------------
 
 def test_cli_no_env(app_layout):
-    from exp_helpers import _bootstrap, _storage, _experiment
+    from exp_helpers import _bootstrap, _experiment, _storage
 
     _bootstrap(app_layout)
     ret = _experiment(
@@ -305,7 +300,6 @@ def test_run_probes_child_python(app_layout, monkeypatch, tmp_path):
     monkeypatch.setattr(experiment_env, "env_from_interpreter", _fake_from_interpreter)
 
     import sys
-    from exp_helpers import _storage
 
     # Write a minimal python script that does nothing.
     script = tmp_path / "noop.py"
@@ -325,7 +319,7 @@ def test_run_probes_child_python(app_layout, monkeypatch, tmp_path):
 
     raw = st.load_file(app_layout.app_name, last, "env.yml")
     assert raw is not None, "env.yml not written for python child"
-    stored = yaml.safe_load(raw)
+    yaml.safe_load(raw)
     # env_from_interpreter was called (because the child is a python interpreter)
     assert probed, "env_from_interpreter was not called for a python child"
     meta, _ = st.load(app_layout.app_name, last)
@@ -369,7 +363,7 @@ def test_snapshot_meta_mode_captures(tmp_path, monkeypatch):
 # ---------------------------------------------------------------------------
 
 def test_resume_keeps_env(app_layout, monkeypatch):
-    from exp_helpers import _bootstrap, _storage
+    from exp_helpers import _bootstrap
     from vmn_exp.core import env as experiment_env
     from vmn_exp.sdk import start_run
 
@@ -405,8 +399,8 @@ def test_resume_keeps_env(app_layout, monkeypatch):
 def test_capture_outside_lock(app_layout, monkeypatch):
     """env capture must complete before the repo lock is acquired."""
     from exp_helpers import _bootstrap
-    from vmn_exp.core import env as experiment_env
     from version_stamp.core import repo_lock as _repo_lock_mod
+    from vmn_exp.core import env as experiment_env
     from vmn_exp.sdk import start_run
 
     _bootstrap(app_layout)
@@ -441,7 +435,7 @@ def test_capture_outside_lock(app_layout, monkeypatch):
     monkeypatch.setattr(_repo_lock_mod, "get_repo_lock", _spy_lock)
     monkeypatch.setattr(_exp_create, "get_repo_lock", _spy_lock)
 
-    with start_run(app_layout.app_name) as run:
+    with start_run(app_layout.app_name):
         pass
 
     assert "capture" in order, "capture_env was never called"

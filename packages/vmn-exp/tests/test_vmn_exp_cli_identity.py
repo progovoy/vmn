@@ -5,7 +5,6 @@ In-process ``run_argv`` with a fake version reader: no repo, no git.
 import re
 
 import pytest
-
 from vmn_exp.cli.main import _to_vmn_argv, run_argv
 from vmn_exp.cli.version import display_version
 from vmn_exp.core.real_io import real_io

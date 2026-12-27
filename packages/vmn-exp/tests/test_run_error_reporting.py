@@ -1,8 +1,8 @@
 """A failed run's ``error`` reaches the run-detail API, ``show`` and alerts."""
 from datetime import datetime, timezone
+
 import pytest
 import yaml
-
 from vmn_exp.cli.views import error_lines, show_payload
 from vmn_exp.core.alerts.transitions import transition_alert
 from vmn_exp.core.status import FAILED, RUN_STATE_FILE

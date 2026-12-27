@@ -3,9 +3,7 @@ import os
 import pytest
 
 fastapi = pytest.importorskip("fastapi")
-from fastapi.testclient import TestClient
-
-from exp_helpers import (
+from exp_helpers import (  # noqa: E402
     _add_buildmetadata_to_version,
     _configure_2_deps,
     _init_app,
@@ -13,7 +11,8 @@ from exp_helpers import (
     _run_vmn_init,
     _stamp_app,
 )
-from vmn_exp.core.real_io import real_io
+from fastapi.testclient import TestClient  # noqa: E402
+from vmn_exp.core.real_io import real_io  # noqa: E402
 
 
 def _client(app_layout):

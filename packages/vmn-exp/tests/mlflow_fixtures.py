@@ -24,9 +24,8 @@ Usage::
 
 from __future__ import annotations
 
-import os
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Sequence
 
 
 def _write(path: Path, text: str) -> None:
@@ -34,7 +33,7 @@ def _write(path: Path, text: str) -> None:
     path.write_text(text, encoding="utf-8")
 
 
-def _yaml_str(d: Dict[str, Any]) -> str:
+def _yaml_str(d: dict[str, Any]) -> str:
     """Minimal YAML serializer – handles str, int, None, bool scalars only."""
     lines = []
     for k, v in d.items():
@@ -67,8 +66,8 @@ class MlflowFixtureBuilder:
         exp_id: str,
         name: str,
         lifecycle_stage: str = "active",
-        artifact_location: Optional[str] = None,
-    ) -> "MlflowFixtureBuilder":
+        artifact_location: str | None = None,
+    ) -> MlflowFixtureBuilder:
         exp_dir = self.root / exp_id
         exp_dir.mkdir(exist_ok=True)
         loc = artifact_location or str(exp_dir)
@@ -87,7 +86,7 @@ class MlflowFixtureBuilder:
 
     def add_deleted_experiment(
         self, exp_id: str, name: str
-    ) -> "MlflowFixtureBuilder":
+    ) -> MlflowFixtureBuilder:
         return self.add_experiment(exp_id, name, lifecycle_stage="deleted")
 
     # ------------------------------------------------------------------
@@ -102,21 +101,21 @@ class MlflowFixtureBuilder:
         name: str = "",
         status: Any = "FINISHED",
         start_time: int = 1700000000000,
-        end_time: Optional[int] = 1700000060000,
+        end_time: int | None = 1700000060000,
         lifecycle_stage: str = "active",
-        artifact_uri: Optional[str] = None,
+        artifact_uri: str | None = None,
         user_id: str = "test-user",
-        params: Optional[Dict[str, str]] = None,
-        metrics: Optional[Dict[str, Sequence[Tuple[int, float, int]]]] = None,
-        tags: Optional[Dict[str, str]] = None,
-        datasets: Optional[List[Dict[str, Any]]] = None,
+        params: dict[str, str] | None = None,
+        metrics: dict[str, Sequence[tuple[int, float, int]]] | None = None,
+        tags: dict[str, str] | None = None,
+        datasets: list[dict[str, Any]] | None = None,
     ) -> str:
         """Create a run directory; returns *run_id* for chaining."""
         run_dir = self.root / exp_id / run_id
         run_dir.mkdir(parents=True, exist_ok=True)
 
         uri = artifact_uri or str(run_dir / "artifacts")
-        meta: Dict[str, Any] = {
+        meta: dict[str, Any] = {
             "artifact_uri": uri,
             "end_time": end_time if end_time is not None else 0,
             "experiment_id": exp_id,
@@ -136,7 +135,7 @@ class MlflowFixtureBuilder:
                 _write(run_dir / "params" / key, str(val))
 
         # tags (supports nested keys via '/')
-        all_tags: Dict[str, str] = {}
+        all_tags: dict[str, str] = {}
         if name:
             all_tags["mlflow.runName"] = name
         if tags:
@@ -183,9 +182,7 @@ class MlflowFixtureBuilder:
         trash_dir = self.root / exp_id / ".trash"
         trash_dir.mkdir(parents=True, exist_ok=True)
 
-        # temporarily override run_dir by adjusting the builder path
-        orig_root = self.root
-        # We build into a temporary exp dir called ".trash" under orig_root
+        # We build into a temporary exp dir called ".trash" under self.root
         trash_builder = MlflowFixtureBuilder(self.root / exp_id / ".trash")
         # But we need the run inside trash, not under exp_id again
         trash_builder.root = self.root / exp_id / ".trash"
@@ -195,7 +192,7 @@ class MlflowFixtureBuilder:
         run_dir = trash_builder.root / run_id
         run_dir.mkdir(parents=True, exist_ok=True)
         uri = kwargs.get("artifact_uri") or str(run_dir / "artifacts")
-        meta: Dict[str, Any] = {
+        meta: dict[str, Any] = {
             "artifact_uri": uri,
             "end_time": kwargs.get("end_time", 1700000060000) or 0,
             "experiment_id": exp_id,
@@ -211,7 +208,7 @@ class MlflowFixtureBuilder:
         return run_id
 
     def _write_datasets(
-        self, run_dir: Path, datasets: List[Dict[str, Any]]
+        self, run_dir: Path, datasets: list[dict[str, Any]]
     ) -> None:
         """Write mlflow>=2.4 inputs/dataset_inputs/ layout."""
         for ds in datasets:

@@ -7,7 +7,6 @@ blocks still come back in segment order and a failed read still raises.
 import threading
 
 import pytest
-
 from vmn_exp.core.metric_block import encode_block
 from vmn_exp.core.metric_columns import Columns
 from vmn_exp.core.metric_files import stream_name

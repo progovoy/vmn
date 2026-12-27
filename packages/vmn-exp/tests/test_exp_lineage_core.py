@@ -1,7 +1,6 @@
 """Run-to-run lineage, pure parts: row outputs, the query over them, the
 ``vmn://`` artifact URI and upstream/downstream resolution over index rows."""
 import pytest
-
 from vmn_exp.core.fold import fold_log, fold_row
 from vmn_exp.core.lineage import (
     LineageIndex,

@@ -18,9 +18,10 @@ import logging
 import os
 
 import yaml
-
-from vmn_exp._base import get_repo_lock, now_iso, sha256_file  # noqa: F401
-from vmn_exp._base import valid_path_component
+from version_stamp.store import config as store_config
+from version_stamp.store.config import OFFLINE_ENV, is_true  # noqa: F401
+from vmn_exp._base import get_repo_lock, now_iso, sha256_file, valid_path_component  # noqa: F401
+from vmn_exp.core import run_hint
 from vmn_exp.core.children import mark_parent
 from vmn_exp.core.metric_compact import note_points
 from vmn_exp.core.metric_entries import (
@@ -29,17 +30,16 @@ from vmn_exp.core.metric_entries import (
     split_metric_entries,
 )
 from vmn_exp.core.metric_stream import MetricWriter
-from vmn_exp.core import run_hint
 from vmn_exp.core.record_format import stamped
 from vmn_exp.core.status import RUN_STATE_FILE
 from vmn_exp.core.storage_resolve import (  # noqa: F401  (importers' names)
-    STORAGE_ENV, merge_conf_into_params, merge_env_into_params)
+    STORAGE_ENV,
+    merge_conf_into_params,
+    merge_env_into_params,
+)
 from vmn_exp.core.streams import clean_writer_id, process_owner, stream_key
 from vmn_exp.core.values import sanitize_entry
 from vmn_exp.storage.files import user_artifact_path
-
-from version_stamp.store import config as store_config
-from version_stamp.store.config import OFFLINE_ENV, is_true  # noqa: F401
 
 WRITER_ID_ENV = "VMN_WRITER_ID"
 

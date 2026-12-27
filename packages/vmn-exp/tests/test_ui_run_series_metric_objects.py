@@ -8,10 +8,10 @@ log gives: series, totals, step metrics, ``x`` joins, rewinds, v1 entries.
 import os
 import random
 import tempfile
+import time
 
 import pytest
 from s3_helpers import meta
-
 from vmn_exp.core.log import load_log
 from vmn_exp.core.metric_columns import Columns
 from vmn_exp.core.metric_entries import record_metric_entries
@@ -21,7 +21,6 @@ from vmn_exp.core.metric_time import us_to_iso
 from vmn_exp.storage.local import LocalSnapshotStorage
 from vmn_exp.ui.readers import experiment_detail
 from vmn_exp.ui.readers.parsed_logs import ParsedLogs
-import time
 
 APP, V = "app", "1.0.0-dev.a"
 T0 = 1_700_000_000_000_000

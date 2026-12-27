@@ -1,7 +1,6 @@
 """``define_metric`` takes only its named keywords (plan 41 D8): a typo like
 ``gaol="min"`` is a TypeError on a real run and on a NoOpRun alike."""
 import pytest
-
 from vmn_exp.sdk.metric_defs import MetricDefinitions
 from vmn_exp.sdk.ranks import NoOpRun
 

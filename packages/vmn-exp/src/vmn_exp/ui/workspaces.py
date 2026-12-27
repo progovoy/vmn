@@ -20,7 +20,6 @@ from pathlib import Path
 from typing import List, Optional
 
 import yaml
-
 from vmn_exp.ui.workspace_uri import check_workspace_uri
 
 REGISTRY_FILENAME = "workspaces.yml"

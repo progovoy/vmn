@@ -2,10 +2,15 @@
 records ``header``, ``v<N>`` and ``uses`` (docs/plans/14-store-layout.md §2)."""
 import os
 
-from vmn_exp.registry.log import record_use, set_alias
-from vmn_exp.registry.store import ensure_model, list_models, list_versions, register_version
-from vmn_exp.storage.local import LocalSnapshotStorage
 from vmn_exp.core.real_io import real_io
+from vmn_exp.registry.log import record_use, set_alias
+from vmn_exp.registry.store import (
+    ensure_model,
+    list_models,
+    list_versions,
+    register_version,
+)
+from vmn_exp.storage.local import LocalSnapshotStorage
 
 
 def _runs(tmp_path):

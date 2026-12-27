@@ -4,7 +4,6 @@ differently the SDK keeps its own behavior, pinned here."""
 import os
 
 import pytest
-
 from version_stamp.store import names as core_names
 from vmn_exp.storage import files
 

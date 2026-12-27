@@ -2,7 +2,6 @@
 conformance kit (``vmn_exp.storage.conformance``) a plugin author runs
 against their backend."""
 import pytest
-
 from memory_storage import CheckThenSaveStorage, MemoryStorage
 from vmn_exp.storage import conformance
 from vmn_exp.storage.base import SnapshotStorage

@@ -7,11 +7,10 @@ config a job printed is at the start.
 """
 import os
 import threading
+import time
 
 from exp_helpers import _bootstrap, _exp, _storage, extract_dev_verstr
-
 from vmn_exp.core import output_log as ol
-import time
 
 
 def test_small_output_is_kept_verbatim():

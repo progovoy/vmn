@@ -4,12 +4,15 @@ import json
 import logging
 
 from test_cli_model import _invoke, _register_run, _storage
-
+from vmn_exp.core.real_io import real_io
 from vmn_exp.registry.log import record_use
 from vmn_exp.registry.store import (
-    ensure_model, get_version, list_versions, load_header, register_version,
+    ensure_model,
+    get_version,
+    list_versions,
+    load_header,
+    register_version,
 )
-from vmn_exp.core.real_io import real_io
 
 
 def _register(tmp_path, **kwargs):

@@ -6,13 +6,13 @@ import time
 import types
 import uuid
 
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.ui import diag, report_index, startup_warmup
 from vmn_exp.ui.diag import registry
 from vmn_exp.ui.leaderboard_warm import BoardWarmer
 from vmn_exp.ui.refresher import Refresher
 from vmn_exp.ui.report_index import ReportIndexes
 from vmn_exp.ui.store_upkeep import StoreUpkeep
-from vmn_exp.core.real_io import RealClock
 
 
 def _unique(prefix):
@@ -133,7 +133,7 @@ def test_a_board_warm_records_its_failure():
             raise ValueError("no base")
 
     snapshot = types.SimpleNamespace(app_name=app, generation=1, rows=[],
-                                     declared_schema=lambda: {})
+                                     declared_schema=dict)
     snapshot.summarized = lambda schema: snapshot
     BoardWarmer(Cache()).warm(snapshot)
     assert "no base" in _wait_for("board warm", app)["last_error"]["error"]

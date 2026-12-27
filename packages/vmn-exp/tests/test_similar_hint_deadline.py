@@ -2,11 +2,10 @@
 the search runs on the calling thread under a deadline, so no thread is left
 scoring once the budget is spent, and nothing is printed past it."""
 import argparse
+import datetime
 import os
 import threading
 import time
-
-import datetime
 
 import pytest
 from exp_helpers import _bootstrap, _exp, _storage

@@ -148,7 +148,7 @@ def autolog(frameworks=None, log_models=False, training_score="auto"):
             _LOGGER.debug("vmn autolog has no adapter for %r", name)
             continue
         adapter = _adapter_of(name)
-        watch_names = adapter.watch if adapter.watch else (name,)
+        watch_names = adapter.watch or (name,)
         for watch_name in watch_names:
             module = sys.modules.get(watch_name)
             if module is not None:

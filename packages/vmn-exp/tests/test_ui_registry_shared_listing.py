@@ -10,16 +10,21 @@ import pytest
 
 pytest.importorskip("fastapi")
 
-from models_registry_fixture import (  # noqa: E402
-    MODELS, build_registry, registry_reads, store_client, store_storage,
+from models_registry_fixture import (
+    MODELS,
+    build_registry,
+    registry_reads,
+    store_client,
+    store_storage,
 )
-
-from vmn_exp.registry.names import version_record_name  # noqa: E402
-from vmn_exp.registry.store import register_version  # noqa: E402
-from vmn_exp.ui import registry_snapshot  # noqa: E402
-from vmn_exp.ui.readers.models import ModelListing  # noqa: E402
-from vmn_exp.ui.registry_snapshot import (  # noqa: E402
-    RegistryListings, RegistrySnapshot, RegistrySnapshots,
+from vmn_exp.registry.names import version_record_name
+from vmn_exp.registry.store import register_version
+from vmn_exp.ui import registry_snapshot
+from vmn_exp.ui.readers.models import ModelListing
+from vmn_exp.ui.registry_snapshot import (
+    RegistryListings,
+    RegistrySnapshot,
+    RegistrySnapshots,
 )
 
 

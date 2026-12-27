@@ -2,14 +2,14 @@
 app's records that no listing takes for a run, written by a complete
 backfill and dropped whenever a child's marker fails to be written."""
 import os
+
 import pytest
 from s3_helpers import mocked_bucket, s3_storage
-
 from vmn_exp.cli import backfill_children
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.core.writer import create_run
 from vmn_exp.storage.cached import CachedSnapshotStorage
 from vmn_exp.storage.local import LocalSnapshotStorage
-from vmn_exp.core.real_io import RealClock
 from writer_args import process_suffix, process_writer
 
 APP = "my_app"
@@ -140,8 +140,9 @@ def test_a_failed_backfill_leaves_the_flag_off(local, monkeypatch):
 
 
 def test_a_renamed_pushed_child_marks_its_parent_on_the_remote(tmp_path, s3):
-    from push_helpers import APP as PUSH_APP, CODE as PUSH_CODE, X, local_root, \
-        make_run, run_meta
+    from push_helpers import APP as PUSH_APP
+    from push_helpers import CODE as PUSH_CODE
+    from push_helpers import X, local_root, make_run, run_meta
     from vmn_exp.cli.pushing.push_code import CodePusher
     from vmn_exp.cli.pushing.push_ledger import PushLedger
     from vmn_exp.cli.pushing.push_rename import push_or_rename

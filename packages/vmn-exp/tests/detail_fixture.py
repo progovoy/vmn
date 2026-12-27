@@ -4,7 +4,6 @@ and a succeeded child."""
 import json
 
 import yaml
-
 from vmn_exp.core.status import RUN_STATE_FILE
 from vmn_exp.storage.local import LocalSnapshotStorage
 

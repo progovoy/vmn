@@ -5,7 +5,6 @@ lock briefly; a journal overflow lists the names alone."""
 import time
 
 import pytest
-
 from journal_index_helpers import (
     APP,
     Clock,

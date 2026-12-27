@@ -1,21 +1,25 @@
 """Plan 28 A0: an app's settings in the store's ``settings/`` area — the
 reader-facing subset of conf's ``experiment:`` block, parsed, validated,
 stored, journaled and read below a checkout's conf."""
-import pytest
+import time
 
+import pytest
 from vmn_exp.core.app_settings import (
     SettingsError,
     metrics_overlay,
     parse_settings,
     ui_overlay,
 )
-from vmn_exp.core.app_settings_store import read_settings, read_settings_text, write_settings
+from vmn_exp.core.app_settings_store import (
+    read_settings,
+    read_settings_text,
+    write_settings,
+)
 from vmn_exp.core.journal_keys import decode_key
+from vmn_exp.core.real_io import real_io
 from vmn_exp.storage.cached import CachedSnapshotStorage
 from vmn_exp.storage.journal import journaled
 from vmn_exp.storage.local import LocalSnapshotStorage
-import time
-from vmn_exp.core.real_io import real_io
 
 APP = "root_app/svc"
 TEXT = """\

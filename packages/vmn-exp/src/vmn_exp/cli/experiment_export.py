@@ -7,16 +7,15 @@ import os
 import shutil
 
 import yaml
-
+from version_stamp.api import VMN_LOGGER, export_tree, measure_runtime_decorator
 from vmn_exp.cli.code_record import load_code_record
-from vmn_exp.cli.prune import experiment_prune as _experiment_prune
 from vmn_exp.cli.provenance import refuse_no_code
+from vmn_exp.cli.prune import experiment_prune as _experiment_prune
 from vmn_exp.core.identity import known_identity
 from vmn_exp.core.log import load_log
 from vmn_exp.core.snapshot_features import EXPERIMENT_FILE, write_features_file
 from vmn_exp.snapshot import _restore_with_safety_net
 from vmn_exp.storage.files import FILE_TREES, safe_verstr
-from version_stamp.api import VMN_LOGGER, export_tree, measure_runtime_decorator
 
 
 @measure_runtime_decorator

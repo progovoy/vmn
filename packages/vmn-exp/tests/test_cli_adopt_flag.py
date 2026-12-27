@@ -3,7 +3,6 @@
 import argparse
 
 import pytest
-
 from vmn_exp.cli.plugin import _add_experiment_parser
 from vmn_exp.cli.supervised_env import adopt_requested
 

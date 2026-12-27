@@ -3,9 +3,8 @@ import os
 import stat
 
 import pytest
-
-from vmn_exp.storage.host_dirs import index_cache_path, index_cache_root
 from vmn_exp.core.real_io import RealClock
+from vmn_exp.storage.host_dirs import index_cache_path, index_cache_root
 
 
 def s3_index_cache_path(endpoint_url, bucket, prefix, app_name):

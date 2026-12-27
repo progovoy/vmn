@@ -36,7 +36,6 @@ import os
 import shutil
 
 from filelock import FileLock, Timeout
-
 from vmn_exp.core import index_reread, index_store_schema, index_vmx_check, sqlite_files
 from vmn_exp.core.index_lean_store import write_lean
 from vmn_exp.core.index_store_kv import write_puts

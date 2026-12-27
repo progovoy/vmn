@@ -8,11 +8,10 @@ import yaml
 
 moto = pytest.importorskip("moto")
 import boto3  # noqa: E402
-
+from vmn_exp.core.real_io import RealClock  # noqa: E402
 from vmn_exp.storage import s3_stats  # noqa: E402
 from vmn_exp.storage.s3 import S3SnapshotStorage  # noqa: E402
 from vmn_exp.ui.readers import experiments as exp_reader  # noqa: E402
-from vmn_exp.core.real_io import RealClock
 
 APP, V = "app", "1.0.0-dev.a"
 BUCKET = "vmn-bucket"

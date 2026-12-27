@@ -25,9 +25,9 @@ from multi_clone_helpers import (
 )
 from s3_helpers import cached_host, meta, s3_storage
 from vmn_exp.core.metric_compact import compact_record, compact_writer
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.core.status import RUN_STATE_FILE
 from vmn_exp.storage.buffered import BufferedRemoteStorage
-from vmn_exp.core.real_io import RealClock
 
 FINISHED = "state: finished\nexit_code: 0\n"
 

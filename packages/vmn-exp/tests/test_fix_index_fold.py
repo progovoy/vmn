@@ -8,7 +8,6 @@ in arbitrary chunks — per writer, in file order — and must end up identical.
 import random
 
 import pytest
-
 from vmn_exp.core.fold import (
     apply_entries,
     fold_row,

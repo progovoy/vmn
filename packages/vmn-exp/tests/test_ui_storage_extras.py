@@ -7,8 +7,8 @@ import pytest
 
 pytest.importorskip("fastapi")
 
-from test_ui_cli import _run_handle_ui  # noqa: E402
-from test_ui_s3_extra import _server_yml  # noqa: E402
+from test_ui_cli import _run_handle_ui
+from test_ui_s3_extra import _server_yml
 
 CASES = [
     ("gs://bkt/team", "google", 'pip install "vmn-exp[ui,gcs]"'),

@@ -9,7 +9,6 @@ import argparse
 import copy
 
 import pytest
-
 from version_stamp.cli import args as core_args
 from version_stamp.cli.args import parse_user_commands
 from vmn_exp.cli.plugin import _add_experiment_parser, register_all

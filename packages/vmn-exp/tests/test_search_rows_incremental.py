@@ -1,8 +1,8 @@
 """SearchRowsWriter writes only what moved since its last write (plan 25 F5):
 a heartbeat-only generation re-sends the changed rows, not the app's all."""
-from vmn_exp.ui.search_rows_writer import SearchRowsWriter
 from vmn_exp.core.real_io import RealClock
 from vmn_exp.core.status import MIN_STALE_SEC
+from vmn_exp.ui.search_rows_writer import SearchRowsWriter
 
 
 class _RecordingSql:

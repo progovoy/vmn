@@ -2,8 +2,8 @@
 (plan 38 A5): on one record copy the supervisor and the run it lends to its
 child append to two streams, each with one appending process."""
 import pytest
-from stream_fakes import APP, V, StreamRecorder
-
+from stream_fakes import APP, StreamRecorder, V
+from vmn_exp.core.real_io import real_io
 from vmn_exp.core.streams import guest_writer_id
 from vmn_exp.core.writer import (
     append_entries_to_log,
@@ -13,7 +13,6 @@ from vmn_exp.core.writer import (
     set_default_writer_id,
     sync_to_remote,
 )
-from vmn_exp.core.real_io import real_io
 from writer_args import process_writer
 
 GUEST = guest_writer_id("host")

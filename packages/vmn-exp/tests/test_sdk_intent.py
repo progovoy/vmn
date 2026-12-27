@@ -6,15 +6,16 @@ anything. ``set_intent`` appends a new entry (the latest wins);
 ``NoOpRun.set_intent`` records nothing.
 """
 import os
+
 import pytest
 import yaml
 from exp_helpers import _bootstrap, _storage
 from vmn_exp.core.fold import fold_intent, fold_log
+from vmn_exp.core.real_io import RealClock, RealHost, RealRandom
 from vmn_exp.sdk import NoOpRun, start_run
 from vmn_exp.sdk.run import Run, _real_process_hooks
 from vmn_exp.snapshot import LocalSnapshotStorage
 from vmn_exp.storage.cached import CachedSnapshotStorage
-from vmn_exp.core.real_io import RealClock, RealHost, RealRandom
 
 APP = "app"
 VERSTR = "0.0.1-dev.aaaaaaa.bbbbbbb"

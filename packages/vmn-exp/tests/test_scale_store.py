@@ -6,10 +6,10 @@ import os
 import pytest
 import scale_store
 from vmn_exp.core.index import ExperimentIndex
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.sdk.reader import list_runs
 from vmn_exp.snapshot import open_storage
 from vmn_exp.storage.areas import local_store_root
-from vmn_exp.core.real_io import RealClock
 
 N = 200
 

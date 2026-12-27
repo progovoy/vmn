@@ -6,7 +6,6 @@ import subprocess
 
 import pytest
 from exp_helpers import _bootstrap, _exp, _storage
-
 from vmn_exp.core.real_io import RealClock, RealProcesses
 from vmn_exp.snapshot import LocalSnapshotStorage
 
@@ -154,7 +153,6 @@ def test_workspace_index_folds_an_append_without_reloading_logs(app_layout, log_
 def test_s3_workspace_listing_is_cached_across_requests(monkeypatch, tmp_path):
     moto = pytest.importorskip("moto")
     import boto3
-
     from vmn_exp.storage.s3 import S3SnapshotStorage
     from vmn_exp.ui.index import app_snapshot
 

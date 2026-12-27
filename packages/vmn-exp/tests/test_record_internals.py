@@ -2,16 +2,15 @@
 outputs under ``outputs/`` and user artifacts alone under ``artifacts/`` — so
 a user artifact may be named anything, and lineage paths say which is which."""
 import os
+import time
 
 import pytest
 import yaml
-
 from vmn_exp.core.lineage import artifact_ref_uri
 from vmn_exp.core.png import encode_png
 from vmn_exp.sdk import start_run
 from vmn_exp.sdk.reader import get_run
 from vmn_exp.storage.local import LocalSnapshotStorage
-import time
 
 APP = "trainer"
 PNG = encode_png(bytes(3 * 2 * 2), 2, 2, 3)

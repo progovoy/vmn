@@ -18,9 +18,9 @@ Only records with metadata and a fold get rows: the others are not runs.
 """
 import json
 
+from vmn_exp.core.index_intern import compact_row
 from vmn_exp.core.index_lean_tree import fix_roots
 from vmn_exp.core.index_snapshot import _observed_at
-from vmn_exp.core.index_intern import compact_row
 from vmn_exp.core.index_views import SIDE_TABLES, kept_side, lean_row
 from vmn_exp.core.sqlite_conn import in_chunks
 from vmn_exp.core.status import derive_status

@@ -9,6 +9,7 @@ from version_stamp.cli.constants import (
     WORKTREES_ACTIONS,
     WORKTREES_NAME_REQUIRED,
 )
+from version_stamp.cli.snapshot_cmd import add_arg_snapshot  # noqa: F401
 from version_stamp.core import dev_build
 from version_stamp.core.constants import (
     SEMVER_BUILDMETADATA_REGEX,
@@ -17,7 +18,6 @@ from version_stamp.core.constants import (
 )
 from version_stamp.core.logging import VMN_LOGGER
 from version_stamp.core.version_math import deserialize_vmn_version
-from version_stamp.cli.snapshot_cmd import add_arg_snapshot  # noqa: F401
 
 
 def _should_split_double_dash(cl: list) -> bool:
@@ -37,8 +37,8 @@ def _should_split_double_dash(cl: list) -> bool:
 def parse_user_commands(command_line, frontend=None):
     # Load experiment plugin specs so their subparsers and flags are available.
     # Idempotent: safe to call multiple times (handles registry resets in tests).
-    from version_stamp.cli.plugins import load_builtin_plugins
     from version_stamp.cli import plugin_api
+    from version_stamp.cli.plugins import load_builtin_plugins
 
     load_builtin_plugins()
 

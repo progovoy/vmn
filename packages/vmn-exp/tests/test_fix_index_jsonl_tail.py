@@ -1,6 +1,5 @@
 """read_complete_lines: the one incremental JSONL reader (index and ui)."""
 import pytest
-
 from vmn_exp.core.jsonl_tail import UnterminatedEntry, read_complete_lines
 
 

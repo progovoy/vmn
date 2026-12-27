@@ -7,7 +7,6 @@ import time
 
 import pytest
 from bench_timing import fastest
-
 from vmn_exp.core.lineage import LineageIndex, resolve_lineage
 
 DATA = "d" * 64

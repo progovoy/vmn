@@ -5,7 +5,6 @@ keeps growing, and a ``duration_sec`` sort puts it after the known ones. Pure.""
 import datetime
 
 import pytest
-
 from vmn_exp.core import status as st
 from vmn_exp.core.field_sort import field_sort, sort_by_field
 from vmn_exp.core.query import ROW_FIELDS

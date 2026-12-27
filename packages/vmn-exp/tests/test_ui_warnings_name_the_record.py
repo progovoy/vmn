@@ -9,9 +9,9 @@ import time
 import vmn_exp.core.index as index_module
 from test_ui_store_upkeep import APP, _Index, _run, _snap, storage  # noqa: F401
 from vmn_exp.core import metric_compact
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.ui import store_upkeep
 from vmn_exp.ui.store_upkeep import AppUpkeep, StoreUpkeep
-from vmn_exp.core.real_io import RealClock
 
 
 def _store_fails_reading(monkeypatch, bad):

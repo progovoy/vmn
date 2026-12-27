@@ -7,11 +7,10 @@ import yaml
 
 pytest.importorskip("fastapi")
 from fastapi.testclient import TestClient
-
 from pg_fixture import pg_dsn, pg_server_dsn  # noqa: F401
+from vmn_exp.core.real_io import real_io
 from vmn_exp.ui.auth import AuthenticatorChain
 from vmn_exp.ui.auth.principal import VIEWER, Principal
-from vmn_exp.core.real_io import real_io
 
 SEARCH = "/api/v1/search"
 

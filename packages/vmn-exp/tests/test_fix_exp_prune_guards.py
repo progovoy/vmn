@@ -7,9 +7,8 @@ from types import SimpleNamespace
 import pytest
 import yaml
 from empty_storage import EmptyStorage
-
-from vmn_exp.cli.prune import experiment_prune
 from version_stamp.core.logging import init_stamp_logger
+from vmn_exp.cli.prune import experiment_prune
 from vmn_exp.core.real_io import RealClock
 
 

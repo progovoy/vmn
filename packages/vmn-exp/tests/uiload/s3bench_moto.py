@@ -27,10 +27,13 @@ import time
 if __package__ in (None, ""):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from moto.core import DEFAULT_ACCOUNT_ID
-from moto.moto_server.werkzeug_app import DomainDispatcherApplication, create_backend_app
-from moto.s3.models import FakeDeleteMarker, S3Backend, s3_backends
 import uvicorn
+from moto.core import DEFAULT_ACCOUNT_ID
+from moto.moto_server.werkzeug_app import (
+    DomainDispatcherApplication,
+    create_backend_app,
+)
+from moto.s3.models import FakeDeleteMarker, S3Backend, s3_backends
 from uvicorn.middleware.wsgi import WSGIMiddleware
 
 from uiload.s3bench_seed import iter_objects

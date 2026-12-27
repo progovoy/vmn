@@ -4,7 +4,6 @@ import argparse
 import subprocess
 
 import pytest
-
 from empty_storage import EmptyStorage
 from fakes.clock import FakeClock
 from fakes.console import FakeConsole
@@ -12,12 +11,12 @@ from fakes.env import FakeEnv
 from fakes.host import FakeHost
 from fakes.processes import FakeProcesses
 from fakes.random import FakeRandom
+from version_stamp.core.logging import init_stamp_logger
 from vmn_exp.cli import run as run_mod
-from vmn_exp.cli.run import KILL_GRACE_ENV, DEFAULT_KILL_GRACE_SEC, _Supervision
+from vmn_exp.cli.run import DEFAULT_KILL_GRACE_SEC, KILL_GRACE_ENV, _Supervision
 from vmn_exp.cli.supervisor import SignalForwarder
 from vmn_exp.cli.supervisor_state import SIGNAL_CHILD_GRACE_SEC
 from vmn_exp.core.ports import IO
-from version_stamp.core.logging import init_stamp_logger
 
 VERSTR = "1.0.0-dev.abc.r1"
 CMD = ("train",)

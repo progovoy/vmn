@@ -10,7 +10,6 @@ import re
 import subprocess
 
 from exp_helpers import _PROJECT_ROOT, _PY, _SRC_PATH
-
 from vmn_exp.sdk.checkout_guard import not_a_checkout
 
 GUIDE = "docs/vmn-exp/notebooks.md"
@@ -34,7 +33,7 @@ def _read(relpath):
 
 
 def _fenced(text, lang):
-    return re.findall(rf"^```{lang}\n(.*?)^```$", text, re.M | re.S)
+    return re.findall(rf"^```{lang}\n(.*?)^```$", text, re.MULTILINE | re.DOTALL)
 
 
 def _cells(text):

@@ -4,7 +4,6 @@ listing every record, and falls back to a full listing — run behind serving,
 journal-discovered runs still publishing — only once the journal no longer
 holds the entries since the mark."""
 import pytest
-
 from journal_index_helpers import (
     APP,
     Clock,

@@ -3,11 +3,10 @@ import os
 import threading
 
 from exp_helpers import _bootstrap, _exp, _storage
+from vmn_exp.core.real_io import RealRandom, real_io
 from vmn_exp.reports import comments
 from vmn_exp.storage import areas
 from vmn_exp.storage.registry import open_store
-from vmn_exp.core.real_io import RealRandom
-from vmn_exp.core.real_io import real_io
 
 VERSTR = "1.0.0-dev.abc1234"
 RUN = ("run", "root/svc", VERSTR)

@@ -10,8 +10,8 @@ from unittest import mock
 import pytest
 
 fastapi = pytest.importorskip("fastapi")
-from fastapi.testclient import TestClient
-from vmn_exp.core.real_io import real_io
+from fastapi.testclient import TestClient  # noqa: E402
+from vmn_exp.core.real_io import real_io  # noqa: E402
 
 
 def _client(tmp_path, ws_path=None):

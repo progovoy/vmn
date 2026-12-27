@@ -3,15 +3,15 @@ store's scheme borrows the store's URI settings (an ``s3://`` store's
 ``endpoint_url``, e.g. MinIO; ``gs://``'s ``endpoint_url``; ``az://``'s
 ``account_url``); the artifact URI's own query parameters win."""
 import os
+
 import boto3
 import pytest
-from s3_helpers import BUCKET, PREFIX, mocked_bucket
-
 import vmn_exp.storage.s3_base as s3_base
+from s3_helpers import BUCKET, PREFIX, mocked_bucket
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.sdk.models import download_model, register_model
 from vmn_exp.storage.open import open_storage
 from vmn_exp.storage.registry import location_local_path, open_store
-from vmn_exp.core.real_io import RealClock
 
 STORE_ENDPOINT = "http://minio.test:9000"
 OTHER_ENDPOINT = "http://other.test:9000"

@@ -4,9 +4,9 @@ import time
 
 from vmn_exp.core.app_settings import parse_settings
 from vmn_exp.core.app_settings_store import write_settings
+from vmn_exp.core.real_io import real_io
 from vmn_exp.storage.local import LocalSnapshotStorage
 from vmn_exp.ui.settings_cache import SettingsCache
-from vmn_exp.core.real_io import real_io
 
 APP = "root_app/svc"
 TEXT = "metrics: {loss: {goal: min}}\nui: {group_aggregate: best}\n"

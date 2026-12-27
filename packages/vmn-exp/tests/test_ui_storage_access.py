@@ -1,9 +1,9 @@
 """Capability probe of a store workspace (plan 11 §6.3)."""
 import os
 
+from vmn_exp.core.real_io import RealRandom
 from vmn_exp.storage.registry import open_store
 from vmn_exp.ui.storage_access import EDIT, READ, SERVER_AREA, probe_store
-from vmn_exp.core.real_io import RealRandom
 
 
 def _uri(tmp_path):

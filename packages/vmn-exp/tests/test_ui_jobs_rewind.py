@@ -1,6 +1,5 @@
 """The ui's ``exp_rewind`` job action: argv shape and strict input checks."""
 import pytest
-
 from vmn_exp.ui.jobs import build_command
 
 V1 = "0.0.1-dev.abc.def"

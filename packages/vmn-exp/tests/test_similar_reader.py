@@ -6,11 +6,11 @@ import pytest
 from exp_helpers import _bootstrap, _storage
 from similar_seed import TRAIN_STEP, features, seed, verstr
 from vmn_exp.core.query import QueryError
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.sdk import start_run
 from vmn_exp.sdk.ranks import NoOpRun
 from vmn_exp.sdk.reader import similar_runs
 from vmn_exp.snapshot import open_storage
-from vmn_exp.core.real_io import RealClock
 
 APP = "trainer"
 ITEM_KEYS = {"app", "verstr", "name", "score", "reasons", "signals", "group_size", "author",

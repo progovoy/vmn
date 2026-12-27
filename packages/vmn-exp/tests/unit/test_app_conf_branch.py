@@ -4,7 +4,6 @@ checkout's branch: canonical > flat > legacy branch conf, else conf.yml
 import os
 
 import yaml
-
 from vmn_exp.core.app_conf import app_conf_from, current_branch
 
 ROOT = os.path.join(os.sep, "repo")

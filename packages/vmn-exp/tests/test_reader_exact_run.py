@@ -5,7 +5,6 @@ import boto3
 import pytest
 import yaml
 from moto import mock_aws
-
 from vmn_exp.core.status import RUN_STATE_FILE
 from vmn_exp.sdk import reader
 from vmn_exp.storage.s3 import S3SnapshotStorage

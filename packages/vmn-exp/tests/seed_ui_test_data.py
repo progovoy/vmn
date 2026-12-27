@@ -14,10 +14,9 @@ import time
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__)))
 
-import conftest  # noqa: E402,F401  (puts the source roots and tests/ on sys.path)
-from vmn_fixtures import FSAppLayoutFixture, GitBackend
+import conftest  # noqa: F401  (puts the source roots and tests/ on sys.path)
 from exp_helpers import _bootstrap
-
+from vmn_fixtures import FSAppLayoutFixture
 
 APP = "demo_app"
 
@@ -135,7 +134,7 @@ def seed(tmpdir):
     print(f"\n{'=' * 60}")
     print(f"Seeded {len(ids)} experiments in: {repo}")
     print(f"App name: {APP}")
-    print(f"\nStart the UI with:")
+    print("\nStart the UI with:")
     print(f"  vmn ui --repo {repo} --no-browser")
     print(f"{'=' * 60}\n")
 

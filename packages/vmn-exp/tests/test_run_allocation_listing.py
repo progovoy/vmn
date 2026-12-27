@@ -5,7 +5,6 @@ this process knows the code version's highest run."""
 import boto3
 import pytest
 from moto import mock_aws
-
 from vmn_exp.core import run_hint
 from vmn_exp.core.writer import allocate_run_verstr
 from vmn_exp.storage.s3 import S3SnapshotStorage

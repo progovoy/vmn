@@ -33,7 +33,7 @@ def word(token):
     its sha1 — decimal ones, so the porter stemmer leaves it whole (it trims
     the letter suffixes of a hex word)."""
     digest = int(hashlib.sha1(token.encode("utf-8", "replace")).hexdigest(), 16)
-    return "t%012d" % (digest % 10 ** 12)
+    return f"t{digest % 10 ** 12:012d}"
 
 
 def _scalar(value):
@@ -104,7 +104,7 @@ class Doc:
     """A run's (or a target's) document: *cols* ``{column: raw tokens}``
     (``text`` excluded), its *text*, its intent *keywords* and *rerun* key."""
 
-    __slots__ = ("verstr", "rerun", "cols", "text", "keywords", "has_intent")
+    __slots__ = ("cols", "has_intent", "keywords", "rerun", "text", "verstr")
 
     def __init__(self, verstr, rerun, cols, text, keywords=(), has_intent=False):
         self.verstr, self.rerun, self.cols = verstr, rerun, cols

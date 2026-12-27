@@ -6,10 +6,9 @@ import json
 
 from similar_seed import seed, verstr
 from vmn_exp.cli.comment import comment_run, comments_run
+from vmn_exp.core.real_io import RealRandom, real_io
 from vmn_exp.reports import comments
 from vmn_exp.storage.local import LocalSnapshotStorage
-from vmn_exp.core.real_io import RealRandom
-from vmn_exp.core.real_io import real_io
 
 APP = "app"
 AUTHOR = {"name": "ann"}

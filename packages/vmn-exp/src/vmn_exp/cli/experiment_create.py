@@ -5,6 +5,7 @@ looked up there at call time, so a test's patch there (for example of
 ``_resolve_experiment_version``) still reaches these commands (plan 44 G15)."""
 import os
 
+from version_stamp.api import VMN_LOGGER, measure_runtime_decorator
 from vmn_exp.cli import fork
 from vmn_exp.cli.define_metric_args import define_metric_entry
 from vmn_exp.cli.finish_args import apply_finish, finish_flags_error
@@ -27,7 +28,6 @@ from vmn_exp.core.writer import (
 from vmn_exp.gitmode import capture
 from vmn_exp.gitmode.checkout import record_run
 from vmn_exp.gitmode.features import capture_features
-from version_stamp.api import VMN_LOGGER, measure_runtime_decorator
 
 
 @measure_runtime_decorator

@@ -7,12 +7,11 @@ import time
 import weakref
 
 import pytest
-
 from vmn_exp.core.index_snapshot import IndexSnapshot
 from vmn_exp.core.lineage import LineageIndex
 
 pytest.importorskip("fastapi")
-from vmn_exp.ui import routes_lineage  # noqa: E402
+from vmn_exp.ui import routes_lineage
 
 SHA = "a" * 64
 

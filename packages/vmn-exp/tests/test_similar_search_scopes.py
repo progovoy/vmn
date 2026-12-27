@@ -3,10 +3,10 @@
 without their features (the UI's payload has none)."""
 from fakes.clock import FakeClock
 from similar_fixtures import FakeSnapshot, changed, run
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.core.similar_corpus import snapshot_scope
 from vmn_exp.core.similar_items import item_payload
 from vmn_exp.core.similar_search import search
-from vmn_exp.core.real_io import RealClock
 
 SYMS = ["train.py::train_step"]
 TARGET = {"row": None, "features": changed(["train.py"], SYMS)}

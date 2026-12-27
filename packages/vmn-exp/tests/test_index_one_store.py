@@ -11,9 +11,9 @@ from vmn_exp.core import index_store, sqlite_files
 from vmn_exp.core.index import ExperimentIndex, shared_index
 from vmn_exp.core.index_list import list_view
 from vmn_exp.core.index_point import index_path, shared_store
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.core.similar_search import find
 from vmn_exp.snapshot import open_storage
-from vmn_exp.core.real_io import RealClock
 
 APP = "trainer"
 

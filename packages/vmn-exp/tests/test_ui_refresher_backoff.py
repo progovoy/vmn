@@ -5,7 +5,6 @@ retried every second, each retry adding to the requests it was refusing."""
 import time
 
 import pytest
-
 import vmn_exp.ui.refresher as refresher_module
 from vmn_exp.ui.refresher import Refresher
 

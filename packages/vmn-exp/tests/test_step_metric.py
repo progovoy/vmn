@@ -4,10 +4,11 @@ A metric (exact name or glob) can declare another metric as its x axis; its
 series is then keyed by that metric's value logged at the same step.
 """
 import os
-import pytest
 
+import pytest
 from vmn_exp.core.fold import fold_definitions, fold_log
 from vmn_exp.core.log import metric_series
+from vmn_exp.core.real_io import RealClock, RealHost, RealRandom
 from vmn_exp.core.step_metric import (
     create_define_metric_entry,
     declared_step_metric,
@@ -15,12 +16,11 @@ from vmn_exp.core.step_metric import (
     join_series,
     step_metrics,
 )
-from vmn_exp.snapshot import LocalSnapshotStorage
-from vmn_exp.storage.cached import CachedSnapshotStorage
 from vmn_exp.sdk import reader
 from vmn_exp.sdk.ranks import NoOpRun
 from vmn_exp.sdk.run import Run, _real_process_hooks
-from vmn_exp.core.real_io import RealClock, RealHost, RealRandom
+from vmn_exp.snapshot import LocalSnapshotStorage
+from vmn_exp.storage.cached import CachedSnapshotStorage
 
 APP = "app"
 VERSTR = "0.0.1-dev.aaaaaaa.bbbbbbb"

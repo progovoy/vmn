@@ -4,7 +4,6 @@ import os
 import tempfile
 
 import yaml
-
 from vmn_exp.snapshot import LocalSnapshotStorage
 from vmn_exp.storage.areas import local_store_root
 
@@ -34,8 +33,7 @@ def test_merged_log_injects_writer_for_jsonl_entries():
         ]
         os.makedirs(os.path.dirname(os.path.join(snap_dir, "log/gpu0.jsonl")), exist_ok=True)
         with open(os.path.join(snap_dir, "log/gpu0.jsonl"), "w") as f:
-            for e in entries:
-                f.write(json.dumps(e) + "\n")
+            f.writelines(json.dumps(e) + "\n" for e in entries)
 
         merged = storage.load_merged_log("myapp", "0.0.1-exp.1")
         assert len(merged) == 2
@@ -59,8 +57,7 @@ def test_merged_log_ignores_a_v1_log_yml():
         ]
         os.makedirs(os.path.dirname(os.path.join(snap_dir, "log/worker1.jsonl")), exist_ok=True)
         with open(os.path.join(snap_dir, "log/worker1.jsonl"), "w") as f:
-            for e in writer_entries:
-                f.write(json.dumps(e) + "\n")
+            f.writelines(json.dumps(e) + "\n" for e in writer_entries)
 
         merged = storage.load_merged_log("myapp", "0.0.1-exp.3")
         assert len(merged) == 1

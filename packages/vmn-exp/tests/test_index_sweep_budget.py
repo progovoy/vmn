@@ -6,7 +6,6 @@ runs and new names are listed at once as before."""
 import datetime
 
 import pytest
-
 from vmn_exp.core import index_sweep
 from vmn_exp.core.index_listing import METADATA_FILE
 from vmn_exp.core.index_sweep import Sweep

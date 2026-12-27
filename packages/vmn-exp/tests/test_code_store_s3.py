@@ -5,15 +5,14 @@ import subprocess
 
 import boto3
 import pytest
-from exp_helpers import _bootstrap, _exp, _storage
-
 import version_stamp.devversion.untracked as dv_untracked
+from exp_helpers import _bootstrap, _exp, _storage
 from vmn_exp.core.code_store import code_storage
-from vmn_exp.storage.areas import local_store_root
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.sdk import start_run
+from vmn_exp.storage.areas import local_store_root
 from vmn_exp.storage.files import METADATA_FILE, PATCH_FILES
 from vmn_exp.storage.open import open_storage
-from vmn_exp.core.real_io import RealClock
 
 BUCKET = "vmn-code-store"
 PATCH_NAMES = {filename for _, filename, _ in PATCH_FILES}

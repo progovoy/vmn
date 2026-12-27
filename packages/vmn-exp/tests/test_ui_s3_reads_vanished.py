@@ -3,6 +3,7 @@ compaction (the owner's live rollup, store upkeep) may merge and delete them
 in between. The listing is then stale: the first object found missing costs
 one fresh listing and its reads — never a failure, nor a 404 per segment."""
 import json
+import time
 
 import pytest
 from s3_helpers import meta, mocked_bucket, op_counts, record_calls, s3_storage
@@ -10,7 +11,6 @@ from vmn_exp.core.log import load_log, metric_series
 from vmn_exp.core.metric_stream import MetricWriter
 from vmn_exp.ui.readers import experiment_detail, segment_cache
 from vmn_exp.ui.readers.parsed_logs import ParsedLogs
-import time
 
 APP, V = "app", "1.0.0-dev.a"
 S = "w~o1"

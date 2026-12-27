@@ -10,7 +10,6 @@ pytest.importorskip("psycopg_pool")
 
 from pg_locks import table_locked, terminate, until, wait_for_waiters  # noqa: E402
 from test_pg_pool import in_thread  # noqa: E402
-
 from vmn_exp.ui.control_plane_pg import PostgresControlPlane  # noqa: E402
 from vmn_exp.ui.pg_election import AdvisoryElection  # noqa: E402
 from vmn_exp.ui.pg_listen import PgListener  # noqa: E402

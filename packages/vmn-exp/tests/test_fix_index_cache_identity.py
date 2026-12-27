@@ -5,9 +5,9 @@ busy request thread, which under load made the lookup itself a hotspot.
 The root is resolved once per storage object."""
 import os
 
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.snapshot import LocalSnapshotStorage
 from vmn_exp.storage.open import open_storage
-from vmn_exp.core.real_io import RealClock
 
 
 def _count_realpath(monkeypatch):

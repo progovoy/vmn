@@ -2,13 +2,18 @@
 the index snapshot, never reading the runs' logs: a long-stuck outer run's
 log is thousands of 30 s segments, and the card took a minute."""
 import os
-import pytest
-from test_ui_diff_summary import _log_define_metric, _log_metrics, _log_params, _save_exp
 
+import pytest
+from test_ui_diff_summary import (
+    _log_define_metric,
+    _log_metrics,
+    _log_params,
+    _save_exp,
+)
 from vmn_exp.core import index as experiment_index
+from vmn_exp.core.real_io import RealClock, real_io
 from vmn_exp.snapshot import LocalSnapshotStorage
 from vmn_exp.ui.readers import diffs as diff_reader
-from vmn_exp.core.real_io import RealClock, real_io
 
 V1, V2 = "1.0.0-dev.aaa.bbb", "1.0.0-dev.ccc.ddd"
 
@@ -71,7 +76,6 @@ def test_the_storage_diff_reads_metadata_not_the_code(storage, monkeypatch):
 def test_the_store_route_answers_from_the_snapshot(tmp_path, monkeypatch):
     pytest.importorskip("fastapi")
     from fastapi.testclient import TestClient
-
     from vmn_exp.storage.open import open_storage
     from vmn_exp.ui.server import create_app
     from vmn_exp.ui.workspaces import WorkspaceManager

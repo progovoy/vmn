@@ -2,18 +2,27 @@
 the run, orphan objects older versions leaked, foreign bytes, mutable files
 and fields changed on either side, and other backends."""
 import os
+
 import pytest
 import yaml
+from object_store_fakes import FakeContainerClient, FakeGCSClient, MatchConditions
 from push_helpers import (
-    APP, WRITER, X, add_lines, line, local_log, local_root, make_run, remote_log,
-    run_meta, set_state,
+    APP,
+    WRITER,
+    X,
+    add_lines,
+    line,
+    local_log,
+    local_root,
+    make_run,
+    remote_log,
+    run_meta,
+    set_state,
 )
 from s3_helpers import mocked_bucket, put_raw, s3_storage
-
-from object_store_fakes import FakeContainerClient, FakeGCSClient, MatchConditions
+from vmn_exp.cli.pushing.push_run import COLLISION, FAILED, NEW, UPDATE, push_run
 from vmn_exp.core.alerts.transitions import ALERTS_FILE
 from vmn_exp.core.manage import set_archived
-from vmn_exp.cli.pushing.push_run import COLLISION, FAILED, NEW, UPDATE, push_run
 from vmn_exp.core.status import RUN_STATE_FILE
 from vmn_exp.storage.files import log_object_name
 

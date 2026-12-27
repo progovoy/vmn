@@ -5,7 +5,6 @@ import argparse
 from types import SimpleNamespace
 
 import pytest
-
 from fakes.clock import FakeClock
 from fakes.console import FakeConsole
 from fakes.env import FakeEnv

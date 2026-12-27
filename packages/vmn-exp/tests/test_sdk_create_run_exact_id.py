@@ -4,7 +4,6 @@ with one exclusive create, never a listing of the code version's runs."""
 import boto3
 import pytest
 from moto import mock_aws
-
 from vmn_exp.core.writer import create_run as core_create_run
 from vmn_exp.sdk import RunExistsError, create_run
 from vmn_exp.storage.s3 import S3SnapshotStorage

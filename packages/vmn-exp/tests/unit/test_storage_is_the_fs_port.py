@@ -1,7 +1,6 @@
 """SnapshotStorage, not the local module behind it, is the filesystem interface
 for store data (plan 44 G14): the same port calls pass on in-memory buckets."""
 import pytest
-
 from object_store_fakes import FakeContainerClient, FakeGCSClient, MatchConditions
 
 APP = "trainer"

@@ -8,9 +8,8 @@ import pytest
 pytest.importorskip("fastapi")
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
-
-from vmn_exp.ui.diag.requests import DiagRequestsMiddleware, RequestTracker
 from vmn_exp.core.real_io import real_io
+from vmn_exp.ui.diag.requests import DiagRequestsMiddleware, RequestTracker
 
 
 def _app(tracker, release, entered):

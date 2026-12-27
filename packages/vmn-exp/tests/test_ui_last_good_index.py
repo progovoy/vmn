@@ -7,7 +7,6 @@ import time
 
 import pytest
 from bench_timing import fastest
-
 from vmn_exp.core.index_snapshot import IndexSnapshot
 from vmn_exp.ui.readers.baselines import last_good
 

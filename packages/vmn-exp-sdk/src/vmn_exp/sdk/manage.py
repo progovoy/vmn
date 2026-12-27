@@ -26,7 +26,12 @@ from vmn_exp.core.real_io import real_io
 from vmn_exp.core.refs import needs_listing, point_placement, resolve_experiment
 from vmn_exp.core.run_finish import FinishRefusedError, RunRefusedError  # noqa: F401
 from vmn_exp.core.status import min_stale_sec
-from vmn_exp.core.writer import append_to_log, create_log_entry, flush_log, get_writer_id
+from vmn_exp.core.writer import (
+    append_to_log,
+    create_log_entry,
+    flush_log,
+    get_writer_id,
+)
 from vmn_exp.sdk.reader import _resolve, list_runs
 from vmn_exp.sdk.resume import ReopenRefusedError  # noqa: F401
 from vmn_exp.storage.s3_base import parallel_map

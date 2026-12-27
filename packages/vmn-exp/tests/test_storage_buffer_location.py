@@ -10,11 +10,10 @@ import weakref
 import pytest
 from deferred_ship_fakes import FakeBucket
 from s3_helpers import entry, meta
-
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.storage import buffer_owner, buffered
 from vmn_exp.storage.buffered import BufferedRemoteStorage
 from vmn_exp.storage.local import LocalSnapshotStorage
-from vmn_exp.core.real_io import RealClock
 
 fcntl = pytest.importorskip("fcntl")
 

@@ -9,8 +9,8 @@ import yaml
 
 pytest.importorskip("fastapi")
 from fastapi.testclient import TestClient
-from vmn_exp.ui.leaderboard_group_fields import NONE
 from vmn_exp.core.real_io import real_io
+from vmn_exp.ui.leaderboard_group_fields import NONE
 
 APP = "app"
 BASE = f"/api/v1/workspaces/ws/apps/{APP}/experiments"

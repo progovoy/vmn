@@ -3,13 +3,12 @@ not retry the remote for every later unmarked child, and the UI's store
 upkeep backs off listing an app whose flag attempt was declined."""
 import pytest
 from s3_helpers import mocked_bucket, s3_storage
-
 from vmn_exp.core import index as experiment_index
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.core.writer import create_run
 from vmn_exp.storage.cached import CachedSnapshotStorage
 from vmn_exp.storage.local import LocalSnapshotStorage
-from vmn_exp.ui.store_upkeep import AppUpkeep, UPKEEP_INTERVAL_SEC
-from vmn_exp.core.real_io import RealClock
+from vmn_exp.ui.store_upkeep import UPKEEP_INTERVAL_SEC, AppUpkeep
 from writer_args import process_suffix, process_writer
 
 APP = "my_app"

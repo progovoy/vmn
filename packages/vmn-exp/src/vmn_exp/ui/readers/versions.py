@@ -6,7 +6,6 @@ no lock, no network, no working-tree access.
 """
 import git
 import yaml
-
 from version_stamp.api import app_name_to_tag_name, deserialize_tag_name
 from vmn_exp._base import redact_changesets, yaml_safe_load
 

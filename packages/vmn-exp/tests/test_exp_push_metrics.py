@@ -6,7 +6,6 @@ import time
 import pytest
 from exp_helpers import _bootstrap, _exp
 from s3_helpers import BUCKET, PREFIX, mocked_bucket, s3_storage
-
 from vmn_exp.core import writer
 from vmn_exp.core.metric_files import is_indexed_file, is_stream_file
 from vmn_exp.sdk import reader
@@ -124,7 +123,6 @@ def test_resumed_run_reuploads_changed_vmx(offline):
 
 def test_stream_pushed_then_compacted_leaves_no_stale_stream(offline, monkeypatch):
     from s3_helpers import raw_keys
-
     from vmn_exp.core.metric_compact import compact_by
     from vmn_exp.core.writer import own_stream
     from vmn_exp.sdk import run as run_module

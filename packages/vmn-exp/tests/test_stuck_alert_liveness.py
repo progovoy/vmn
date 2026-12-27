@@ -4,9 +4,9 @@ and the store's write time of ``run_state.yml`` — so a run that reads stuck
 alerts, and its message never claims a heartbeat that never came. Pure."""
 import datetime
 
+from fakes.clock import FakeClock
 from vmn_exp.core import status as st
 from vmn_exp.core.alerts import transitions as tr
-from fakes.clock import FakeClock
 from vmn_exp.core.real_io import RealClock
 
 NOW = datetime.datetime(2026, 11, 7, 12, 0, 0, tzinfo=datetime.timezone.utc)

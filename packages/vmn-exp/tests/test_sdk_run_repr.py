@@ -1,10 +1,11 @@
 """The run object's repr: one line in a REPL or a log, a small HTML block in a
 notebook (plan 43 F18). Both read only what the run holds in memory."""
 import os
+
+from vmn_exp.core.real_io import RealClock, RealHost, RealRandom
 from vmn_exp.sdk import run_repr
 from vmn_exp.sdk.ranks import NoOpRun
 from vmn_exp.sdk.run import Run
-from vmn_exp.core.real_io import RealClock, RealHost, RealRandom
 
 APP = "my_app"
 VERSTR = "0.1.2-dev.3f9a.r4"

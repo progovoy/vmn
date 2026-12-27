@@ -7,8 +7,8 @@ import pytest
 from fakes.clock import FakeClock
 from similar_seed import TRAIN_STEP, features, seed, verstr
 from vmn_exp.core import similar_search
-from vmn_exp.snapshot import open_storage
 from vmn_exp.core.real_io import RealClock
+from vmn_exp.snapshot import open_storage
 
 CHANGES = features(["train.py"], [TRAIN_STEP])
 

@@ -5,7 +5,6 @@ import os
 import boto3
 import pytest
 from moto import mock_aws
-
 from vmn_exp.storage.s3 import S3SnapshotStorage
 
 BUCKET = "vmn-bucket"

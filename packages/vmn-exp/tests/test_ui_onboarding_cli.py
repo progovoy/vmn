@@ -3,11 +3,10 @@ BYO-bucket IAM policy, trust policy and bucket settings (plan 11 §6.3)."""
 import json
 
 import pytest
-
 from version_stamp.core.logging import init_stamp_logger
+from vmn_exp.core.real_io import real_io
 from vmn_exp.ui import onboarding
 from vmn_exp.ui.cli import handle_ui
-from vmn_exp.core.real_io import real_io
 
 
 @pytest.fixture(autouse=True)

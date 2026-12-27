@@ -5,7 +5,6 @@ import struct
 import zlib
 
 import pytest
-
 from vmn_exp.core.metric_block import (
     MAGIC,
     decode_blocks,

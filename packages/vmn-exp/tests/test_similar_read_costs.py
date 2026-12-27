@@ -2,16 +2,17 @@
 facts and run states in one query each from the persisted index, and a
 snapshot sync skips the runs whose row and command did not move."""
 import os
+
 import pytest
 from fakes.clock import FakeClock
 from similar_seed import features, finished, seed, verstr
 from vmn_exp.core import similar_filing, similar_fts
 from vmn_exp.core.index import ExperimentIndex
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.core.similar_corpus import file_scope, memory_conn
 from vmn_exp.core.similar_filing import SnapshotFiler
 from vmn_exp.core.similar_search import search, snapshot_scope, text_target
 from vmn_exp.snapshot import open_storage
-from vmn_exp.core.real_io import RealClock
 
 APP = "trainer"
 RUNS = 8

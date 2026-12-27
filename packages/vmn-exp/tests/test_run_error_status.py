@@ -1,5 +1,6 @@
 """A failed run's recorded ``error`` reaches its status fields, rows and queries."""
 from datetime import datetime, timezone
+
 from vmn_exp.core import tree
 from vmn_exp.core.query import filter_rows
 from vmn_exp.core.status import status_fields
@@ -83,7 +84,7 @@ def test_status_fields_of_the_slim_index_state_carry_the_summary():
 
 def test_the_index_keeps_a_slim_run_state():
     import yaml
-    from vmn_exp.core.index_record import new_record, _update_run_state
+    from vmn_exp.core.index_record import _update_run_state, new_record
 
     class Storage:
         def load_file(self, app_name, verstr, name):

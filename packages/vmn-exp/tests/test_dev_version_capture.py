@@ -6,10 +6,7 @@ import subprocess
 import tarfile
 
 import pytest
-
-from vmn_exp import snapshot as snap
 import version_stamp.devversion.untracked as dv_untracked
-from version_stamp.core import logging as vmn_logging
 from exp_helpers import (
     DEV_VERSION_RE,
     _bootstrap,
@@ -18,6 +15,8 @@ from exp_helpers import (
     _storage,
     extract_dev_verstr,
 )
+from version_stamp.core import logging as vmn_logging
+from vmn_exp import snapshot as snap
 
 MB = 1024 * 1024
 

@@ -2,9 +2,10 @@
 name. The logged metric holds ``metrics[name]``, the param stays in
 ``params``, and the row names the params that were also logged
 (``logged_params``) so readers classify by the logged metric, not the name."""
+import time
+
 from test_ui_diff_from_snapshot import _snap
 from test_ui_diff_summary import _log_metrics, _log_params, _pair, _save_exp
-
 from vmn_exp.core.fold import apply_entries, fold_row, new_fold
 from vmn_exp.core.index import ExperimentIndex
 from vmn_exp.core.log import experiment_row
@@ -12,7 +13,6 @@ from vmn_exp.core.metric_stream import MetricWriter
 from vmn_exp.core.metric_time import us_to_iso
 from vmn_exp.snapshot import LocalSnapshotStorage
 from vmn_exp.ui.readers import diffs as diff_reader
-import time
 
 META = {"verstr": "0.0.1-dev.aaa.bbb", "timestamp": "2026-01-01T00:00:00Z"}
 T0_US = 1_700_000_000_000_001

@@ -8,15 +8,14 @@ stores take the repo root, vmn-exp's the repo-local store root
 import os
 
 import yaml
-
-from vmn_exp.core import code_store as sdk_code
-from vmn_exp.storage import files as sdk_files
-from vmn_exp.storage.areas import local_store_root
-from vmn_exp.storage.local import LocalSnapshotStorage
 from version_stamp.snapshot import code_store as vmn_code
 from version_stamp.snapshot import identity
 from version_stamp.snapshot import record as vmn_record
 from version_stamp.snapshot.local_store import LocalRecordStore
+from vmn_exp.core import code_store as sdk_code
+from vmn_exp.storage import files as sdk_files
+from vmn_exp.storage.areas import local_store_root
+from vmn_exp.storage.local import LocalSnapshotStorage
 
 APP = "root_app/svc"
 VERSTR = "0.0.1-dev.abcdef1.1234567"

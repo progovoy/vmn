@@ -4,9 +4,8 @@ so it is the dashboard's only sign of a throttled store."""
 import pytest
 
 pytest.importorskip("fastapi")
-from test_ui_status_freshness import HEALTHY, IDLE, KEYS, OCT_22  # noqa: E402
-
-from vmn_exp.ui.freshness import freshness, freshness_key  # noqa: E402
+from test_ui_status_freshness import HEALTHY, IDLE, KEYS, OCT_22
+from vmn_exp.ui.freshness import freshness, freshness_key
 
 THROTTLED = {"count": 12, "store_errors": 12,
              "last_error": "ClientError('An error occurred (SlowDown) ...')"}

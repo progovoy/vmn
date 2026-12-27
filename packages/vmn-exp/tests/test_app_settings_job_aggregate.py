@@ -2,7 +2,6 @@
 row's default aggregate ``{agg, by, value, metric}`` — and the two tails
 (``best10``/``worst10``) in the group-by vocabulary."""
 import pytest
-
 from vmn_exp.core.app_settings import (
     GROUP_AGGREGATES,
     SettingsError,
@@ -66,5 +65,5 @@ def test_nested_is_a_boolean_job_aggregate_field():
     """Plan 36 §2: ``nested: true`` counts carriers at any depth."""
     ui = parse_settings("ui:\n  job_aggregate: {by: 'kind:date', nested: true}\n")["ui"]
     assert job_aggregate_of(ui)["nested"] is True
-    with pytest.raises(SettingsError, match="job_aggregate.nested"):
+    with pytest.raises(SettingsError, match=r"job_aggregate\.nested"):
         parse_settings("ui:\n  job_aggregate: {nested: 'yes'}\n")

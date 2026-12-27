@@ -12,9 +12,8 @@ pytest.importorskip("fastapi")
 moto = pytest.importorskip("moto")
 import boto3  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
-
-from vmn_exp.storage.s3 import S3SnapshotStorage  # noqa: E402
 from vmn_exp.core.real_io import real_io  # noqa: E402
+from vmn_exp.storage.s3 import S3SnapshotStorage  # noqa: E402
 
 APP = "app"
 WS = "/api/v1/workspaces/ws"
@@ -115,7 +114,7 @@ def test_the_main_routes_answer_while_a_cold_index_loads(cold):
     passes = []
     took = fastest_each(lambda: _answer_each(client, passes),
                         {path: PROMPT_SEC + 1 for path in ROUTES})
-    slow = {path: code if code else f"> {PROMPT_SEC}s"
+    slow = {path: code or f"> {PROMPT_SEC}s"
             for path, code in passes[-1].items() if code is None or code >= 500}
     for path in ROUTES:
         assert took[path] < PROMPT_SEC + 1, path

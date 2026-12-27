@@ -4,12 +4,11 @@ models list's ``kind``."""
 import pytest
 from exp_helpers import _storage
 from test_ui_lineage_api import _get, _write_run, client  # noqa: F401 (fixture)
-
 from vmn_exp.core.lineage import artifact_ref_uri
+from vmn_exp.core.real_io import real_io
 from vmn_exp.registry.log import record_use
 from vmn_exp.registry.names import registry_uri
 from vmn_exp.registry.store import ensure_model, register_version
-from vmn_exp.core.real_io import real_io
 
 pytest.importorskip("fastapi")
 

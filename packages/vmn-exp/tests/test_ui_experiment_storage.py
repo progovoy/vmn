@@ -1,21 +1,17 @@
 #!/usr/bin/env python3
 """Tests for UI experiment reader functions with storage backends (S3/local)."""
-import json
-import os
 
 import boto3
 import pytest
-import yaml
 from moto import mock_aws
-
+from version_stamp.core.logging import init_stamp_logger
+from vmn_exp.core.index import direct_rows
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.snapshot import LocalSnapshotStorage
 from vmn_exp.storage.s3 import S3SnapshotStorage
-from vmn_exp.core.index import direct_rows
-from version_stamp.core.logging import init_stamp_logger
 from vmn_exp.ui.index import app_snapshot
 from vmn_exp.ui.readers import diffs as diff_reader
 from vmn_exp.ui.readers import experiments as exp_reader
-from vmn_exp.core.real_io import RealClock
 
 
 @pytest.fixture(autouse=True)

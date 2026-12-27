@@ -5,9 +5,7 @@ import os
 import boto3
 import pytest
 from moto import mock_aws
-
 from test_sdk_usage import FakeRun, _producer
-
 from vmn_exp.registry.digest import local_digest
 from vmn_exp.registry.log import read_uses
 from vmn_exp.registry.store import list_versions

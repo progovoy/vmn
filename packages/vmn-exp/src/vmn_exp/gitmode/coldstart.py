@@ -60,7 +60,11 @@ def tracked_vcs(app_name, root_path):
 
 def repo_status(vcs):
     """The repo status `vmn-exp create` checks, untracked repo/app included."""
-    from version_stamp.api import READ_ONLY_EXPECTED, READ_ONLY_OPTIONAL, _get_repo_status
+    from version_stamp.api import (
+        READ_ONLY_EXPECTED,
+        READ_ONLY_OPTIONAL,
+        _get_repo_status,
+    )
 
     # An untracked repo or app is the cold-start case this module exists to
     # handle, so it must not be announced as an error first — that made a

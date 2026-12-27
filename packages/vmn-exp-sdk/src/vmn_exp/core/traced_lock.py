@@ -25,7 +25,7 @@ _SERIAL = itertools.count()
 
 
 class _Stats:
-    __slots__ = ("acquires", "contended", "max_wait", "max_held")
+    __slots__ = ("acquires", "contended", "max_held", "max_wait")
 
     def __init__(self):
         self.acquires = self.contended = 0
@@ -33,8 +33,16 @@ class _Stats:
 
 
 class TracedLock:
-    __slots__ = ("name", "_lock", "_reentrant", "_holder", "_depth", "_waiters",
-                 "_stats", "__weakref__")
+    __slots__ = (
+        "__weakref__",
+        "_depth",
+        "_holder",
+        "_lock",
+        "_reentrant",
+        "_stats",
+        "_waiters",
+        "name",
+    )
 
     def __init__(self, name, reentrant=False):
         self.name = name

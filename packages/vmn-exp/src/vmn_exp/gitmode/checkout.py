@@ -8,19 +8,19 @@ its own, only when there is something to initialize.
 import os
 
 from version_stamp.api import get_repo_lock, resolve_root_path
-from vmn_exp.sdk.store_resolve import conf_storage
+from vmn_exp.core.app_conf import experiment_conf
 from vmn_exp.core.writer import create_run
 from vmn_exp.gitmode import capture
-from vmn_exp.gitmode.coldstart import build_vcs, tracked_vcs
+from vmn_exp.gitmode.coldstart import build_vcs, tracked_vcs  # noqa: F401 (sdk.resume calls checkout.build_vcs)
 from vmn_exp.gitmode.features import capture_features
 from vmn_exp.sdk import _resolve_app_name
-from vmn_exp.core.app_conf import experiment_conf
 from vmn_exp.sdk.create import (
     RecordSource,
     _maybe_capture_env,
     creation_failed,
     pick_parent,
 )
+from vmn_exp.sdk.store_resolve import conf_storage
 from vmn_exp.snapshot import _build_snapshot_metadata
 
 

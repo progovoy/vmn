@@ -7,7 +7,6 @@ import threading
 import time
 
 import pytest
-
 from vmn_exp.ui.refresher import SLOW_REFRESH_SEC, InlineRefresher, Refresher
 
 

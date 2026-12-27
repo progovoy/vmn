@@ -4,10 +4,9 @@ though the lean rows never carry their outputs."""
 import json
 import os
 
+import vmn_exp.ui.leaderboard_cache as lc
 import yaml
 from exp_helpers import _storage
-
-import vmn_exp.ui.leaderboard_cache as lc
 from vmn_exp.core.index import indexed_snapshot
 from vmn_exp.ui.leaderboard_cache import LeaderboardCache
 

@@ -5,15 +5,14 @@ registry area (no listing, no ``metadata.yml``, no log) — on S3 the walk was
 import pytest
 from exp_helpers import _storage
 from test_ui_lineage_api import _chain, _get
-
 from vmn_exp.registry.log import record_use
 from vmn_exp.registry.store import ensure_model, register_version
 from vmn_exp.snapshot import LocalSnapshotStorage
 from vmn_exp.storage.areas import REGISTRY
 
 pytest.importorskip("fastapi")
-from fastapi.testclient import TestClient  # noqa: E402
-from vmn_exp.core.real_io import real_io  # noqa: E402
+from fastapi.testclient import TestClient
+from vmn_exp.core.real_io import real_io
 
 MODELS = "/api/v1/workspaces/main/models"
 READS = ("list_apps", "list_files", "list_record_names", "load_file", "load_merged_log",

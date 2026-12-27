@@ -4,7 +4,6 @@
 the list and parse as a flag of its own (`--attach=/etc/passwd`).
 """
 import pytest
-
 from vmn_exp.ui.jobs import _metric_args, build_command
 
 V1 = "0.0.1-dev.abc.def"

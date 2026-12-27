@@ -1,8 +1,7 @@
 """A job remembers the workspace and org it ran in (plan 42 E6), off its payload."""
 import pytest
-
-from vmn_exp.ui.jobs import JobRunner, start_daemon
 from vmn_exp.core.real_io import RealProcesses, RealRandom
+from vmn_exp.ui.jobs import JobRunner, start_daemon
 from vmn_exp.ui.tenancy import org_context
 
 
@@ -26,7 +25,6 @@ def test_job_submitted_by_a_request_records_its_org():
     pytest.importorskip("fastapi")
     from fastapi import FastAPI, Request
     from fastapi.testclient import TestClient
-
     from vmn_exp.ui.auth.principal import Principal
     from vmn_exp.ui.tenancy import install_org_middleware
 

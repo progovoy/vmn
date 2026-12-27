@@ -18,9 +18,8 @@ from vmn_exp.core import writer as experiment_writer
 from vmn_exp.core.features import FEATURES_VERSION
 from vmn_exp.core.fold import fold_features, fold_log
 from vmn_exp.core.from_snapshot import create_from_snapshot
+from vmn_exp.core.real_io import RealClock, real_io
 from vmn_exp.snapshot import open_storage
-from vmn_exp.core.real_io import RealClock
-from vmn_exp.core.real_io import real_io
 
 TRAIN = "def train_step():\n    a = 1\n    b = 2\n    c = 3\n    d = 4\n    return {}\n"
 

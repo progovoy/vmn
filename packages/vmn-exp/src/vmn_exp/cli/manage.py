@@ -16,12 +16,12 @@ or ``latest``) and, for ``tag``, ``key=value`` pairs — a verstr never contains
 Neither ever touches a run's results (metrics, log history, artifacts):
 see :mod:`vmn_exp.core.manage`.
 """
+from version_stamp.api import VMN_LOGGER
 from vmn_exp.cli.prune_query import print_preview
 from vmn_exp.core.manage import set_archived, tag_run
 from vmn_exp.core.query import QueryError
 from vmn_exp.core.refs import resolve_experiment
 from vmn_exp.sdk import manage
-from version_stamp.api import VMN_LOGGER
 
 DRY_RUN_SAMPLE = 10
 

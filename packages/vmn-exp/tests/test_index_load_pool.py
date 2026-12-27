@@ -11,7 +11,6 @@ import threading
 import time
 
 from cold_store import APP, ColdStore
-
 from vmn_exp.core import index as index_module
 from vmn_exp.core import index_load_pool
 from vmn_exp.core.index import ExperimentIndex

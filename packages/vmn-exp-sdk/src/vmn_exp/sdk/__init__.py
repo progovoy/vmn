@@ -37,18 +37,18 @@ def _resolve_app_name(app_name, candidates, env):
     )
 
 
+from vmn_exp.core.writer import RunExistsError  # noqa: E402
 from vmn_exp.sdk.autolog import autolog, autolog_disable  # noqa: E402
 from vmn_exp.sdk.context import current_run  # noqa: E402
-from vmn_exp.core.writer import RunExistsError  # noqa: E402
 from vmn_exp.sdk.create import create_run, create_runs  # noqa: E402
-from vmn_exp.sdk.ranks import NoOpRun  # noqa: E402
-from vmn_exp.sdk.run import Run, install_signal_handlers, start_run  # noqa: E402  (needs the helper above)
-from vmn_exp.sdk.sweep import sweep_params  # noqa: E402
 from vmn_exp.sdk.fork_safety import (  # noqa: E402
     background_paused,
     pause_background,
     resume_background,
 )
+from vmn_exp.sdk.ranks import NoOpRun  # noqa: E402
+from vmn_exp.sdk.run import Run, install_signal_handlers, start_run  # noqa: E402  (needs the helper above)
+from vmn_exp.sdk.sweep import sweep_params  # noqa: E402
 
 # Registry and reader names load on first use: their modules pull in the
 # registry store and the index, which a metrics-only job never needs (plan 41

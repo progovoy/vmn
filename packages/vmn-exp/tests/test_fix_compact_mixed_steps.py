@@ -1,14 +1,13 @@
 """A key logged step-less in one block and with a step in another (separate
 MetricWriters, as ``append_metric_entries`` builds one per call) compacts
 with both kinds of points, whichever came first."""
+import time
+
 import pytest
-
 from test_series_reader import APP, V, _storage
-
 from vmn_exp.core.metric_compact import compact_writer, seal_writer
 from vmn_exp.core.metric_stream import MetricWriter
 from vmn_exp.core.series_reader import SeriesReader
-import time
 
 
 def _block(storage, step, value, ts_us):

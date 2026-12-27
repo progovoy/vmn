@@ -6,7 +6,6 @@ import os
 
 import pytest
 from cold_store import APP, ColdStore
-
 from vmn_exp.core import index_remote_workers
 from vmn_exp.core.index import ExperimentIndex
 from vmn_exp.core.index_record import refresh_record, update_record

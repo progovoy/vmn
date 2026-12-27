@@ -1,7 +1,6 @@
 """Plan 28 N6: settings ``experiment.ui.tree_columns`` — the tree's columns
 per ``tags.kind`` value, each a list of board show keys."""
 import pytest
-
 from vmn_exp.core.app_settings import SettingsError, parse_settings, tree_columns_of
 
 GOOD = """\

@@ -16,8 +16,7 @@ import httpx  # noqa: E402
 from fakes.clock import FakeClock  # noqa: E402
 from uiload import probe as probe_mod  # noqa: E402
 from uiload.inproc_server import serve_root  # noqa: E402
-from uiload.probe import (Probe, by_name, fetch_all_rows, rows_once_loaded,  # noqa: E402
-                          status_counts)
+from uiload.probe import Probe, by_name, fetch_all_rows, rows_once_loaded, status_counts  # noqa: E402
 
 APP = "loadapp"
 EXPECTED = {"succeeded": 20, "failed": 8, "created": 4, "running": 2}

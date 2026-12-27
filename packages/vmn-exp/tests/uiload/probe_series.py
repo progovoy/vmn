@@ -22,13 +22,14 @@ from urllib.parse import quote
 
 if __package__ in (None, ""):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from vmn_exp.ui.routes_series import MAX_RUNS
+
 from uiload import scenario, slo
 from uiload.inproc_server import serve_root
 from uiload.probe import _client, _ms_since, app_path, fetch_all_rows
 from uiload.probe_routes import OVERLAY_POINTS
 from uiload.probe_stats import _summary
 from uiload.seed_series import metric_names
-from vmn_exp.ui.routes_series import MAX_RUNS
 
 ZOOM_FRACTION = 0.01
 OVERLAY_WORKERS = 8

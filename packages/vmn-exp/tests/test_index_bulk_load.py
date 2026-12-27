@@ -7,12 +7,9 @@ chunk — at 497k runs a projected ten hours. Publishing waits until the
 records loaded since are a share of those published, and the store leaves
 the numbering to the end of the load."""
 import sqlite3
-import threading
 import time
 
 from cold_store import APP, ColdStore
-
-from vmn_exp.core import index as index_module
 from vmn_exp.core import index_snapshot
 from vmn_exp.core.index import ExperimentIndex
 from vmn_exp.core.index_store import SqliteStore
@@ -93,7 +90,7 @@ def test_a_save_numbers_on_only_when_no_row_was_left_unnumbered(tmp_path):
     store = SqliteStore(str(tmp_path / "s.sqlite"))
     store.number_later("a", True)
     store.save("a", {f"k{i:05d}": _record(i) for i in range(10, 20)}, (), {})
-    store.save("a", {f"k{i:05d}": _record(i) for i in range(0, 10)}, (), {})
+    store.save("a", {f"k{i:05d}": _record(i) for i in range(10)}, (), {})
     fresh = SqliteStore(str(tmp_path / "s.sqlite"))  # a restart: the deferral is gone
     fresh.save("a", {f"k{i:05d}": _record(i) for i in range(20, 25)}, (), {})
     assert _ranks(fresh) == list(range(1, 26))

@@ -7,7 +7,6 @@ import concurrent.futures
 import threading
 
 import pytest
-
 from vmn_exp.registry.store import (
     ensure_model,
     get_version,
@@ -15,7 +14,6 @@ from vmn_exp.registry.store import (
     list_versions,
     register_version,
 )
-
 
 # ---------------------------------------------------------------------------
 # Helpers

@@ -2,21 +2,20 @@
 an index refresh it writes the child markers runs lack and compacts the
 metrics of runs whose writer died (failed/stuck), so neither
 ``backfill-children`` nor ``watch --compact`` has to be run by hand."""
-import os
 import datetime
+import os
 import time
 
 import pytest
 import yaml
-
 from vmn_exp.core import index as experiment_index
 from vmn_exp.core.metric_files import is_indexed_file
 from vmn_exp.core.metric_stream import MetricWriter
+from vmn_exp.core.real_io import RealClock, real_io
 from vmn_exp.core.status import RUN_STATE_FILE
 from vmn_exp.core.writer import create_run
 from vmn_exp.storage.local import LocalSnapshotStorage
 from vmn_exp.ui.store_upkeep import AppUpkeep, StoreUpkeep
-from vmn_exp.core.real_io import RealClock, real_io
 from writer_args import process_suffix, process_writer
 
 APP = "my_app"
@@ -194,7 +193,6 @@ def test_a_read_only_server_does_no_upkeep(tmp_path):
 def test_a_served_store_workspace_gets_its_markers_back(tmp_path):
     pytest.importorskip("fastapi")
     from fastapi.testclient import TestClient
-
     from vmn_exp.storage.open import open_storage
     from vmn_exp.ui.server import create_app
     from vmn_exp.ui.workspaces import WorkspaceManager

@@ -5,18 +5,19 @@ each copy appends to a stream of its own (``<writer>~<owner>``), which only
 its own file ever ships to.
 """
 import os
+
 import pytest
 from s3_helpers import cached_host, meta, mocked_bucket, raw_keys, s3_storage
 from vmn_exp.core import writer
 from vmn_exp.core.logfiles import compacted_log_name
 from vmn_exp.core.manage import tag_run
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.core.status import RUN_STATE_FILE
 from vmn_exp.core.streams import display_writer
 from vmn_exp.core.writer import append_to_log, create_log_entry, flush_log, own_stream
 from vmn_exp.storage import buffered
 from vmn_exp.storage.open import open_storage
 from vmn_exp.storage.uri import s3_uri
-from vmn_exp.core.real_io import RealClock
 from writer_args import process_writer
 
 APP = "app"

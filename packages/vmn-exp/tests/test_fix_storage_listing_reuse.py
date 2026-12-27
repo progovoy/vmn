@@ -7,7 +7,6 @@ import os
 import time
 
 import pytest
-
 from vmn_exp.snapshot import LocalSnapshotStorage
 
 APP = "app"

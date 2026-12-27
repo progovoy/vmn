@@ -7,7 +7,6 @@ from datetime import datetime, timezone
 
 import pytest
 from fakes.clock import FakeClock
-
 from vmn_exp.core import index as experiment_index
 from vmn_exp.core import index_sweep
 from vmn_exp.core.index import ExperimentIndex

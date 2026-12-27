@@ -7,7 +7,6 @@ import gc
 import threading
 
 import pytest
-
 import vmn_exp.core.index as index_module
 from journal_index_helpers import APP, make, storage
 from test_index_upgrade_records_19 import _as_records_19

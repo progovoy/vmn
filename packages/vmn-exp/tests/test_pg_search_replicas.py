@@ -8,13 +8,12 @@ import pytest
 pytest.importorskip("psycopg")
 pytest.importorskip("fastapi")
 
-from fastapi.testclient import TestClient  # noqa: E402
-from pg_locks import until  # noqa: E402
-
-from vmn_exp.storage.areas import RUNS  # noqa: E402
-from vmn_exp.storage.open import open_storage  # noqa: E402
-from vmn_exp.ui.search_pg import PgRowSearch  # noqa: E402
+from fastapi.testclient import TestClient
+from pg_locks import until
 from vmn_exp.core.real_io import RealClock, real_io
+from vmn_exp.storage.areas import RUNS
+from vmn_exp.storage.open import open_storage
+from vmn_exp.ui.search_pg import PgRowSearch
 
 APP = "app"
 SEARCH = "/api/v1/search"

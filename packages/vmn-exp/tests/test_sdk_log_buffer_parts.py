@@ -2,7 +2,6 @@
 alone, so a part already stored is never written twice, and a part the store
 refuses is dropped and reported instead of growing the queue forever."""
 import pytest
-
 from vmn_exp.sdk.log_buffer import LogBuffer
 
 

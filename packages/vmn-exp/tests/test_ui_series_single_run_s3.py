@@ -7,7 +7,6 @@ import time
 import pytest
 import series_s3_fixture as fx
 from s3_helpers import mocked_bucket, s3_storage
-
 from vmn_exp.storage.local import LocalSnapshotStorage
 from vmn_exp.ui.routes_series import batch_series
 

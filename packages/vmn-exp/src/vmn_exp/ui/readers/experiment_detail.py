@@ -21,6 +21,7 @@ from vmn_exp.core.run_error import ERROR_SUMMARY
 from vmn_exp.core.settle import row_closes
 from vmn_exp.core.status import MIN_STALE_SEC, load_run_state, run_state_observed_at, status_fields
 from vmn_exp.core.tree import children_by_parent, fleet_summary, run_status, subtree_verstrs
+from vmn_exp.snapshot import _resolve_verstr
 from vmn_exp.ui.memo import LRU
 from vmn_exp.ui.readers.detail_env import detail_env, env_file
 from vmn_exp.ui.readers.detail_reads import RunStates, submit
@@ -31,8 +32,6 @@ from vmn_exp.ui.readers.parsed_logs import LogSnapshot, ParsedLogs
 from vmn_exp.ui.readers.patches import patch_presence
 from vmn_exp.ui.readers.range_series import range_series
 from vmn_exp.ui.readers.series import DEFAULT_MAX_POINTS, points_per_metric
-
-from vmn_exp.snapshot import _resolve_verstr
 
 LOG_TAIL = 200
 

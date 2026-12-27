@@ -104,7 +104,6 @@ def pg_dsn(pg_server_dsn):
 def pg_rls_dsn(pg_dsn):
     """A non-superuser DSN (superusers bypass RLS) on a migrated, RLS-on DB."""
     import psycopg
-
     from vmn_exp.ui import migrations, tenancy
 
     role = f"r_{uuid.uuid4().hex[:12]}"

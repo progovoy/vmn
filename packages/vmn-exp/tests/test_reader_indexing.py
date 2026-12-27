@@ -8,10 +8,9 @@ import warnings
 from types import SimpleNamespace
 
 import pytest
-
-from fakes.clock import FakeClock
 import vmn_exp.core.index as experiment_index
 import vmn_exp.core.index_list as index_list
+from fakes.clock import FakeClock
 from vmn_exp.cli.experiment import experiment_list
 from vmn_exp.core.index import ExperimentIndex
 from vmn_exp.core.real_io import RealConsole

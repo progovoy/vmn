@@ -1,16 +1,16 @@
 """The ui API's histograms: names + totals in the detail, steps per name."""
 import os
+
 import pytest
 
 pytest.importorskip("fastapi")
 from fastapi.testclient import TestClient
-
 from vmn_exp.core.media import MAX_HISTOGRAM_STEPS
+from vmn_exp.core.real_io import RealClock, RealHost, RealRandom, real_io
 from vmn_exp.sdk.run import Run, _real_process_hooks
 from vmn_exp.snapshot import open_storage
-from vmn_exp.ui.readers.histograms import INLINE_HISTOGRAM_ITEMS
 from vmn_exp.storage.areas import local_store_root
-from vmn_exp.core.real_io import RealClock, RealHost, RealRandom, real_io
+from vmn_exp.ui.readers.histograms import INLINE_HISTOGRAM_ITEMS
 
 APP = "app"
 V = "1.0.0-dev.hist"

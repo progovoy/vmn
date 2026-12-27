@@ -6,8 +6,8 @@ import subprocess
 
 from vmn_exp.core import identity
 from vmn_exp.core import writer as experiment_writer
-from vmn_exp.registry import log as registry_log
 from vmn_exp.core.real_io import real_io
+from vmn_exp.registry import log as registry_log
 
 
 def _repo_with_email(path, email):

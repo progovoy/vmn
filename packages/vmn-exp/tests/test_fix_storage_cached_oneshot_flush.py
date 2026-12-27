@@ -12,7 +12,6 @@ syncs it.
 """
 import pytest
 from s3_helpers import cached_host, entry, meta, mocked_bucket, s3_storage
-
 from vmn_exp.core.manage import tag_run
 from vmn_exp.core.writer import append_to_log, create_log_entry, flush_log
 from writer_args import process_writer

@@ -6,13 +6,12 @@ import time
 import pytest
 
 fastapi = pytest.importorskip("fastapi")
-from fastapi.routing import APIRoute
-from fastapi.testclient import TestClient
-
-from vmn_exp.ui.auth import AuthenticatorChain
-from vmn_exp.ui.auth.authz import ACTION_ROLES, effective_role, route_role
-from vmn_exp.ui.auth.principal import ADMIN, EDITOR, VIEWER, Principal
-from vmn_exp.core.real_io import RealRandom, real_io
+from fastapi.routing import APIRoute  # noqa: E402
+from fastapi.testclient import TestClient  # noqa: E402
+from vmn_exp.core.real_io import RealRandom, real_io  # noqa: E402
+from vmn_exp.ui.auth import AuthenticatorChain  # noqa: E402
+from vmn_exp.ui.auth.authz import ACTION_ROLES, effective_role, route_role  # noqa: E402
+from vmn_exp.ui.auth.principal import ADMIN, EDITOR, VIEWER, Principal  # noqa: E402
 
 ADMIN_ROUTES = {
     ("POST", "/api/v1/workspaces"),

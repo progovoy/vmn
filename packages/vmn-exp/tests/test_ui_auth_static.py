@@ -2,11 +2,10 @@
 import pytest
 
 fastapi = pytest.importorskip("fastapi")
-from fastapi.testclient import TestClient
-
-from vmn_exp.ui.auth.principal import ADMIN, Principal
-from vmn_exp.ui.auth.static import StaticTokenAuthenticator
-from vmn_exp.core.real_io import real_io
+from fastapi.testclient import TestClient  # noqa: E402
+from vmn_exp.core.real_io import real_io  # noqa: E402
+from vmn_exp.ui.auth.principal import ADMIN, Principal  # noqa: E402
+from vmn_exp.ui.auth.static import StaticTokenAuthenticator  # noqa: E402
 
 
 class _Req:

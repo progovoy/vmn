@@ -9,12 +9,17 @@ import math
 import random
 
 import pytest
-
-from vmn_exp.core.fold import apply_entries, fold_definitions, fold_log, fold_row, new_fold
+from vmn_exp.core.fold import (
+    apply_entries,
+    fold_definitions,
+    fold_log,
+    fold_row,
+    new_fold,
+)
 from vmn_exp.core.log import experiment_row, sort_by_metric
 from vmn_exp.core.metric_summary import summary_fields
-from vmn_exp.core.step_metric import create_define_metric_entry
 from vmn_exp.core.query import filter_rows
+from vmn_exp.core.step_metric import create_define_metric_entry
 
 META = {"verstr": "0.0.1-dev.aaa.bbb", "timestamp": "2026-01-01T00:00:00Z"}
 NAN, INF = float("nan"), float("inf")

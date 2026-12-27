@@ -192,7 +192,7 @@ class IndexRefresh:
         the refresh's."""
         try:
             return self._vmx.step(self._storage, self._records, self._sweep.hint, limit)
-        except Exception:  # noqa: BLE001
+        except Exception:
             _LOGGER.warning("checking %s's compacted metrics failed; retried", self.app_name,
                             exc_info=True)
             return 0

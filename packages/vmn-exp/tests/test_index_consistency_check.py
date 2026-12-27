@@ -5,7 +5,6 @@ drift. Full listings happen only at the first load and on ``reconcile``."""
 import datetime
 
 import pytest
-
 from vmn_exp.core.index import ExperimentIndex
 from vmn_exp.snapshot import LocalSnapshotStorage
 

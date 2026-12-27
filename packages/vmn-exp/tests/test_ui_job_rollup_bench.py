@@ -11,7 +11,6 @@ from fakes.clock import FakeClock
 from leaderboard_fleet import T0, Fleet
 from vmn_exp.ui.leaderboard_cache import LeaderboardCache
 
-
 JOBS, INNERS, LIVE = 20, 5000, 4000
 SCHEMA = {"loss": {"goal": "min", "primary": True}, "acc": {"goal": "max"}}
 GENERATIONS, CHANGED = 3, 500

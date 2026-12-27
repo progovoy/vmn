@@ -1,9 +1,9 @@
 """Compaction (plan 12 §6): a stream's ``.vms`` becomes its ``.vmx``; a long
 writer seals its stream every SEAL_POINTS points and goes on in a new one."""
 import random
+import time
 
 from test_series_reader import APP, V, _entries, _same, _storage, _write
-
 from vmn_exp.core import metric_compact
 from vmn_exp.core.log import metric_series
 from vmn_exp.core.metric_compact import compact_record, compact_writer, seal_writer
@@ -12,7 +12,6 @@ from vmn_exp.core.metric_index_reader import MetricIndexReader
 from vmn_exp.core.metric_stream import MetricWriter
 from vmn_exp.core.series_reader import SeriesReader
 from vmn_exp.core.writer import own_stream
-import time
 from writer_args import process_writer
 
 
@@ -106,7 +105,7 @@ def test_writers_seal_their_stream_once_they_pass_the_seal_threshold(tmp_path, m
     monkeypatch.setattr("vmn_exp.core.writer._WRITER_ID", None)
     storage = _storage(tmp_path)
     for i in range(5):
-        entry = {"type": "metrics", "step": i, "timestamp": "2026-01-01T00:00:0%dZ" % i,
+        entry = {"type": "metrics", "step": i, "timestamp": f"2026-01-01T00:00:0{i}Z",
                  "values": {"a": 1.0, "b": 2.0, "c": 3.0}}
         assert append_metric_entries(storage, APP, V, [entry], writer=process_writer())
     names = _all_names(storage)

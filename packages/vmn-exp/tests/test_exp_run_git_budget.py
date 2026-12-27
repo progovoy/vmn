@@ -10,7 +10,6 @@ import git
 import pytest
 from exp_helpers import _bootstrap, _exp
 from git_budget import summarize
-
 from version_stamp.core import git_cmd
 from vmn_exp.sdk import start_run
 

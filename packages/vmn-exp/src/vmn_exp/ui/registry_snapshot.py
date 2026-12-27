@@ -27,7 +27,12 @@ from vmn_exp.registry.fold import fold_registry
 from vmn_exp.registry.log import read_entries, read_uses
 from vmn_exp.registry.names import HEADER_RECORD, USES_RECORD, valid_model_name
 from vmn_exp.registry.store import (
-    complete_records, get_versions, header_kind, list_versions, load_header, registry_storage,
+    complete_records,
+    get_versions,
+    header_kind,
+    list_versions,
+    load_header,
+    registry_storage,
     run_of,
 )
 from vmn_exp.registry.view import by_location, version_entry
@@ -41,7 +46,7 @@ _LOGGER = logging.getLogger(__name__)
 class _Model:
     """One model's registry state, read when its *files* listing changes."""
 
-    __slots__ = ("files", "header", "fold", "versions", "uses")
+    __slots__ = ("files", "fold", "header", "uses", "versions")
 
     def __init__(self, storage, name, files):
         records = complete_records(files)

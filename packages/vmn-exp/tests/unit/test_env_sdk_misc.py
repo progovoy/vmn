@@ -4,7 +4,6 @@ given (plan 44 G12)."""
 from types import SimpleNamespace
 
 import pytest
-
 from fakes.clock import FakeClock
 from fakes.env import FakeEnv
 from fakes.host import FakeHost
@@ -42,7 +41,7 @@ def _storage(tmp_path):
 
 
 def test_app_name_defaults_to_the_given_envs_VMN_APP_NAME():
-    assert _resolve_app_name(None, lambda: [], FakeEnv({"VMN_APP_NAME": "given"})) == "given"
+    assert _resolve_app_name(None, list, FakeEnv({"VMN_APP_NAME": "given"})) == "given"
     assert _resolve_app_name(None, lambda: ["only"], FakeEnv()) == "only"
 
 

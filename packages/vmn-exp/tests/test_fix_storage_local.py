@@ -7,10 +7,9 @@ import subprocess
 
 import pytest
 import yaml
-
+from version_stamp.core.logging import init_stamp_logger
 from vmn_exp.snapshot import LocalSnapshotStorage
 from vmn_exp.storage.cached import CachedSnapshotStorage
-from version_stamp.core.logging import init_stamp_logger
 
 
 @pytest.fixture(autouse=True)

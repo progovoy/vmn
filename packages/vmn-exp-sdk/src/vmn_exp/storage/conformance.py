@@ -128,7 +128,7 @@ CHECKS = (
 def _error_of(check, make_store):
     try:
         check(make_store)
-    except Exception as error:  # noqa: BLE001 - every failure is the report
+    except Exception as error:  # every failure is the report
         return error
     return None
 

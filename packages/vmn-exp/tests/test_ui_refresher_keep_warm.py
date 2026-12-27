@@ -4,7 +4,6 @@ for a checkout's; ``keep_warm=True``/``False`` forces either way."""
 import time
 
 import pytest
-
 from test_fix_ui_refresher import FakeIndex, _wait_for
 from vmn_exp.ui.refresher import Refresher
 

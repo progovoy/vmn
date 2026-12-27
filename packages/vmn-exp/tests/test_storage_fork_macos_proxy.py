@@ -79,7 +79,7 @@ def test_the_darwin_child_reads_only_environment_proxies_elsewhere(
     forked()
     _system_proxies(monkeypatch, _system_lookup_crashes)
     monkeypatch.setattr(botocore.utils, "proxy_bypass", _system_lookup_crashes)
-    store._s3
+    _ = store._s3
     monkeypatch.setenv("https_proxy", "http://env-proxy.example:8080")
     assert botocore.utils.get_environ_proxies("https://s3.amazonaws.com") == \
         urllib.request.getproxies_environment()

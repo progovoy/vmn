@@ -34,11 +34,17 @@ from typing import NamedTuple, Optional, Tuple
 from vmn_exp.core.app_settings import baseline_rule
 from vmn_exp.core.metric_schema import higher_is_better, metric_goal
 from vmn_exp.core.similar_profile import objective_names
-from vmn_exp.ui.job_aggregate import board_job_agg
 from vmn_exp.core.values import is_finite_number
 from vmn_exp.ui.attention import attention_key, attention_payload
 from vmn_exp.ui.baseline_choice import choose_baseline
-from vmn_exp.ui.baseline_compare import best_chip, chip, delta, pair_children, rollup_deltas
+from vmn_exp.ui.baseline_compare import (
+    best_chip,
+    chip,
+    delta,
+    pair_children,
+    rollup_deltas,
+)
+from vmn_exp.ui.job_aggregate import board_job_agg
 from vmn_exp.ui.leaderboard_group_fields import NONE, key_of, value_of
 from vmn_exp.ui.leaderboard_group_jobs import latest_first
 from vmn_exp.ui.memo import LRU

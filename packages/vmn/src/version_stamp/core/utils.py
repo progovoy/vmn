@@ -32,7 +32,7 @@ def conf_mapping(data):
     return conf if isinstance(conf, dict) else {}
 
 
-_URL_RE = re.compile(r"\A([A-Za-z][A-Za-z0-9+.-]*)://([^/?#]*)(.*)\Z", re.S)
+_URL_RE = re.compile(r"\A([A-Za-z][A-Za-z0-9+.-]*)://([^/?#]*)(.*)\Z", re.DOTALL)
 _SSH_SCHEMES = frozenset({"ssh", "git+ssh", "ssh+git"})
 
 

@@ -3,7 +3,14 @@ stops its work once past it: a SQLite progress handler looks at the clock
 every ``PROGRESS_OPS`` steps and interrupts the query under way, raising
 ``SimilarDeadlineExceeded``; the connection answers as before afterwards."""
 import pytest
-from similar_fixtures import FakeSnapshot, changed, run, similar_runs, similar_runs_multi, verstrs
+from similar_fixtures import (
+    FakeSnapshot,
+    changed,
+    run,
+    similar_runs,
+    similar_runs_multi,
+    verstrs,
+)
 from vmn_exp.core import similar, similar_match
 from vmn_exp.core.similar import SimilarDeadlineExceeded
 

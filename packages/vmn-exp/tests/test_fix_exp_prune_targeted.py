@@ -3,15 +3,14 @@ index or a listing of the app's runs, and never trims the change journal."""
 from types import SimpleNamespace
 
 import pytest
-import yaml
-
 import vmn_exp.core.index as experiment_index
+import yaml
+from version_stamp.core.logging import init_stamp_logger
+from vmn_exp._base import now_iso
 from vmn_exp.cli import prune as prune_mod
 from vmn_exp.core.manage import tag_run
-from vmn_exp._base import now_iso
-from vmn_exp.storage.local import LocalSnapshotStorage
-from version_stamp.core.logging import init_stamp_logger
 from vmn_exp.core.real_io import RealClock
+from vmn_exp.storage.local import LocalSnapshotStorage
 from writer_args import process_writer
 
 APP = "app"

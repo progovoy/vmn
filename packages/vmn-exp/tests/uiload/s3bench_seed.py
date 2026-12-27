@@ -25,17 +25,19 @@ import random
 from array import array
 
 import yaml
-
-from uiload import seed_records, seeder
-from uiload.seed_records import DAY, HEARTBEAT_SEC, iso
+from vmn_exp.core.logfiles import log_object_name
 from vmn_exp.core.metric_block import encode_block
 from vmn_exp.core.metric_columns import Columns
 from vmn_exp.core.metric_files import indexed_name, stream_name
 from vmn_exp.core.metric_index_file import build_index
-from vmn_exp.core.logfiles import log_object_name
-from vmn_exp.core.step_metric import create_define_metric_entry
 from vmn_exp.core.real_io import RealClock
+from vmn_exp.core.step_metric import create_define_metric_entry
 from vmn_exp.storage.store_marker import MARKER, new_marker
+
+from uiload import seed_records, seeder
+from uiload.seed_records import DAY, HEARTBEAT_SEC, iso
+
+WORKERS = os.cpu_count()
 
 APP = "fastglobalmacro"
 METRICS = ("loss", "val_loss", "sharpe", "drawdown", "turnover")
@@ -186,7 +188,7 @@ def _write_marker(data, now):
     os.utime(path, (now, now))
 
 
-def seed(data, params, now, workers=os.cpu_count()):
+def seed(data, params, now, workers=WORKERS):
     """Write the store of *params* into *data*; returns the manifest."""
     os.makedirs(data, exist_ok=True)
     plan = dict(params, now=now)

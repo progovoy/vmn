@@ -14,7 +14,12 @@ import functools
 import inspect
 import logging
 
-from vmn_exp.storage.object_client import BAD_RANGE, Body, ObjectClient, ObjectStoreError
+from vmn_exp.storage.object_client import (
+    BAD_RANGE,
+    Body,
+    ObjectClient,
+    ObjectStoreError,
+)
 from vmn_exp.storage.registry import default_prefix, missing_extra
 from vmn_exp.storage.s3 import S3SnapshotStorage
 

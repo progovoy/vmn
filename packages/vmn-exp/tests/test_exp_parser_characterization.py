@@ -8,7 +8,6 @@ into groups can't change what any command parses to.
 import shlex
 
 import pytest
-
 from version_stamp.cli.args import parse_user_commands
 from vmn_exp.cli.exp_parser.actions import ACTION_FLAGS
 from vmn_exp.cli.exp_parser.build import flag_defaults

@@ -9,8 +9,8 @@ import pytest
 from exp_helpers import _bootstrap, _exp, _storage
 from similar_fixtures import FakeSnapshot, changed, run
 from similar_seed import TRAIN_STEP, features, seed, verstr
-from vmn_exp.core.similar_search import intent_excerpt, search
 from vmn_exp.core.real_io import RealClock
+from vmn_exp.core.similar_search import intent_excerpt, search
 
 BAD = "focal \ud800 loss"
 SHOWN = "focal ? loss"

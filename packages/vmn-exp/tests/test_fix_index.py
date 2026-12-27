@@ -1,12 +1,11 @@
 """ExperimentIndex: incremental leaderboard rows that match the direct fold."""
-from vmn_exp.storage.uri import s3_uri
 import os
 
 import pytest
-
-from vmn_exp.snapshot import LocalSnapshotStorage, open_storage
 from vmn_exp.core.index import ExperimentIndex, direct_rows
 from vmn_exp.core.real_io import RealClock
+from vmn_exp.snapshot import LocalSnapshotStorage, open_storage
+from vmn_exp.storage.uri import s3_uri
 
 APP = "app"
 

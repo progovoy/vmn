@@ -6,9 +6,9 @@ import os
 import time
 
 from vmn_exp.core.index import ExperimentIndex
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.snapshot import open_storage
 from vmn_exp.ui.refresher import InlineRefresher, NotingRefresher, Refresher
-from vmn_exp.core.real_io import RealClock
 
 
 class _Index:

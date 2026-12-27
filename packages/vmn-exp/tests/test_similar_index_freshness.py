@@ -2,13 +2,14 @@
 refresh — a run edited in place since the index was last saved is searched
 as it now is, not only runs created or removed since."""
 import os
+
 import pytest
 from fakes.clock import FakeClock
 from similar_seed import WRITER, seed, verstr
 from vmn_exp.core import index as experiment_index
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.core.similar_search import find
 from vmn_exp.snapshot import open_storage
-from vmn_exp.core.real_io import RealClock
 
 APP = "trainer"
 

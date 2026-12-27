@@ -4,7 +4,6 @@ import json
 import math
 
 import pytest
-
 from vmn_exp.core.logfiles import parse_json_line
 
 

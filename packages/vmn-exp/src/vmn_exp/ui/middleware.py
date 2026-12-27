@@ -4,7 +4,6 @@ import hmac
 
 from fastapi import Request
 from fastapi.middleware.gzip import GZipMiddleware
-
 from vmn_exp.ui.responses import GZIP_LEVEL, GZIP_MIN_BYTES
 
 # A run's stored files: its user artifacts and vmn's outputs.

@@ -6,14 +6,16 @@ from types import SimpleNamespace
 
 import boto3
 import pytest
-from s3_helpers import mocked_bucket
-
 import vmn_exp.storage.s3_base as s3_base
-from vmn_exp.core.storage_resolve import _get_experiment_storage, resolve_experiment_storage
+from s3_helpers import mocked_bucket
+from vmn_exp.core.real_io import RealClock
+from vmn_exp.core.storage_resolve import (
+    _get_experiment_storage,
+    resolve_experiment_storage,
+)
 from vmn_exp.core.writer import STORAGE_ENV, merge_conf_into_params
 from vmn_exp.sdk.models import download_model, register_model
 from vmn_exp.storage.registry import location_local_path
-from vmn_exp.core.real_io import RealClock
 
 MINIO = "http://minio.test:9000"
 SECRET_MINIO = "http://user:s3cr3t@minio.test:9000"

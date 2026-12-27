@@ -1,6 +1,5 @@
 """``vmn-exp show`` log lines: one description per log entry type."""
 import pytest
-
 from vmn_exp.cli.experiment import _describe_log_entry
 
 

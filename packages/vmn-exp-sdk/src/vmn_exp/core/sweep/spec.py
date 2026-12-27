@@ -8,7 +8,6 @@ which forgets the spec's own order.
 import math
 
 import yaml
-
 from vmn_exp.core.step_metric import create_define_metric_entry
 
 METHODS = ("grid", "random", "bayes")

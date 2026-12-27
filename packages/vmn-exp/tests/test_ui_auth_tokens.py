@@ -5,11 +5,10 @@ import pytest
 
 pytest.importorskip("fastapi")
 from fastapi.testclient import TestClient
-
+from vmn_exp.core.real_io import RealRandom, real_io
 from vmn_exp.ui.auth.principal import EDITOR, VIEWER
 from vmn_exp.ui.auth.tokens import ApiTokenAuthenticator, TokenService
 from vmn_exp.ui.control_plane import SQLiteControlPlane
-from vmn_exp.core.real_io import RealRandom, real_io
 
 
 class _Clock:

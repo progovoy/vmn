@@ -13,7 +13,6 @@ import time
 import pytest
 import yaml
 from s3_helpers import meta
-
 from vmn_exp.core.status import RUN_STATE_FILE, load_run_state
 from vmn_exp.sdk.state_publisher import RunStatePublisher
 from vmn_exp.snapshot import LocalSnapshotStorage

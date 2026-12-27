@@ -28,7 +28,6 @@ from version_stamp.cli.constants import (
 )
 from version_stamp.cli.snapshot_cmd import handle_snapshot  # noqa: F401
 from version_stamp.cli.worktree_git import git_current_branch
-from version_stamp.core.utils import is_island_branch
 from version_stamp.cli.worktrees import handle_worktrees  # noqa: F401
 from version_stamp.core.constants import (
     BOLD_CHAR,
@@ -37,14 +36,14 @@ from version_stamp.core.constants import (
     VMN_BE_TYPE_GIT,
     VMN_BE_TYPE_LOCAL_FILE,
 )
-from version_stamp.core.repo_lock import get_repo_lock
 from version_stamp.core.logging import (
     VMN_LOGGER,
     _runtime_ctx,
     init_stamp_logger,
     measure_runtime_decorator,
 )
-from version_stamp.core.utils import resolve_root_path
+from version_stamp.core.repo_lock import get_repo_lock
+from version_stamp.core.utils import is_island_branch, resolve_root_path
 from version_stamp.stamping.publisher import VersionControlStamper
 from version_stamp.stamping.repo_status import dep_backend
 

@@ -9,10 +9,10 @@ import logging
 from datetime import datetime, timezone
 
 import pytest
+import vmn_exp.core.index as index_module
 from botocore.exceptions import ClientError
 from s3_helpers import meta
 from test_index_metric_reads_s3 import APP, V, _index, s3  # noqa: F401
-import vmn_exp.core.index as index_module
 
 W = "1.0.0-dev.w"
 DONE = "state: succeeded\nexit_code: 0\n"
@@ -44,7 +44,7 @@ def _statuses(index):
     return {r["verstr"]: snapshot.status_of(r["verstr"], now) for r in snapshot.rows}
 
 
-def test_a_throttled_new_record_is_set_aside_and_read_later(s3, tmp_path, throttled, monkeypatch):
+def test_a_throttled_new_record_is_set_aside_and_read_later(s3, tmp_path, throttled, monkeypatch):  # noqa: F811
     s3.save(APP, W, meta(W), {})
     throttled.add(W)
     index = _index(tmp_path)
@@ -56,7 +56,7 @@ def test_a_throttled_new_record_is_set_aside_and_read_later(s3, tmp_path, thrott
     assert sorted(_statuses(index)) == sorted([V, W])
 
 
-def test_a_throttled_read_keeps_the_other_records_of_its_refresh(s3, tmp_path, throttled):
+def test_a_throttled_read_keeps_the_other_records_of_its_refresh(s3, tmp_path, throttled):  # noqa: F811
     s3.save(APP, W, meta(W), {})
     s3.save_file(APP, W, "run_state.yml", "state: running\nexit_code: null\n")
     index = _index(tmp_path)
@@ -68,7 +68,7 @@ def test_a_throttled_read_keeps_the_other_records_of_its_refresh(s3, tmp_path, t
     assert _statuses(index) == {V: "succeeded", W: "running"}
 
 
-def test_many_throttled_records_are_warned_about_once(s3, tmp_path, throttled, caplog):
+def test_many_throttled_records_are_warned_about_once(s3, tmp_path, throttled, caplog):  # noqa: F811
     for n in range(5):
         verstr = f"1.0.0-dev.t{n}"
         s3.save(APP, verstr, meta(verstr), {})
@@ -84,7 +84,7 @@ def test_many_throttled_records_are_warned_about_once(s3, tmp_path, throttled, c
     assert "SlowDown" in warnings[0].getMessage()
 
 
-def test_a_set_aside_record_is_not_read_before_its_retry_is_due(s3, tmp_path, monkeypatch):
+def test_a_set_aside_record_is_not_read_before_its_retry_is_due(s3, tmp_path, monkeypatch):  # noqa: F811
     """A live run is listed every heartbeat: each listing re-reading the
     whole set-aside record would be hundreds of GETs to a refusing store."""
     reads, real = [], index_module.refresh_record
@@ -109,7 +109,7 @@ def test_a_set_aside_record_is_not_read_before_its_retry_is_due(s3, tmp_path, mo
     assert _statuses(index) == {V: "succeeded"}
 
 
-def test_a_cold_load_ends_when_a_cut_record_is_set_aside(s3, tmp_path, throttled):
+def test_a_cold_load_ends_when_a_cut_record_is_set_aside(s3, tmp_path, throttled):  # noqa: F811
     """A remote cold load reads a new record's row files first and puts the
     rest of its log off (index_rows_first); a record whose first part was
     set aside was cut and put off again, forever."""

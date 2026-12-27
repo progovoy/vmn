@@ -11,7 +11,6 @@ import time
 
 import pytest
 from cold_store import APP, ColdStore
-
 from vmn_exp.core import index as index_module
 from vmn_exp.core import index_relist
 from vmn_exp.core.index import ExperimentIndex
@@ -81,7 +80,7 @@ def _loaded(index, n, stall_sec=20.0, most_sec=300.0):
     deadline = time.monotonic() + most_sec
     while time.monotonic() < deadline:
         seen = _progress(index)
-        if not _wait(lambda: done() or _progress(index) != seen, stall_sec):
+        if not _wait(lambda seen=seen: done() or _progress(index) != seen, stall_sec):
             return False
         if done():
             return True

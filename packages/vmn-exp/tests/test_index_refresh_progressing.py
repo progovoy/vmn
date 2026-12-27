@@ -7,13 +7,12 @@ long its reported phase and progress have not changed — and the ui counts a re
 import threading
 
 import pytest
-
-from test_index_freshness import APP, N, _storage, s3, wall  # noqa: F401  (fixtures)
 import vmn_exp.core.index as index_module
+from test_index_freshness import APP, N, _storage, s3, wall  # noqa: F401  (fixtures)
 from vmn_exp.core.index import ExperimentIndex
 
 pytest.importorskip("fastapi")
-from vmn_exp.ui.freshness import STUCK_REFRESH_SEC, freshness  # noqa: E402
+from vmn_exp.ui.freshness import STUCK_REFRESH_SEC, freshness
 
 HEALTHY = {"alive": True, "failing": False, "failures": 0, "since_refresh_sec": None,
            "refreshing_sec": 3600.0, "last_error": None}
@@ -37,7 +36,7 @@ def test_a_short_stall_of_a_short_refresh_is_not_failing():
     assert not freshness(health, dict(LOADING, stalled_sec=STUCK_REFRESH_SEC))["refresh_failing"]
 
 
-def test_the_index_reports_how_long_its_refresh_has_not_moved(s3, tmp_path, monkeypatch, wall):
+def test_the_index_reports_how_long_its_refresh_has_not_moved(s3, tmp_path, monkeypatch, wall):  # noqa: F811
     monkeypatch.setattr(index_module, "_REMOTE_CHUNK", 4)
     storage, seen, lock = _storage(), [], threading.Lock()
     index = ExperimentIndex(storage, APP, str(tmp_path / "i.sqlite"), clock=wall)

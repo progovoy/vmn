@@ -2,17 +2,15 @@
 patched at a bucket built once, a job's top 10 and failures read off the
 scoped order and the rows' ``failure_sig``, and job importance not re-run
 for every completion."""
-import datetime
 
 import pytest
 from fakes.clock import FakeClock
 from leaderboard_fleet import T0, Fleet, finished
+from vmn_exp.ui import job_failures, job_views, leaderboard_answers
 from vmn_exp.ui.job_rollup_payload import failure_counts
 from vmn_exp.ui.job_tally import RollupSpec, Tally
 from vmn_exp.ui.job_views import JobViews
 from vmn_exp.ui.leaderboard_cache import LeaderboardCache
-
-from vmn_exp.ui import job_failures, job_views, leaderboard_answers
 
 SCHEMA = {"loss": {"goal": "min", "primary": True}}
 

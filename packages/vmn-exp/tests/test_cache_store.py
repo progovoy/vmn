@@ -1,6 +1,5 @@
 """CacheStore protocol: load/save, generations, load_since deltas, kv cache."""
 import pytest
-
 from fakes.clock import FakeClock
 from vmn_exp.core import index_store
 from vmn_exp.core.index_store import CacheStore, IndexStore, SqliteStore

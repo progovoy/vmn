@@ -5,7 +5,6 @@ an upgrade's check, a chunk per step."""
 import threading
 
 import pytest
-
 from test_fix_index_io_process import FULL_SWEEP_SEC, fs_calls  # noqa: F401  (fixtures)
 from test_fix_index_refresh_scale import APP, clock, live_store  # noqa: F401  (fixtures)
 from test_index_upgrade_records_19 import _as_records_19
@@ -22,7 +21,7 @@ def held_load(monkeypatch):
     release.set()
 
 
-def _restarted(live_store, db, clock):
+def _restarted(live_store, db, clock):  # noqa: F811
     first = ExperimentIndex(live_store.st, APP, cache_path=db, full_sweep_sec=FULL_SWEEP_SEC,
                             clock=clock)
     first.refresh()
@@ -35,7 +34,7 @@ def _restarted(live_store, db, clock):
 
 
 def test_an_offloaded_restart_serves_its_newest_rows_first(
-        live_store, clock, tmp_path, held_load, fs_calls):
+        live_store, clock, tmp_path, held_load, fs_calls):  # noqa: F811
     index, total = _restarted(live_store, str(tmp_path / "idx.sqlite"), clock)
     refresh = threading.Thread(target=index.refresh, daemon=True)
     try:
@@ -53,7 +52,7 @@ def test_an_offloaded_restart_serves_its_newest_rows_first(
     assert fs_calls["n"] == []
 
 
-def test_the_helper_lists_an_upgrades_check(live_store, clock, tmp_path):
+def test_the_helper_lists_an_upgrades_check(live_store, clock, tmp_path):  # noqa: F811
     db = str(tmp_path / "idx.sqlite")
     index, _ = _restarted(live_store, db, clock)
     index.close()

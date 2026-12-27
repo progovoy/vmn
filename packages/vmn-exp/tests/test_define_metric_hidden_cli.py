@@ -1,7 +1,6 @@
 """``define_metric(hidden=...)`` and ``vmn-exp add --define-metric``."""
 import pytest
 from exp_helpers import _bootstrap, _exp, _storage
-
 from vmn_exp.sdk import start_run
 
 

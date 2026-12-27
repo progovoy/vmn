@@ -15,13 +15,12 @@ import os
 import time
 
 import pytest
-
+from exp_helpers import _PY, _bootstrap, _experiment, _storage, extract_dev_verstr
 from vmn_exp.core.query import QueryError, compile_query
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.core.status import load_run_state
 from vmn_exp.sdk import start_run, sysmetrics
 from vmn_exp.sdk.reader import get_run
-from exp_helpers import _PY, _bootstrap, _experiment, _storage, extract_dev_verstr
-from vmn_exp.core.real_io import RealClock
 
 _FAKE_SAMPLE = {"sys_cpu_percent": 12.5, "sys_rss_mb": 64.0}
 
@@ -66,7 +65,7 @@ def test_metric_names_are_query_addressable():
     for name in sysmetrics.SYS_METRIC_NAMES:
         assert name.startswith("sys_")
         assert "." not in name
-        compile_query("metrics.%s > 0" % name)
+        compile_query(f"metrics.{name} > 0")
 
     # The dotted form the feature was first sketched with cannot work: a row's
     # `metrics` is a flat fold of every values dict, and the query language

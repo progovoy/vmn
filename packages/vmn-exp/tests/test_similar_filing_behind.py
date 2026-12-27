@@ -13,8 +13,14 @@ import time
 import pytest
 from journal_index_helpers import APP
 from similar_fixtures import similar_runs
-from test_index_derive_similar_filing import (_held_filer, _older_meta_only, _Refresher,
-                                              _saved, _served, _traced)
+from test_index_derive_similar_filing import (
+    _held_filer,
+    _older_meta_only,
+    _Refresher,
+    _saved,
+    _served,
+    _traced,
+)
 from test_index_upgrade_derived import _as_older_derived, _record
 from vmn_exp.core import similar_corpus, similar_fts
 from vmn_exp.core.index_point import shared_store

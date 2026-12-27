@@ -2,9 +2,8 @@
 run that needs git fails with a pointer to the full package."""
 import os
 import subprocess
-import sys
 
-from exp_helpers import _SRC_PATH, _PY
+from exp_helpers import _PY, _SRC_PATH
 
 _BLOCK_GITMODE = """
 import sys

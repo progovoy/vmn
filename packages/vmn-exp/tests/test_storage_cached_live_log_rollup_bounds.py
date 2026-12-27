@@ -5,11 +5,11 @@ is small (``LIVE_ROLLUP_MAX_BYTES``) — past that the server's incremental
 reads keep repeat views cheap."""
 import pytest
 from s3_helpers import cached_host, meta, mocked_bucket, s3_storage
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.core.writer import own_stream
 from vmn_exp.storage import buffered, cached_logs
 from vmn_exp.storage.buffered import BufferedRemoteStorage
 from vmn_exp.storage.ship_state import finalizing
-from vmn_exp.core.real_io import RealClock
 from writer_args import process_writer
 
 APP = "app"

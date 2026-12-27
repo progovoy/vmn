@@ -11,10 +11,8 @@ import signal
 import pytest
 from exp_helpers import _PY, _bootstrap, _exp, _storage, extract_dev_verstr
 from rerun_helpers import original_run, rerun
-
-from vmn_exp.core.status import load_run_state
-
 from test_fix_exp_run_signals import _finish, _start_supervisor, _wait_for_live_run
+from vmn_exp.core.status import load_run_state
 
 _RAISE = "print('epoch 1', flush=True)\nraise ValueError('bad lr')\n"
 

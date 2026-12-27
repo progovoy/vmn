@@ -8,13 +8,12 @@ import pytest
 import yaml
 from deferred_ship_fakes import FakeBucket
 from s3_helpers import entry, meta
-
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.core.status import RUN_STATE_FILE, load_run_state
 from vmn_exp.storage import buffered
 from vmn_exp.storage.buffered import BufferedRemoteStorage
 from vmn_exp.storage.cached import local_side
 from vmn_exp.storage.local import LocalSnapshotStorage
-from vmn_exp.core.real_io import RealClock
 
 APP, V, W = "app", "v", "w"
 RUNNING = {"state": "running", "attempt": "a1"}

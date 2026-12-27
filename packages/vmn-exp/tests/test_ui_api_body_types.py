@@ -13,14 +13,13 @@ import time
 import pytest
 
 pytest.importorskip("fastapi")
-from fastapi.testclient import TestClient  # noqa: E402
-from test_docs_ui_endpoints import _walk  # noqa: E402
-
-from vmn_exp.storage.areas import local_store_root  # noqa: E402
-from vmn_exp.storage.open import open_storage  # noqa: E402
-from vmn_exp.ui.job_argv import ACTIONS  # noqa: E402
-from vmn_exp.ui.jobs_store import STORE_ACTIONS  # noqa: E402
+from fastapi.testclient import TestClient
+from test_docs_ui_endpoints import _walk
 from vmn_exp.core.real_io import RealClock, RealRandom, real_io
+from vmn_exp.storage.areas import local_store_root
+from vmn_exp.storage.open import open_storage
+from vmn_exp.ui.job_argv import ACTIONS
+from vmn_exp.ui.jobs_store import STORE_ACTIONS
 
 TOKEN = "t"
 ISSUER = "https://idp.example"

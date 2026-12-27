@@ -4,7 +4,6 @@ Help only: parsing stays on the flat parser, and ``vmn-exp exp --help`` keeps
 every flag.
 """
 import pytest
-
 from vmn_exp.cli.exp_parser.actions import EXPERIMENT_ACTIONS
 from vmn_exp.cli.exp_parser.help import help_action
 from vmn_exp.cli.main import vmn_exp_run

@@ -1,12 +1,11 @@
 """`vmn-exp run -- python train.py` with ``start_run()`` in train.py is one
 run (plan 38 A5): the script records into the supervisor's run, in a stream
 of its own, and the supervisor records how the process ended. Real git."""
-from datetime import datetime, timezone
 import os
+from datetime import datetime, timezone
 
 import pytest
 from exp_helpers import _PY, _SRC_PATH, _bootstrap, _exec_script, _exp, _storage
-
 from vmn_exp.core.metric_compact import record_compacted
 from vmn_exp.core.rerun import RUNNER_CLI
 from vmn_exp.core.status import derive_status, load_run_state

@@ -6,11 +6,10 @@ from dataclasses import asdict
 
 import pytest
 from bench_timing import fastest
-
+from vmn_exp.core.real_io import RealRandom
 from vmn_exp.ui.auth.principal import VIEWER
 from vmn_exp.ui.auth.tokens import TokenService
 from vmn_exp.ui.control_plane import ControlPlaneStore, SQLiteControlPlane
-from vmn_exp.core.real_io import RealRandom
 
 
 class _DictStore(ControlPlaneStore):

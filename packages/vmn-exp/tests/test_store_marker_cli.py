@@ -3,11 +3,10 @@ the repo-local root."""
 import os
 
 import pytest
-
 from exp_helpers import _bootstrap, _exp, _snapshot
+from vmn_exp.core.real_io import real_io
 from vmn_exp.storage import store_marker
 from vmn_exp.storage.areas import local_store_root
-from vmn_exp.core.real_io import real_io
 
 
 @pytest.fixture(autouse=True)
@@ -48,7 +47,6 @@ def test_exp_create_marks_repo_local_root(app_layout):
 def test_ui_store_workspace_on_missing_store(tmp_path):
     pytest.importorskip("fastapi")
     from fastapi.testclient import TestClient
-
     from vmn_exp.ui.server import create_app
     from vmn_exp.ui.workspaces import WorkspaceManager
 

@@ -1,10 +1,9 @@
 """Org middleware: the principal's org bound per request in multi tenancy."""
 from fastapi import FastAPI, Request
 from fastapi.testclient import TestClient
-
+from vmn_exp.core.real_io import real_io
 from vmn_exp.ui.auth.principal import Principal
 from vmn_exp.ui.tenancy import install_org_middleware
-from vmn_exp.core.real_io import real_io
 
 
 def _app(principal, tenancy):

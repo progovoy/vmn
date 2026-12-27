@@ -3,7 +3,6 @@
 (``/auth/device/start``, ``/auth/device/token``, for ``vmn-exp login``)."""
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse, RedirectResponse
-
 from vmn_exp.ui.auth.device import DeviceFlow, DeviceFlowError
 from vmn_exp.ui.auth.oidc import SESSION_COOKIE, OIDCError
 

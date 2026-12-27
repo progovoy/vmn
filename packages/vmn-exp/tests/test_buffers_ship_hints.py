@@ -1,19 +1,18 @@
 """Plan 40 C6: a kept log buffer, and an SDK run whose final upload from a
 log buffer failed, point at ``vmn-exp buffers ship``."""
-import os
 import logging
+import os
 
 import pytest
 from buffer_recover_fakes import APP, V, kept_buffer
 from deferred_ship_fakes import FakeBucket
 from s3_helpers import meta
-
+from vmn_exp.core.real_io import RealClock, RealHost, RealRandom
 from vmn_exp.sdk.run import Run, _real_process_hooks
 from vmn_exp.storage import buffered
 from vmn_exp.storage.buffered import BufferedRemoteStorage
 from vmn_exp.storage.cached import CachedSnapshotStorage
 from vmn_exp.storage.local import LocalSnapshotStorage
-from vmn_exp.core.real_io import RealClock, RealHost, RealRandom
 
 HINT = "ship it later with: vmn-exp buffers ship"
 

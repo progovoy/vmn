@@ -2,12 +2,15 @@
 ran, not once per run: a bulk archive of a batch is one refresh, not one full
 re-listing of the app per run (which made a 500-run batch quadratic)."""
 import pytest
-
 from fakes.clock import FakeClock
 from fakes.env import FakeEnv
 from fakes.host import FakeHost
 from vmn_exp.ui.bulk_actions import BulkSpec
-from vmn_exp.ui.jobs_store import StoreActionError, build_store_action, run_refreshing_once
+from vmn_exp.ui.jobs_store import (
+    StoreActionError,
+    build_store_action,
+    run_refreshing_once,
+)
 
 APP = "my_app"
 RUNS = [f"0.0.1-dev.run.{i:04d}" for i in range(3)]

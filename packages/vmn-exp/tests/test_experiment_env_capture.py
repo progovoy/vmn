@@ -4,7 +4,6 @@ No git, no docker, no storage.  All tests are pure unit/integration tests that
 run without Docker (pytest-xdist compatible).
 """
 import ast
-import importlib
 import json
 import os
 import sys
@@ -15,7 +14,6 @@ import types
 
 import pytest
 from bench_timing import fastest
-
 
 # ---------------------------------------------------------------------------
 # Basic capture shape

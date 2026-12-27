@@ -19,10 +19,10 @@ import hashlib
 import os
 
 import yaml
-
 from vmn_exp import _base
 from vmn_exp.storage import host_dirs
 from vmn_exp.storage.files import atomic_write, safe_verstr
+
 
 def remote_id(target):
     """A short stable name for *target*'s data (its ``cache_identity()``,

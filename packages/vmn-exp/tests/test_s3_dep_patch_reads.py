@@ -2,9 +2,8 @@
 ``version_stamp.store.s3_reads.read_record``: only a missing deps prefix or
 patch object means "no dep patches"; a failed dep read raises."""
 import pytest
-from s3_helpers import mocked_bucket, s3_storage
-
 from botocore.exceptions import ClientError, EndpointConnectionError
+from s3_helpers import mocked_bucket, s3_storage
 
 APP = "my_app"
 

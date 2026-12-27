@@ -4,7 +4,6 @@ import os
 from urllib.error import URLError
 
 import pytest
-
 from version_stamp.core.logging import init_stamp_logger
 from vmn_exp.ui import cache_cli
 

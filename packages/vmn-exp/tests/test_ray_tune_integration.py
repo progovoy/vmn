@@ -9,10 +9,10 @@ where ray is not installed.
 """
 import os
 from datetime import datetime, timezone
+
 import pytest
 import yaml
 from vmn_exp.core.real_io import RealClock
-
 
 # ---------------------------------------------------------------------------
 # Shared container-mode fixture
@@ -63,9 +63,8 @@ def test_outer_and_inner_run_linkage(container):
     - inner run's metadata.parent == outer run's verstr
     - a second trial also links to the same outer run
     """
-    from vmn_exp.snapshot import open_storage
-
     from vmn_exp.integrations.ray_tune import TuneRecorder
+    from vmn_exp.snapshot import open_storage
 
     recorder = TuneRecorder(app_name=APP_NAME, experiment_name="my sweep")
     try:
@@ -109,7 +108,6 @@ def test_result_series_logs_metrics_with_step(container):
 
     Ray bookkeeping keys (time_this_iter_s, done, etc.) are dropped.
     """
-    from vmn_exp.snapshot import open_storage
 
     from vmn_exp.integrations.ray_tune import TuneRecorder
 
@@ -210,7 +208,6 @@ def test_trial_error_marks_run_failed(container):
         derive_status,
         load_run_state,
     )
-
     from vmn_exp.integrations.ray_tune import TuneRecorder
 
     recorder = TuneRecorder(app_name=APP_NAME)
@@ -270,9 +267,8 @@ def test_real_ray_tune_run_with_vmn_callback(tmp_path, monkeypatch):
     monkeypatch.setenv("VMN_SNAPSHOT_METADATA", str(image / "vmn_metadata.yml"))
     monkeypatch.setenv("VMN_EXPERIMENT_DIR", str(store))
 
-    from vmn_exp.snapshot import open_storage
-
     from vmn_exp.integrations.ray_tune import TuneRecorder, make_callback
+    from vmn_exp.snapshot import open_storage
 
     recorder = TuneRecorder(app_name=APP_NAME, experiment_name="ray-test sweep")
     callback = make_callback(recorder)

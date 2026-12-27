@@ -6,7 +6,6 @@ import logging
 import sqlite3
 
 import pytest
-
 from fakes.clock import FakeClock
 from similar_seed import seed, verstr
 from vmn_exp.core import index as index_module

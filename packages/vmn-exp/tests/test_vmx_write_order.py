@@ -4,6 +4,7 @@ the steps went back). An old footer, without the marker, kept the step ends
 and ``t`` at the min/max step: its keys read right from their columns."""
 import glob
 import json
+import time
 import zlib
 
 from vmn_exp.core.fold import fold_metrics, new_fold
@@ -17,7 +18,6 @@ from vmn_exp.core.metric_stream import MetricWriter
 from vmn_exp.core.metric_time import us_to_iso
 from vmn_exp.core.vmx_write_order import indexed_entries
 from vmn_exp.snapshot import LocalSnapshotStorage
-import time
 
 APP = "app"
 V = "0.0.1-dev.abc.r1"

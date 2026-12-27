@@ -13,7 +13,6 @@ from vmn_exp.ui.job_views import JobViews
 from vmn_exp.ui.leaderboard_cache import LeaderboardCache
 from vmn_exp.ui.readers.experiment_detail import status_detail
 
-
 JOBS, INNERS, LIVE = 20, 5000, 4000
 SCHEMA = {"loss": {"goal": "min", "primary": True}, "acc": {"goal": "max"}}
 WARM_SEC = 0.005  # a warm answer, and the 304 path

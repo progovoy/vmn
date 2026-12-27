@@ -7,9 +7,8 @@ import shutil
 
 import pytest
 import yaml
-
-from vmn_exp.storage.areas import local_store_root
 from exp_helpers import _bootstrap, _experiment, _snapshot, extract_dev_verstr
+from vmn_exp.storage.areas import local_store_root
 
 
 @pytest.fixture(autouse=True)

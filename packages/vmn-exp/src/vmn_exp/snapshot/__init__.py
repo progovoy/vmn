@@ -3,33 +3,34 @@
 and ``vmn goto -v <dev-version>``."""
 # The dev-version helpers live in version_stamp.devversion; the names below
 # stay importable from here for experiment code.
-from vmn_exp.core.resolve_ref import _resolve_verstr  # noqa: F401
-from vmn_exp.core.storage_resolve import store_uri
-from vmn_exp.core.writer import STORAGE_ENV, merge_conf_into_params
-from vmn_exp.storage.areas import SNAPSHOTS, local_store_root
-from vmn_exp.storage.local import LocalSnapshotStorage  # noqa: F401
-from vmn_exp.storage.open import open_storage  # noqa: F401
 from version_stamp.api import (  # noqa: F401
     VMN_LOGGER,
     # dev-version capture
     _compute_diff_hash,
     _compute_verstr,
-    _format_dev_verstr,
-    _unique_snapshot_verstr,
-    gather_create_data,
     # dev-version materialize
     _diff_real_tree,
     _diff_with_external_tool,
+    _format_dev_verstr,
     _materialize_workdir,
     _strip_git_dirs,
-    get_git_difftool,
-    render_tree_diff,
+    _unique_snapshot_verstr,
     # dev-version untracked
     _untracked_caps,
+    gather_create_data,
+    get_git_difftool,
+    open_snapshot_stores,
+    render_tree_diff,
+    restore_record,
 )
-from version_stamp.api import build_record_metadata as _build_snapshot_metadata
-from version_stamp.api import open_snapshot_stores, restore_record
+from version_stamp.api import build_record_metadata as _build_snapshot_metadata  # noqa: F401
 from version_stamp.api import patch_summary as _patch_summary  # noqa: F401
+from vmn_exp.core.resolve_ref import _resolve_verstr  # noqa: F401
+from vmn_exp.core.storage_resolve import store_uri
+from vmn_exp.core.writer import STORAGE_ENV, merge_conf_into_params
+from vmn_exp.storage.areas import SNAPSHOTS, local_store_root
+from vmn_exp.storage.local import LocalSnapshotStorage  # noqa: F401
+from vmn_exp.storage.open import open_storage
 
 # The command that brings back the work a dev-version restore saved.
 GOTO_HINT = "vmn goto -v {verstr} {app}"

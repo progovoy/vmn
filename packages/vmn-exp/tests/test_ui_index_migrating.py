@@ -11,17 +11,16 @@ import time
 import pytest
 
 pytest.importorskip("fastapi")
-from fastapi.testclient import TestClient  # noqa: E402
-
-from vmn_exp.core import index_derive, index_store_schema, sqlite_files  # noqa: E402
-from vmn_exp.core.index import ExperimentIndex  # noqa: E402
-from vmn_exp.core.index_store import SqliteStore  # noqa: E402
-from vmn_exp.storage.areas import RUNS  # noqa: E402
-from vmn_exp.storage.open import open_storage  # noqa: E402
-from vmn_exp.ui import index as ui_index  # noqa: E402
-from vmn_exp.ui.cache_health import SqliteHealth  # noqa: E402
-from vmn_exp.ui.cache_resync import WorkspaceCache  # noqa: E402
+from fastapi.testclient import TestClient
+from vmn_exp.core import index_derive, index_store_schema, sqlite_files
+from vmn_exp.core.index import ExperimentIndex
+from vmn_exp.core.index_store import SqliteStore
 from vmn_exp.core.real_io import RealClock, real_io
+from vmn_exp.storage.areas import RUNS
+from vmn_exp.storage.open import open_storage
+from vmn_exp.ui import index as ui_index
+from vmn_exp.ui.cache_health import SqliteHealth
+from vmn_exp.ui.cache_resync import WorkspaceCache
 
 APP = "my_app"
 API = "/api/v1/workspaces/ws"

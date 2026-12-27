@@ -2,17 +2,16 @@
 from its streams and ``.vmx`` files — old ones (no restart points written)
 included: they are read point by point, or from their columns."""
 import json
+import time
 import zlib
 
 from test_vmx_write_order import APP, V, _compacted_run
-
 from vmn_exp.core import metric_block, metric_stream
 from vmn_exp.core.index import ExperimentIndex
 from vmn_exp.core.metric_columns import key_summary
 from vmn_exp.core.metric_index_reader import MetricIndexReader
 from vmn_exp.core.metric_stream import MetricWriter
 from vmn_exp.snapshot import LocalSnapshotStorage
-import time
 
 T0 = 1_700_000_000_000_001
 RESTARTED = {"best": {"from": 120, "to": 5}}

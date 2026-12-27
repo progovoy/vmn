@@ -9,11 +9,10 @@ import pytest
 
 pytest.importorskip("fastapi")
 from fastapi.testclient import TestClient
-
-from vmn_exp.snapshot import LocalSnapshotStorage
-from vmn_exp.ui import responses
-from vmn_exp.storage.areas import local_store_root
 from vmn_exp.core.real_io import real_io
+from vmn_exp.snapshot import LocalSnapshotStorage
+from vmn_exp.storage.areas import local_store_root
+from vmn_exp.ui import responses
 
 APP = "app"
 

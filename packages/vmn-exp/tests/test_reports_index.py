@@ -1,16 +1,14 @@
 """Plan 13 §8.2: the per-workspace report index and comment counts."""
 import pytest
-
 from vmn_exp.core.index_store import SqliteStore
 from vmn_exp.core.query import filter_rows
+from vmn_exp.core.real_io import RealRandom, real_io
 from vmn_exp.reports import comments
 from vmn_exp.reports import store as rstore
 from vmn_exp.reports.index import ReportIndex
 from vmn_exp.reports.panels import panel_refs
 from vmn_exp.storage.journal import journaled
 from vmn_exp.storage.local import LocalSnapshotStorage
-from vmn_exp.core.real_io import RealRandom
-from vmn_exp.core.real_io import real_io
 
 PINNED = """# A
 ```vmn-panel

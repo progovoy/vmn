@@ -5,10 +5,9 @@ import tempfile
 
 import pytest
 from s3_helpers import entry, meta, mocked_bucket, s3_storage
-
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.storage import buffered
 from vmn_exp.storage.buffered import BufferedRemoteStorage
-from vmn_exp.core.real_io import RealClock
 
 APP, V, W = "app", "v", "w"
 

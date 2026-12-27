@@ -7,14 +7,13 @@ import pytest
 import yaml
 
 pytest.importorskip("fastapi")
-from fakes.clock import FakeClock  # noqa: E402
-from fastapi.testclient import TestClient  # noqa: E402
-from unit_deps import fake_deps  # noqa: E402
-
-from vmn_exp.storage.areas import RUNS  # noqa: E402
-from vmn_exp.storage.open import open_storage  # noqa: E402
-from vmn_exp.ui.status_summary import status_summary  # noqa: E402
+from fakes.clock import FakeClock
+from fastapi.testclient import TestClient
+from unit_deps import fake_deps
 from vmn_exp.core.real_io import RealClock
+from vmn_exp.storage.areas import RUNS
+from vmn_exp.storage.open import open_storage
+from vmn_exp.ui.status_summary import status_summary
 
 APP = "my_app"
 BASE = f"/api/v1/workspaces/ws/apps/{APP}"

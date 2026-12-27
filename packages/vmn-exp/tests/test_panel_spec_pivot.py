@@ -2,7 +2,6 @@
 fields, a cell of ``count`` (default), ``share`` (needs ``match``, a query)
 or ``agg`` (needs ``metric``; ``agg`` one of the group aggregates)."""
 import pytest
-
 from vmn_exp.core.panel_spec import validate_panel
 
 LIVE = {"query": 'tags.kind = "trial"'}

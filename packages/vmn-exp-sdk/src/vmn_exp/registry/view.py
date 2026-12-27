@@ -38,14 +38,13 @@ from vmn_exp.registry.store import (
     get_version,
     header_kind,
     list_models,
-    load_header,
     list_versions,
+    load_header,
     model_kind,
     registry_listing,
     run_of,
 )
 from vmn_exp.storage.s3_base import parallel_map
-
 
 _VERSION_ROW_FIELDS = ("run_ref", "artifact_path", "uri", "digest", "size", "files")
 

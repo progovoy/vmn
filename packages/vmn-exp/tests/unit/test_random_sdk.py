@@ -6,7 +6,6 @@ import inspect
 import re
 
 import pytest
-
 from fakes.host import FakeHost
 from fakes.random import FakeRandom
 from vmn_exp.core import run_finish

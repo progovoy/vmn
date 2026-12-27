@@ -2,6 +2,7 @@
 (``idx``/``name``), its ``params`` and ``metrics`` from the index row. Run
 detail no longer serves them (plan 23 S3: a job's runs are its Runs tab)."""
 from datetime import datetime, timezone
+
 from vmn_exp.core.tree import fleet_summary
 
 

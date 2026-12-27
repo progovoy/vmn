@@ -6,12 +6,11 @@ import os
 import time
 
 import pytest
-
 from vmn_exp.core.index import ExperimentIndex
-from vmn_exp.snapshot import LocalSnapshotStorage
-from vmn_exp.ui.refresher import InlineRefresher, Refresher
-from vmn_exp.storage.areas import local_store_root
 from vmn_exp.core.real_io import real_io
+from vmn_exp.snapshot import LocalSnapshotStorage
+from vmn_exp.storage.areas import local_store_root
+from vmn_exp.ui.refresher import InlineRefresher, Refresher
 
 APP = "app"
 
@@ -57,7 +56,6 @@ def test_an_inline_refreshed_index_stays_in_process(tmp_path):
 def test_the_server_lists_through_the_helper(tmp_path):
     pytest.importorskip("fastapi")
     from fastapi.testclient import TestClient
-
     from vmn_exp.ui.server import create_app
     from vmn_exp.ui.workspaces import WorkspaceManager
 

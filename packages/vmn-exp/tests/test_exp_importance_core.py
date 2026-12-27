@@ -4,7 +4,6 @@ import time
 
 import pytest
 from bench_timing import fastest
-
 from vmn_exp.core.importance import MAX_ROWS, param_importance, require_metric
 
 

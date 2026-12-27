@@ -9,7 +9,6 @@ import datetime
 import pytest
 import yaml
 from exp_helpers import _bootstrap, _exp, _storage
-
 from vmn_exp.core.log import latest_metrics, metric_series
 from vmn_exp.core.status import RUN_STATE_FILE, load_run_state
 from vmn_exp.sdk import start_run

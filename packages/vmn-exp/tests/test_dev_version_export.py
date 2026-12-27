@@ -5,11 +5,10 @@ import subprocess
 
 import pytest
 import yaml
-
-from vmn_exp.snapshot import LocalSnapshotStorage
+from exp_helpers import _PY, _SRC_PATH, _bootstrap, _experiment, extract_dev_verstr
 from version_stamp.core import logging as vmn_logging
 from version_stamp.core.git_cmd import clone_at_commit
-from exp_helpers import _PY, _SRC_PATH, _bootstrap, _experiment, extract_dev_verstr
+from vmn_exp.snapshot import LocalSnapshotStorage
 from vmn_exp.storage.areas import local_store_root
 
 UNREACHABLE_REMOTE = "https://127.0.0.1:9/no/such/repo.git"

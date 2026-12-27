@@ -5,13 +5,12 @@ import os
 
 import boto3
 import pytest
-
 from s3_helpers import BUCKET, mocked_bucket
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.storage import store_marker
 from vmn_exp.storage.open import open_storage
 from vmn_exp.storage.store_marker import StoreLayoutError
 from vmn_exp.storage.uri import s3_uri
-from vmn_exp.core.real_io import RealClock
 
 
 @pytest.fixture(autouse=True)

@@ -19,7 +19,12 @@ import json
 import sqlite3
 
 from vmn_exp.core import similar_fts
-from vmn_exp.core.index_lean_store import apply_numbers, leans_of, renumbered, write_lean
+from vmn_exp.core.index_lean_store import (
+    apply_numbers,
+    leans_of,
+    renumbered,
+    write_lean,
+)
 from vmn_exp.core.index_store_kv import write_puts
 from vmn_exp.core.index_store_reads import RECORD_PARTS_SQL, record_seqs
 from vmn_exp.core.index_store_schema import DERIVE_SCOPE, SCHEMA_VERSION

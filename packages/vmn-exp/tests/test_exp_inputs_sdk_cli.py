@@ -6,11 +6,7 @@ Tests cover:
 - SDK NoOpRun.log_input: does nothing.
 - CLI add/create/run accept --input (needs app_layout).
 """
-import os
 import sys
-
-import pytest
-
 
 # ---------------------------------------------------------------------------
 # parse_input_arg — pure function, no Docker needed

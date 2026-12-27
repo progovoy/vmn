@@ -22,7 +22,11 @@ from version_stamp.core.logging import (
     init_stamp_logger,
     measure_runtime_decorator,
 )
-from version_stamp.core.utils import borrow_credentials, one_line_reason, resolve_root_path
+from version_stamp.core.utils import (
+    borrow_credentials,
+    one_line_reason,
+    resolve_root_path,
+)
 from version_stamp.core.version_math import (
     deserialize_vmn_tag_name,
     gen_unique_id,

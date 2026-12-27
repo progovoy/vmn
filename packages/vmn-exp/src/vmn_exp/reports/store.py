@@ -15,7 +15,13 @@ from dataclasses import dataclass
 from vmn_exp.core.record_format import stamped
 from vmn_exp.registry.fold import now_iso
 from vmn_exp.registry.log import actor_identity
-from vmn_exp.reports.log import HEADER, fold_header, read_header_entries, reports_area, set_title
+from vmn_exp.reports.log import (
+    HEADER,
+    fold_header,
+    read_header_entries,
+    reports_area,
+    set_title,
+)
 
 BODY_FILE = "report.md"
 _SETTLE_SEC = 5

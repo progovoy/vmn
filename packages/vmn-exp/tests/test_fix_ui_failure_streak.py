@@ -4,7 +4,6 @@ the failure count and last error, and once when it recovers."""
 import logging
 
 import pytest
-
 from vmn_exp.ui.failure_streak import LOG_EVERY_SEC, FailureStreak
 
 LOGGER = logging.getLogger("test.failure_streak")

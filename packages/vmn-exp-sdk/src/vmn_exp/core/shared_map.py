@@ -36,7 +36,7 @@ class SharedMap(Mapping):
     """*base* (never changed afterwards: share it, don't mutate it) with
     *overlay*'s entries set and *removed*'s keys taken out."""
 
-    __slots__ = ("_base", "_levels", "_len")
+    __slots__ = ("_base", "_len", "_levels")
 
     def __init__(self, base=None, overlay=None, removed=()):
         base = {} if base is None else base

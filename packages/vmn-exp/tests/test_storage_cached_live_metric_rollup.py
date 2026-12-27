@@ -15,9 +15,9 @@ from vmn_exp.core.metric_block import encode_block
 from vmn_exp.core.metric_columns import Columns
 from vmn_exp.core.metric_compact import compact_writer, writer_columns
 from vmn_exp.core.metric_files import is_indexed_file
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.storage import cached_metrics, metric_rollup, ship_state
 from vmn_exp.storage.ship_state import finalizing
-from vmn_exp.core.real_io import RealClock
 
 APP, V, W = "app", "1.0.0-dev.abc.0001", "w"
 T0 = 1_767_225_600_000_001

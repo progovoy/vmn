@@ -8,9 +8,9 @@ import weakref
 
 from test_ui_events import _next, _row, _running, _snap
 from vmn_exp.core.index_snapshot import IndexSnapshot
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.ui.live_events import live_change, snapshot_change
 from vmn_exp.ui.search_index import SearchIndexes
-from vmn_exp.core.real_io import RealClock
 
 
 def _counting_lookups(monkeypatch):

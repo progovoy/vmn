@@ -3,7 +3,6 @@
 import pytest
 from object_store_fakes import FakeContainerClient, FakeGCSClient
 from s3_helpers import meta, mocked_bucket, s3_storage
-
 from vmn_exp.core.metric_block import decode_blocks, encode_block
 from vmn_exp.core.metric_columns import Columns
 from vmn_exp.core.metric_files import indexed_name, stream_name

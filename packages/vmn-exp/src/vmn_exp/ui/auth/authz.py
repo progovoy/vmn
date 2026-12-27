@@ -10,9 +10,15 @@ authentication configured (``app.state.auth_enabled`` false) everything is
 allowed, as before.
 """
 from fastapi import Depends, HTTPException, Request
-
 from vmn_exp.ui.auth.oidc import roles_for_groups
-from vmn_exp.ui.auth.principal import ADMIN, ALL_WORKSPACES, EDITOR, ROLES, VIEWER, stronger
+from vmn_exp.ui.auth.principal import (
+    ADMIN,
+    ALL_WORKSPACES,
+    EDITOR,
+    ROLES,
+    VIEWER,
+    stronger,
+)
 from vmn_exp.ui.diag.requests import note_worker_start
 
 # Job actions that need more than ``editor``.

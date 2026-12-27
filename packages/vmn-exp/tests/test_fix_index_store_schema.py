@@ -6,8 +6,6 @@ must NOT trigger a reset.
 """
 import sqlite3
 
-import pytest
-
 from vmn_exp.core.index_store import IndexStore
 
 APP = "myapp"

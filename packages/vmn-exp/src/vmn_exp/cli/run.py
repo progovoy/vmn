@@ -12,6 +12,7 @@ import subprocess
 import tempfile
 import threading
 
+from version_stamp.api import VMN_LOGGER, measure_runtime_decorator, now_iso
 from vmn_exp.cli import fork
 from vmn_exp.cli.intent_arg import append_intent, read_intent
 from vmn_exp.cli.output_tee import OutputTee, output_artifact, popen_kwargs
@@ -50,7 +51,6 @@ from vmn_exp.core.writer import (
     own_stream,
     sync_to_remote,
 )
-from version_stamp.api import VMN_LOGGER, measure_runtime_decorator, now_iso
 
 _METRICS_TAIL_INTERVAL = 0.5  # seconds between supervision ticks while the child lives
 

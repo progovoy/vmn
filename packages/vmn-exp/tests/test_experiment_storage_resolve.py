@@ -56,8 +56,8 @@ def _make_repo(tmp_path):
 
 
 def _local_storage(path):
-    from vmn_exp.storage.local import LocalSnapshotStorage
     from vmn_exp.storage.areas import local_store_root
+    from vmn_exp.storage.local import LocalSnapshotStorage
     return LocalSnapshotStorage(local_store_root(path), area="runs")
 
 
@@ -92,8 +92,10 @@ def test_in_repo_default_sdk_model_visible_to_vmn_model_list(tmp_path, monkeypat
 
     # Call the CLI handler with *no* --dir and no env override.
     # _get_storage must auto-detect the repo root.
+    import contextlib
+    import io
+
     from vmn_exp.cli.model_cmd import model_run_without_repo
-    import io, contextlib
 
     args = SimpleNamespace(
         action="list",

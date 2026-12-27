@@ -1,7 +1,13 @@
 """``vmn-exp run`` (at child exit) and the MLflow importer (at the end of a
 run) leave their metrics compacted as ``metrics/<w>.vmx`` (plan 12 §6)."""
-from exp_helpers import _PY, _bootstrap, _exec_script, _experiment, _storage, extract_dev_verstr
-
+from exp_helpers import (
+    _PY,
+    _bootstrap,
+    _exec_script,
+    _experiment,
+    _storage,
+    extract_dev_verstr,
+)
 from vmn_exp.core.metric_files import is_indexed_file
 from vmn_exp.snapshot import LocalSnapshotStorage
 
@@ -29,7 +35,6 @@ def test_exp_run_compacts_the_metrics_at_child_exit(app_layout, capfd):
 
 def test_mlflow_import_compacts_each_run(tmp_path):
     from mlflow_fixtures import MlflowFixtureBuilder
-
     from vmn_exp.importers.import_records import import_run, run_verstr
     from vmn_exp.importers.mlflow_filestore import iter_runs
 

@@ -7,7 +7,7 @@ from urllib.parse import parse_qsl, urlsplit, urlunsplit
 from vmn_exp.ui.diag.registry import REDACTED
 
 # libpq key=value DSNs: ``host=db password=...``.
-_KV_SECRET = re.compile(r"\b(password|sslpassword|passfile|secret|token)\s*=\s*\S+", re.I)
+_KV_SECRET = re.compile(r"\b(password|sslpassword|passfile|secret|token)\s*=\s*\S+", re.IGNORECASE)
 _KEEP_QUERY = {"endpoint_url"}
 
 

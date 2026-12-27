@@ -11,7 +11,6 @@ import os
 import time
 
 import pytest
-
 from vmn_exp.snapshot import LocalSnapshotStorage
 from vmn_exp.storage import listing, listing_workers
 

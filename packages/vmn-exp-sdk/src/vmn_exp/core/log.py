@@ -17,10 +17,6 @@ import os
 
 from vmn_exp._base import VMN_LOGGER
 from vmn_exp.core.field_sort import field_sort, sort_by_field
-from vmn_exp.core.metric_schema import metric_goal
-from vmn_exp.core.series_reader import SeriesReader
-from vmn_exp.core.values import is_finite_number
-from vmn_exp.storage.files import list_record_artifacts
 from vmn_exp.core.fold import (  # noqa: F401  (re-exported)
     _foldable_param,
     entry_params,
@@ -31,6 +27,10 @@ from vmn_exp.core.fold import (  # noqa: F401  (re-exported)
     fold_tags,
     fold_values,
 )
+from vmn_exp.core.metric_schema import metric_goal
+from vmn_exp.core.series_reader import SeriesReader
+from vmn_exp.core.values import is_finite_number
+from vmn_exp.storage.files import list_record_artifacts
 
 # ---------------------------------------------------------------------------
 # Params

@@ -6,7 +6,6 @@ import sqlite3
 import threading
 
 import pytest
-
 import vmn_exp.core.index as index_module
 from journal_index_helpers import APP, FINISHED, storage
 from vmn_exp.core.index import ExperimentIndex

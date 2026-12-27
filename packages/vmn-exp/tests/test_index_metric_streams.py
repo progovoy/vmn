@@ -1,5 +1,6 @@
 """The index folds metric streams from block headers (plan 12 §5.3)."""
 import random
+import time
 
 from vmn_exp.core.index import ExperimentIndex
 from vmn_exp.core.index_store_schema import SCHEMA_VERSION
@@ -7,7 +8,6 @@ from vmn_exp.core.log import experiment_row
 from vmn_exp.core.metric_stream import MetricWriter
 from vmn_exp.core.metric_time import us_to_iso
 from vmn_exp.snapshot import LocalSnapshotStorage
-import time
 from writer_args import process_writer
 
 APP = "app"

@@ -15,10 +15,9 @@ import tempfile
 import time
 
 import pytest
+from exp_helpers import _PY, _SRC_PATH, _bootstrap, _storage, cli_module
 from filelock import FileLock, Timeout
-
 from vmn_exp.core.status import load_run_state
-from exp_helpers import cli_module, _SRC_PATH, _PY, _bootstrap, _storage
 
 # A held lock blocks for as long as we hold it, so "still running after this
 # window" is a deterministic observation, not a race.

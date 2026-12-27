@@ -2,7 +2,6 @@
 import os
 
 import pytest
-
 from fakes.clock import FakeClock
 from fakes.env import FakeEnv
 from vmn_exp.cli.pushing.push_ledger import PushLedger

@@ -39,7 +39,7 @@ def _packed(value, field):
 
 
 class PackedSummary:
-    __slots__ = ("names", "values", "ints", "odd")
+    __slots__ = ("ints", "names", "odd", "values")
 
     def __init__(self, names, values, ints=0, odd=None):
         self.names, self.values, self.ints, self.odd = names, values, ints, odd

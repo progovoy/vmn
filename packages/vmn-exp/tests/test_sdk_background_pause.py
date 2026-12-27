@@ -11,13 +11,12 @@ import threading
 import time
 
 import pytest
-
-from vmn_exp.snapshot import LocalSnapshotStorage
-from vmn_exp.storage.cached import CachedSnapshotStorage
+from vmn_exp.core.real_io import RealClock, RealHost, RealRandom
 from vmn_exp.sdk import NoOpRun, background_paused, pause_background, resume_background
 from vmn_exp.sdk.background_gate import BackgroundGate
 from vmn_exp.sdk.run import Run, _real_process_hooks
-from vmn_exp.core.real_io import RealClock, RealHost, RealRandom
+from vmn_exp.snapshot import LocalSnapshotStorage
+from vmn_exp.storage.cached import CachedSnapshotStorage
 
 APP = "app"
 VERSTR = "0.0.1-dev.aaaaaaa.ccccccc"

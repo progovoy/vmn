@@ -13,8 +13,8 @@ ETag.
 from fastapi import HTTPException, Request
 from vmn_exp.ui.auth.authz import require
 from vmn_exp.ui.auth.principal import VIEWER
-from vmn_exp.ui.job_split import check_split
 from vmn_exp.ui.indexing import indexed_response
+from vmn_exp.ui.job_split import check_split
 from vmn_exp.ui.memo import LRU
 
 ENCODED_BODIES = 64

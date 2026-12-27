@@ -1,9 +1,8 @@
 """Shared fixtures for the reports/comments route tests."""
 from fastapi.testclient import TestClient
-
+from vmn_exp.core.real_io import real_io
 from vmn_exp.ui.auth import AuthenticatorChain
 from vmn_exp.ui.auth.principal import Principal
-from vmn_exp.core.real_io import real_io
 
 WS = "/api/v1/workspaces/main"
 

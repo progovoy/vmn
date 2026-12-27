@@ -4,7 +4,6 @@ the rows in SQL, and only those rows and their trees are read — printing
 exactly what the full-snapshot path printed."""
 import datetime
 import json
-
 from types import SimpleNamespace
 
 import pytest

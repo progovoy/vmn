@@ -22,9 +22,9 @@ import threading
 from itertools import compress
 from operator import is_not
 
+from vmn_exp.core.status import MIN_STALE_SEC
 from vmn_exp.core.tree import ancestors
 from vmn_exp.ui.leaderboard_delta import changed_slots, left_rows
-from vmn_exp.core.status import MIN_STALE_SEC
 from vmn_exp.ui.leaderboard_live import is_live
 from vmn_exp.ui.memo import LRU
 

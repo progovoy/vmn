@@ -6,11 +6,10 @@ import threading
 from types import SimpleNamespace
 
 from empty_storage import EmptyStorage
-
 from vmn_exp.cli.rerun import rerun_supervision
 from vmn_exp.cli.run import _Supervision, run_supervision
-from vmn_exp.cli.sweep.agent import trial_supervision
 from vmn_exp.cli.supervised_env import ADOPT_PID_ENV, ADOPT_RUN_ID_ENV
+from vmn_exp.cli.sweep.agent import trial_supervision
 from vmn_exp.core.real_io import real_io
 
 VERSTR = "1.0.0-dev.abc.r1"

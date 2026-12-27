@@ -8,15 +8,13 @@ from types import SimpleNamespace
 from unittest.mock import MagicMock
 
 import pytest
-from supervisor_fakes import APP, V, WAIT_SEC, FakeRemote, FakeWait, local_first
-
+from supervisor_fakes import APP, WAIT_SEC, FakeRemote, FakeWait, V, local_first
 from vmn_exp.cli import run as runmod
 from vmn_exp.cli import supervisor
 from vmn_exp.cli.run import _Supervision
 from vmn_exp.cli.supervisor_state import finish_uploads, not_uploaded_warning
-from vmn_exp.core.real_io import real_io
+from vmn_exp.core.real_io import RealClock, real_io
 from vmn_exp.storage.buffered import BufferedRemoteStorage
-from vmn_exp.core.real_io import RealClock
 
 
 @pytest.fixture

@@ -5,7 +5,6 @@ import os
 from types import SimpleNamespace
 
 import pytest
-
 from version_stamp.cli.args import parse_user_commands
 from vmn_exp.core.writer import merge_conf_into_params, merge_env_into_params
 

@@ -27,7 +27,7 @@ from urllib.parse import parse_qsl, quote, unquote
 if __package__ in (None, ""):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from uiload.s3bench_seed import iter_objects  # noqa: E402
+from uiload.s3bench_seed import iter_objects
 
 XMLNS = "http://s3.amazonaws.com/doc/2006-03-01/"
 
@@ -40,7 +40,7 @@ class Store:
     def put(self, key, body, mtime=None):
         if key not in self.objects:
             bisect.insort(self.names, key)
-        self.objects[key] = (body, mtime or time.time(), '"%s"' % hashlib.md5(body).hexdigest())
+        self.objects[key] = (body, mtime or time.time(), f'"{hashlib.md5(body).hexdigest()}"')
 
     def entries(self, prefix, delimiter, after):
         """``(name, object or None)`` under *prefix* past *after*: keys, and
@@ -203,7 +203,7 @@ class Server:
 def load(store, data, root):
     n = 0
     for key, mtime, body in iter_objects(data):
-        store.objects[f"{root}/{key}"] = (body, mtime, '"%s"' % hashlib.md5(body).hexdigest())
+        store.objects[f"{root}/{key}"] = (body, mtime, f'"{hashlib.md5(body).hexdigest()}"')
         n += 1
     store.names = sorted(store.objects)
     return n

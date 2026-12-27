@@ -6,7 +6,12 @@ import os
 import threading
 
 import pytest
-from object_store_fakes import FakeContainerClient, FakeGCSClient, install_fake_azure, install_fake_gcs
+from object_store_fakes import (
+    FakeContainerClient,
+    FakeGCSClient,
+    install_fake_azure,
+    install_fake_gcs,
+)
 
 
 @pytest.fixture
@@ -152,7 +157,7 @@ def test_gcs_store_on_an_injected_client_refuses_in_the_child(forked):
     store = GCSSnapshotStorage("bkt", prefix="p", client=FakeGCSClient())
     forked()
     with pytest.raises(RuntimeError, match="fork"):
-        store._s3
+        _ = store._s3
 
 
 def test_azure_store_builds_a_fresh_container_client_in_the_child(monkeypatch, forked):

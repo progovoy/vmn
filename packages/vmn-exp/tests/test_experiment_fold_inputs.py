@@ -1,5 +1,4 @@
 """Tests for input-entry folding in experiment_fold.py and fold_row provenance fields."""
-import pytest
 
 from vmn_exp.core.fold import (
     apply_entries,

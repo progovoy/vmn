@@ -5,7 +5,6 @@ import inspect
 from urllib.parse import parse_qs, urlsplit
 
 import pytest
-
 from fakes.random import FakeRandom
 from vmn_exp.core.real_io import RealRandom
 from vmn_exp.ui import onboarding_probe, storage_access, tenancy

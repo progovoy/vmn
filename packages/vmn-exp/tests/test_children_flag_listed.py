@@ -9,15 +9,14 @@ from types import SimpleNamespace
 
 import pytest
 from s3_helpers import mocked_bucket, s3_storage
-
 from vmn_exp.cli import prune as prune_mod
 from vmn_exp.core import index as experiment_index
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.core.writer import create_run
 from vmn_exp.storage import children_flag, s3_stats
 from vmn_exp.storage.base import NO_FILE
 from vmn_exp.storage.files import CHILDREN_COMPLETE_FILE
 from vmn_exp.ui.store_upkeep import AppUpkeep
-from vmn_exp.core.real_io import RealClock
 from writer_args import process_suffix, process_writer
 
 APP = "my_app"

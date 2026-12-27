@@ -9,9 +9,8 @@ import pytest
 from fakes.clock import FakeClock
 from job_rollup_reference import annotated, exact_quantile, jobs, rollup, timeline
 from leaderboard_fleet import T0, Fleet
-from vmn_exp.ui.leaderboard_cache import LeaderboardCache
-
 from vmn_exp.ui import job_rollup
+from vmn_exp.ui.leaderboard_cache import LeaderboardCache
 
 SCHEMAS = [{}, {"loss": {"goal": "min", "primary": True}},
            {"acc": {"goal": "max"}, "loss": {"goal": "min"}, "val_*": {"goal": "min"}},

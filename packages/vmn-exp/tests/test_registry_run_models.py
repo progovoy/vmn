@@ -1,11 +1,11 @@
 """Which model versions came from a run: one scan of the registry per registry
 change, shared by every lookup (the lineage route asks per request) and by
 prune's registered_runs."""
+from vmn_exp.core.real_io import real_io
 from vmn_exp.registry import view
 from vmn_exp.registry.log import set_alias, set_version_status
 from vmn_exp.registry.store import ensure_model, register_version
 from vmn_exp.storage.local import LocalSnapshotStorage
-from vmn_exp.core.real_io import real_io
 
 
 def _storage(tmp_path):

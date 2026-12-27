@@ -39,13 +39,13 @@ Design notes
 from __future__ import annotations
 
 import logging
-from typing import Any, Callable, Optional
+from typing import Any, Callable
 
 _LOGGER = logging.getLogger(__name__)
 
 
 def start_study_run(
-    study, app_name: Optional[str] = None, outer: Optional[str] = None,
+    study, app_name: str | None = None, outer: str | None = None,
     export_env: bool = True, **start_run_kwargs,
 ):
     """Open an outer experiment run for an Optuna study, or attach to one.
@@ -67,7 +67,7 @@ def start_study_run(
         A :class:`StudyTracker` with ``wrap(objective)`` and ``finish()``.
     """
     try:
-        import optuna  # noqa: F401 – verify it is available
+        import optuna  # noqa: F401 - verify it is available
     except ImportError as exc:
         raise ImportError("optuna is required: pip install optuna") from exc
 

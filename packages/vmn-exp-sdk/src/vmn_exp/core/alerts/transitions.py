@@ -9,12 +9,16 @@ no sink accepted is not recorded, and the next watch retries it.
 """
 
 import yaml
-
 from vmn_exp._base import VMN_LOGGER, iso_z, now_iso, yaml_safe_load
 from vmn_exp.core.alerts.dispatch import make_alert
 from vmn_exp.core.run_error import state_error_summary
 from vmn_exp.core.status import (
-    FAILED, MIN_STALE_SEC, STUCK, derive_status, last_alive_at, parse_iso,
+    FAILED,
+    MIN_STALE_SEC,
+    STUCK,
+    derive_status,
+    last_alive_at,
+    parse_iso,
 )
 
 ALERTS_FILE = "alerts_sent.yml"

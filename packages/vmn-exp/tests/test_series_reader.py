@@ -7,9 +7,9 @@ logical data written as metric streams.
 import os
 import random
 import tempfile
+import time
 
 from s3_helpers import meta
-
 from vmn_exp.core.log import metric_series
 from vmn_exp.core.metric_entries import record_metric_entries
 from vmn_exp.core.metric_index_file import build_index
@@ -18,7 +18,6 @@ from vmn_exp.core.metric_time import us_to_iso
 from vmn_exp.core.series_reader import SeriesReader
 from vmn_exp.storage.files import flatten_logs
 from vmn_exp.storage.local import LocalSnapshotStorage
-import time
 
 APP, V = "app", "v1"
 

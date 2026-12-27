@@ -34,7 +34,6 @@ import datetime as _dt
 from datetime import datetime, timedelta
 from typing import Any
 
-
 _ONE_MICROSECOND = timedelta(microseconds=1)
 
 

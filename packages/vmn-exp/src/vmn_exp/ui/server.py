@@ -16,16 +16,26 @@ from starlette.concurrency import run_in_threadpool
 from vmn_exp.core.app_conf import read_experiment_conf
 from vmn_exp.core.similar_search import conf_weights
 from vmn_exp.core.status import min_stale_sec
+
+from vmn_exp.ui import (  # isort: skip
+    api_errors, control_plane_sweep, diag, routes_actions, routes_admin, routes_baseline,
+    routes_cache, routes_comments, routes_events, routes_experiment, routes_job,
+    routes_leaderboard, routes_lineage, routes_media, routes_models, routes_pivot,
+    routes_reports, routes_run_code, routes_run_search, routes_search, routes_series,
+    routes_settings, routes_shell, routes_similar, routes_sweep, routes_tree, routes_versions,
+    routes_workspaces, startup_warmup,
+)
 from vmn_exp.ui.api_errors import error_body, status_code_name
+from vmn_exp.ui.app_deps import real_deps, wall_seconds
 from vmn_exp.ui.app_presence import app_exists
 from vmn_exp.ui.attention_built_in import with_built_in
-from vmn_exp.ui.app_deps import real_deps, wall_seconds
 from vmn_exp.ui.audit import install_audit_middleware
 from vmn_exp.ui.auth import build_chain
 from vmn_exp.ui.auth.tokens import ApiTokenAuthenticator
-from vmn_exp.ui.config import DEFAULT_AUDIT_RETENTION_DAYS, DEFAULT_METRICS_ENDED_HOURS
-from vmn_exp.ui.experiment_source import ExperimentSource
 from vmn_exp.ui.baseline_views import BaselineViews
+from vmn_exp.ui.config import DEFAULT_AUDIT_RETENTION_DAYS, DEFAULT_METRICS_ENDED_HOURS
+from vmn_exp.ui.diag import routes as diag_routes
+from vmn_exp.ui.experiment_source import ExperimentSource
 from vmn_exp.ui.job_views import JobViews
 from vmn_exp.ui.leaderboard_cache import LeaderboardCache
 from vmn_exp.ui.memo import TTLCache
@@ -44,33 +54,6 @@ from vmn_exp.ui.static_files import mount_static
 from vmn_exp.ui.tenancy import install_org_middleware
 from vmn_exp.ui.thread_limiters import install_default_limiter
 from vmn_exp.ui.workspaces import workspace_storage
-
-from vmn_exp.ui import (
-    api_errors, diag, control_plane_sweep, routes_actions, routes_admin, routes_baseline,
-    routes_cache, routes_comments,
-    routes_events,
-    routes_experiment,
-    routes_job,
-    routes_leaderboard,
-    routes_lineage,
-    routes_media,
-    routes_models,
-    routes_pivot,
-    routes_reports,
-    routes_run_code,
-    routes_run_search,
-    routes_search,
-    routes_series,
-    routes_settings,
-    routes_shell,
-    routes_similar,
-    routes_sweep,
-    routes_tree,
-    routes_versions,
-    routes_workspaces,
-    startup_warmup,
-)
-from vmn_exp.ui.diag import routes as diag_routes
 
 API_PREFIX = "/api/v1"
 # A chart's worth of points per metric, however much a client asks for.
@@ -130,7 +113,6 @@ def build_app(
     (:mod:`~vmn_exp.ui.metrics_feed`)."""
     from vmn_exp.storage.areas import RUNS
     from vmn_exp.storage.open import open_storage
-
     from vmn_exp.ui import storage_access
 
     app = FastAPI(

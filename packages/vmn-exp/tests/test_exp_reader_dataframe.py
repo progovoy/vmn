@@ -11,7 +11,6 @@ import os
 import pytest
 import yaml
 from exp_helpers import _storage
-
 from vmn_exp.core.inputs import create_input_entry
 from vmn_exp.core.writer import create_tags_entry
 from vmn_exp.sdk import frames
@@ -39,8 +38,7 @@ def _write_run(app_layout, verstr, log, parent=None, name=None, run_state=None):
             yaml.dump(run_state, f)
     os.makedirs(os.path.dirname(os.path.join(path, "log/w0.jsonl")), exist_ok=True)
     with open(os.path.join(path, "log/w0.jsonl"), "w") as f:
-        for entry in log:
-            f.write(json.dumps(entry) + "\n")
+        f.writelines(json.dumps(entry) + "\n" for entry in log)
 
 
 def _metrics(ts, values, step=None):

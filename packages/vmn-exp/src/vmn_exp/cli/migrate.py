@@ -11,15 +11,18 @@ import argparse
 import sys
 
 import yaml
-
 from vmn_exp.cli.migrate_convert import convert_record
 from vmn_exp.cli.migrate_records import (
-    METADATA, classify, local_records, object_records, v2_prefix,
+    METADATA,
+    classify,
+    local_records,
+    object_records,
+    v2_prefix,
 )
 from vmn_exp.cli.migrate_tree import LocalTree, ObjectTree
 from vmn_exp.core.status import RUN_STATE_FILE, ended_status
 from vmn_exp.storage import areas
-from vmn_exp.storage.store_marker import MARKER, LAYOUT, forget_checked, new_marker
+from vmn_exp.storage.store_marker import LAYOUT, MARKER, forget_checked, new_marker
 
 _V1_PREFIXES = (("vmn-experiments", areas.RUNS), ("vmn-snapshots", areas.SNAPSHOTS))
 _V1_LOCAL = ".vmn"

@@ -3,7 +3,6 @@
 :data:`~vmn_exp.ui.tree_cache.TREES` while the app's tags are unchanged."""
 import git
 from fastapi import HTTPException
-
 from vmn_exp.ui.api_errors import error_body
 from vmn_exp.ui.auth.authz import require
 from vmn_exp.ui.auth.principal import VIEWER

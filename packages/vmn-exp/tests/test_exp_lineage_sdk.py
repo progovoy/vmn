@@ -5,7 +5,6 @@ import os
 
 import pytest
 import yaml
-
 from vmn_exp.core.lineage import artifact_ref_uri
 from vmn_exp.sdk import start_run
 from vmn_exp.sdk.reader import get_lineage, get_run
@@ -81,7 +80,7 @@ def test_use_artifact_takes_refs_and_a_name(store, tmp_path):
 def test_use_artifact_refuses_an_artifact_the_run_did_not_log(store, tmp_path):
     producer, _ = _producer(tmp_path)
     with start_run() as consumer:
-        with pytest.raises(ValueError, match="nope.bin"):
+        with pytest.raises(ValueError, match=r"nope\.bin"):
             consumer.use_artifact(producer.id, "nope.bin")
 
 

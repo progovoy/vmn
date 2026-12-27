@@ -6,14 +6,13 @@ It used to die on the spot, orphaning the child and leaving the run claiming
 the signal on record, and the child must not outlive its supervisor.
 """
 
-from datetime import datetime, timezone
 import os
 import signal
 import subprocess
 import time
+from datetime import datetime, timezone
 
-from exp_helpers import _SRC_PATH, _PY, _bootstrap, _storage
-
+from exp_helpers import _PY, _SRC_PATH, _bootstrap, _storage
 from vmn_exp.core import status as st
 from vmn_exp.core.status import load_run_state
 

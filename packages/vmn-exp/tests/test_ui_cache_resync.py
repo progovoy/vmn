@@ -7,7 +7,6 @@ import threading
 import time
 
 import pytest
-
 from vmn_exp.core.index import ExperimentIndex
 from vmn_exp.core.index_store import SqliteStore
 from vmn_exp.core.sqlite_files import live_path

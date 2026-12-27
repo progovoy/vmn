@@ -14,7 +14,6 @@ import os
 import tempfile
 
 import yaml
-
 from vmn_exp.core.fold import fold_log, fold_outputs_dict
 from vmn_exp.core.inputs import default_input_name
 from vmn_exp.core.lineage import artifact_ref_uri

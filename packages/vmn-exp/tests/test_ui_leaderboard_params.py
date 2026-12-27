@@ -5,9 +5,8 @@ the parameters that conflict."""
 import pytest
 
 pytest.importorskip("fastapi")
-from fastapi import HTTPException  # noqa: E402
-
-from vmn_exp.ui.leaderboard_params import (  # noqa: E402
+from fastapi import HTTPException
+from vmn_exp.ui.leaderboard_params import (
     FLAT,
     GROUPED,
     TREE,

@@ -1,6 +1,5 @@
 """require_https: OIDC URLs must be https, or http on a loopback host."""
 import pytest
-
 from vmn_exp.ui.auth.oidc import OIDCError, require_https
 
 

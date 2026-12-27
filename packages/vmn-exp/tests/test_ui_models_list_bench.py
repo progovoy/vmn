@@ -10,8 +10,12 @@ from bench_timing import fastest_each
 
 pytest.importorskip("fastapi")
 
-from models_registry_fixture import (  # noqa: E402
-    MODELS, build_registry, registry_reads, store_client, store_storage,
+from models_registry_fixture import (
+    MODELS,
+    build_registry,
+    registry_reads,
+    store_client,
+    store_storage,
 )
 
 N_MODELS, N_VERSIONS = 250, 32

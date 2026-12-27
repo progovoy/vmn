@@ -6,13 +6,13 @@ import os
 import pytest
 
 pytest.importorskip("fastapi")
-from fastapi.testclient import TestClient  # noqa: E402
+from fastapi.testclient import TestClient
 from vmn_exp.core.real_io import RealClock, real_io
-from vmn_exp.storage.areas import RUNS  # noqa: E402
-from vmn_exp.storage.open import open_storage  # noqa: E402
-from vmn_exp.ui.auth.oidc import SESSION_COOKIE, OIDCAuthenticator  # noqa: E402
-from vmn_exp.ui.auth.principal import Principal  # noqa: E402
-from vmn_exp.ui.cli import build_server, server_app  # noqa: E402
+from vmn_exp.storage.areas import RUNS
+from vmn_exp.storage.open import open_storage
+from vmn_exp.ui.auth.oidc import SESSION_COOKIE, OIDCAuthenticator
+from vmn_exp.ui.auth.principal import Principal
+from vmn_exp.ui.cli import build_server, server_app
 
 
 def _app(tmp_path):

@@ -2,7 +2,6 @@
 read from the end (the index folds every finished run from its footer), and
 still two when the footer is bigger."""
 import pytest
-
 from vmn_exp.core import metric_index_reader
 from vmn_exp.core.metric_columns import Columns
 from vmn_exp.core.metric_index_file import MetricIndexReader, build_index

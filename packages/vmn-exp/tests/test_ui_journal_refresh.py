@@ -4,16 +4,14 @@ import os
 import time
 
 import pytest
-
 from vmn_exp.core.index_store import SqliteStore
+from vmn_exp.core.real_io import RealClock, RealRandom, real_io
 from vmn_exp.storage.journal import journaled
 from vmn_exp.storage.journal_sinks import journal_list_fn
 from vmn_exp.storage.local import LocalSnapshotStorage
 from vmn_exp.storage.open import open_storage
 from vmn_exp.ui.journal_follow import WorkspaceJournal
 from vmn_exp.ui.refresher import Refresher
-from vmn_exp.core.real_io import RealClock, RealRandom
-from vmn_exp.core.real_io import real_io
 
 FINISHED = "state: finished\nexit_code: 0\n"
 

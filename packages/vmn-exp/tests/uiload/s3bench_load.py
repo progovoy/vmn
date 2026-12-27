@@ -169,11 +169,11 @@ class BrowserLoad:
                 with self.lock:
                     pool = self.rows or self.stuck
                 v = rng.choice(pool + self.stuck[:20])
-                self._record("hover_detail", lambda: c.get(f"{self.base}/experiments/{v}"))
+                self._record("hover_detail", lambda v=v: c.get(f"{self.base}/experiments/{v}"))
                 if rng.random() < 0.3:
                     pair = rng.sample(pool + self.stuck, 2)
-                    self._record("hover_series", lambda: c.post(f"{self.base}/series",
-                                                                json=series_body(pair)))
+                    self._record("hover_series", lambda pair=pair: c.post(
+                        f"{self.base}/series", json=series_body(pair)))
 
     def run(self, duration_sec):
         threads = [threading.Thread(target=self._tab, args=(n,), daemon=True)

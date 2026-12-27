@@ -7,12 +7,12 @@ import pytest
 import yaml
 
 pytest.importorskip("fastapi")
-from fastapi.testclient import TestClient  # noqa: E402
-from vmn_exp.core.app_settings import SettingsError, parse_settings  # noqa: E402
-from vmn_exp.core.app_settings_store import write_settings  # noqa: E402
+from fastapi.testclient import TestClient
+from vmn_exp.core.app_settings import SettingsError, parse_settings
+from vmn_exp.core.app_settings_store import write_settings
 from vmn_exp.core.real_io import RealClock, real_io
-from vmn_exp.storage.areas import RUNS  # noqa: E402
-from vmn_exp.storage.open import open_storage  # noqa: E402
+from vmn_exp.storage.areas import RUNS
+from vmn_exp.storage.open import open_storage
 
 APP = "app"
 BASE = f"/api/v1/workspaces/ws/apps/{APP}"
@@ -65,7 +65,7 @@ def test_a_progress_mapping_is_validated():
     assert parse_settings("ui: {progress: {done: trials}}\n")
     for bad in ("ui: {progress: 3}\n", "ui: {progress: {done: ''}}\n",
                 "ui: {progress: {done: 1}}\n", "ui: {progress: {pct: x}}\n"):
-        with pytest.raises(SettingsError, match="ui.progress"):
+        with pytest.raises(SettingsError, match=r"ui\.progress"):
             parse_settings(bad)
 
 

@@ -5,12 +5,11 @@ ETag carries a per-process nonce, so the guard pins its inputs."""
 import pytest
 
 pytest.importorskip("fastapi")
-from fastapi import FastAPI  # noqa: E402
-from fastapi.testclient import TestClient  # noqa: E402
-
-from fakes.clock import FakeClock  # noqa: E402
-from vmn_exp.ui import routes_leaderboard  # noqa: E402
-from vmn_exp.ui.query_params import refuse_unknown_params  # noqa: E402
+from fakes.clock import FakeClock
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+from vmn_exp.ui import routes_leaderboard
+from vmn_exp.ui.query_params import refuse_unknown_params
 
 API = "/api/v1"
 BASE = f"{API}/workspaces/ws/apps/my_app/experiments"

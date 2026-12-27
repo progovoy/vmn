@@ -8,7 +8,12 @@ import pytest
 import yaml
 from exp_helpers import _PY, _SRC_PATH, _bootstrap, _exec_script, _exp, _storage
 from rerun_helpers import (
-    code_objects, meta, original_run, rerun, run_names, worktrees,
+    code_objects,
+    meta,
+    original_run,
+    rerun,
+    run_names,
+    worktrees,
 )
 
 
@@ -225,9 +230,9 @@ def test_fork_from_is_rejected(app_layout, capfd):
 
 
 def test_source_still_running_warns(app_layout, capfd):
+    from version_stamp.api import now_iso
     from vmn_exp.core.status import load_run_state
     from vmn_exp.core.writer import save_run_state
-    from version_stamp.api import now_iso
 
     orig = original_run(app_layout)
     storage = _storage(app_layout)

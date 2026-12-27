@@ -3,13 +3,13 @@ segment per sync, so a page polling it must GET only the segments it has not
 read yet — one listing plus the new objects — and still answer exactly what a
 full read does, through compactions and out-of-order writers."""
 import json
+import time
 
 import pytest
 from s3_helpers import meta, mocked_bucket, op_counts, record_calls, s3_storage
 from vmn_exp.core.log import load_log, metric_series
 from vmn_exp.core.metric_stream import MetricWriter
 from vmn_exp.ui.readers.parsed_logs import ParsedLogs
-import time
 
 APP, V = "app", "1.0.0-dev.a"
 S, T = "w~o1", "x~o2"

@@ -17,10 +17,9 @@ import sys
 import types
 
 import pytest
-
+from exp_helpers import _bootstrap, _storage
 from vmn_exp.sdk import autolog, autolog_disable
 from vmn_exp.sdk import run as run_module
-from exp_helpers import _bootstrap, _storage
 
 _AUTOLOG_LOGGER = "vmn_exp.sdk.autolog"
 
@@ -132,7 +131,7 @@ def clean_framework_state():
 
     autolog_disable()
     for cls, original in originals:
-        setattr(cls, "fit", original)
+        cls.fit = original
     for name in _shadowed_modules():
         sys.modules.pop(name, None)
     sys.modules.update(saved)
@@ -302,7 +301,7 @@ def test_a_raising_run_never_breaks_fit(open_run, caplog):
     autolog(log_models=True)
 
     def explode(*args, **kwargs):
-        raise IOError("storage is on fire")
+        raise OSError("storage is on fire")
 
     open_run.log_params = explode
     open_run.log_metrics = explode

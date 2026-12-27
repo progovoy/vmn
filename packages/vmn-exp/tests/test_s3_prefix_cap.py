@@ -161,7 +161,7 @@ def test_a_failed_call_gives_its_slot_back(client, monkeypatch):
 
     s3.meta.events.register_first("before-send.s3.GetObject", refuse)
     for _ in range(3):
-        with pytest.raises(Exception):
+        with pytest.raises(ConnectionError, match="network down"):
             s3.get_object(Bucket=bucket, Key="exps/runs/app_a/v1/metadata.yml")
     _head(s3, bucket, "exps/runs/app_a/v1/metadata.yml")
     assert _cap(bucket, "exps/runs/app_a")["in_flight"] == 0

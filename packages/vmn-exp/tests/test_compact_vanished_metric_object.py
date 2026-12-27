@@ -10,13 +10,12 @@ import time
 
 import pytest
 from test_series_reader import APP, V, _entries, _storage, _write
-
 from vmn_exp.core.index_metric_reads import MetricObjectGone
 from vmn_exp.core.metric_compact import compact_record, compact_writer
 from vmn_exp.core.metric_files import indexed_name, is_indexed_file
 from vmn_exp.core.metric_index_reader import TAIL_READ_BYTES
-from vmn_exp.core.series_reader import writer_source
 from vmn_exp.core.real_io import RealClock
+from vmn_exp.core.series_reader import writer_source
 
 GHOST = indexed_name("w", 99)
 
@@ -80,7 +79,6 @@ def test_compaction_vanished_twice_is_not_compacted_and_does_not_raise(tmp_path)
 
 def test_store_upkeep_counts_a_vanished_vmx_as_no_failure(tmp_path):
     from test_ui_store_upkeep import _run, _snap
-
     from vmn_exp.storage.local import LocalSnapshotStorage
     from vmn_exp.ui.store_upkeep import AppUpkeep
 

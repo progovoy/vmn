@@ -9,10 +9,13 @@ conversion (:mod:`vmn_exp.cli.migrate_metrics`) is one more entry of
 import json
 
 import yaml
-
 from vmn_exp.cli.migrate_metrics import convert_metrics
 from vmn_exp.core.logfiles import LOG_DIR, is_log_file
-from vmn_exp.core.record_format import FORMAT_VERSION_KEY, RECORD_FORMAT_VERSION, stamped
+from vmn_exp.core.record_format import (
+    FORMAT_VERSION_KEY,
+    RECORD_FORMAT_VERSION,
+    stamped,
+)
 
 LEGACY_LOG_FILE = "log.yml"
 LEGACY_WRITER = "v1"
@@ -76,7 +79,7 @@ def fix_media_paths(files, read):
         if not is_log_file(name):
             continue
         text = read(source).decode()
-        fixed = "".join(_fixed_line(l.rstrip("\n")) + "\n" for l in text.splitlines())
+        fixed = "".join(_fixed_line(line.rstrip("\n")) + "\n" for line in text.splitlines())
         if fixed != text:
             out[name] = fixed.encode()
     return out

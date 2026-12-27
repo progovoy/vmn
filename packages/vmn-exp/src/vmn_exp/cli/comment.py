@@ -2,10 +2,10 @@
 (docs/plans/13-reports-comments.md §8.3). Git-free, like ``vmn-exp model``."""
 import sys
 
-from vmn_exp.cli.views import dumps
-from vmn_exp.core.refs import resolve_experiment
 from vmn_exp.cli.model_cmd import _get_storage
 from vmn_exp.cli.storage_flags import _add_storage_args
+from vmn_exp.cli.views import dumps
+from vmn_exp.core.refs import resolve_experiment
 from vmn_exp.reports import comments
 
 

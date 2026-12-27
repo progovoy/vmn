@@ -11,7 +11,7 @@ GUIDE = Path(__file__).resolve().parents[3] / "docs" / "vmn-exp" / "client-guide
 
 def _recipe():
     section = GUIDE.read_text().split("### Jobs without git", 1)[1].split("\n### ", 1)[0]
-    block = re.search(r"```yaml\n(.*?)```", section, re.S).group(1)
+    block = re.search(r"```yaml\n(.*?)```", section, re.DOTALL).group(1)
     return yaml.safe_load(block)
 
 

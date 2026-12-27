@@ -22,10 +22,13 @@ from array import array
 
 if __package__ in (None, ""):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from uiload import scenario, seed_records, seeder
 from vmn_exp.core.metric_columns import Columns
 from vmn_exp.core.metric_files import indexed_name
 from vmn_exp.core.metric_index_file import build_index
+
+from uiload import scenario, seed_records, seeder
+
+WORKERS = os.cpu_count()
 
 WRITER = "seed"
 STEP_USEC = 100_000  # 10 steps per second of wall clock
@@ -105,7 +108,7 @@ def _map(tasks, workers):
         yield from pool.imap_unordered(write_run, tasks)
 
 
-def seed_profile(root, profile, app="loadapp", workers=os.cpu_count(), progress=False):
+def seed_profile(root, profile, app="loadapp", workers=WORKERS, progress=False):
     """Seed *profile* into a fresh *root*; returns ``{group: runs, "total": n}``."""
     root = os.path.abspath(root)
     base = seeder.experiments_dir(root, app)

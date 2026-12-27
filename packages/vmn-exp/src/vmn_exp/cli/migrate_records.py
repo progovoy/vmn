@@ -12,7 +12,6 @@ from dataclasses import dataclass
 from typing import List, Optional
 
 import yaml
-
 from vmn_exp.storage import areas
 from vmn_exp.storage.store_marker import MARKER
 

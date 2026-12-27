@@ -6,7 +6,6 @@ either a GC pause on record here or something else."""
 import gc
 
 import pytest
-
 from vmn_exp.ui import diag
 from vmn_exp.ui.diag import gc_pauses, registry
 

@@ -21,7 +21,7 @@ def test_the_window_parses(tmp_path):
 
 @pytest.mark.parametrize("bad", ["0", "-1", "soon", "1.5"])
 def test_the_window_must_be_a_positive_integer(tmp_path, bad):
-    with pytest.raises(ConfigError, match="server.metrics_ended_hours"):
+    with pytest.raises(ConfigError, match=r"server\.metrics_ended_hours"):
         load_config(_write(tmp_path, f"server: {{metrics_ended_hours: {bad}}}\n"))
 
 

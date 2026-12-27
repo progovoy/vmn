@@ -6,7 +6,6 @@ still lists. Only a symlink pays a realpath: a regular entry costs nothing more.
 import os
 
 import pytest
-
 from vmn_exp.storage import listing
 
 

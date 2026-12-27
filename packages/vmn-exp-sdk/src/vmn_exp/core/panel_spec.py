@@ -9,7 +9,6 @@ import re
 from dataclasses import dataclass
 
 import yaml
-
 from vmn_exp.core.app_settings import GROUP_AGGREGATES
 from vmn_exp.core.query import QueryError, compile_query
 

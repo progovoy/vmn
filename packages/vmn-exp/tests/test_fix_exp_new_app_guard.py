@@ -12,7 +12,6 @@ first-ever app keeps auto-initializing exactly as before.
 import os
 
 import git
-
 from exp_helpers import _bootstrap, _exp
 
 

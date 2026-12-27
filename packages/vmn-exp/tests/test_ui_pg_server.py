@@ -9,11 +9,11 @@ import pytest
 
 pytest.importorskip("fastapi")
 
-from fastapi.testclient import TestClient  # noqa: E402
+from fastapi.testclient import TestClient
 from vmn_exp.core.real_io import RealClock, real_io
-from vmn_exp.storage.areas import RUNS  # noqa: E402
-from vmn_exp.storage.open import open_storage  # noqa: E402
-from vmn_exp.ui.cli import build_server, open_control_plane, server_app  # noqa: E402
+from vmn_exp.storage.areas import RUNS
+from vmn_exp.storage.open import open_storage
+from vmn_exp.ui.cli import build_server, open_control_plane, server_app
 
 APP = "app"
 V = "0.0.1-dev.abc.r1"

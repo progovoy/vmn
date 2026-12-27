@@ -9,7 +9,7 @@ from vmn_exp.core.index import ExperimentIndex
 
 
 def test_a_derived_bump_serves_the_kept_rows_loading_while_it_rederives(
-        live_store, clock, tmp_path, held, monkeypatch):
+        live_store, clock, tmp_path, held, monkeypatch):  # noqa: F811
     monkeypatch.setattr(ExperimentIndex, "use_io_process", lambda self: False)
     hold, release = held
     hold(index_derive, "derive_chunk")

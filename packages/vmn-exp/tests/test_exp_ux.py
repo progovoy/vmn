@@ -15,8 +15,8 @@ import os
 import subprocess
 
 from exp_helpers import (
-    _SRC_PATH,
     _PY,
+    _SRC_PATH,
     _exec_script,
     _experiment,
     _run_vmn_init,

@@ -11,7 +11,6 @@ import os
 
 import pytest
 import yaml
-
 from vmn_exp.core import index as experiment_index
 from vmn_exp.core import index_record, index_snapshot, index_sweep
 from vmn_exp.core.index import ExperimentIndex
@@ -44,7 +43,7 @@ class Store:
         stamp = _iso(datetime.datetime(2026, 1, 1, tzinfo=datetime.timezone.utc)
                      + datetime.timedelta(seconds=i))
         with open(os.path.join(folder, "metadata.yml"), "w") as f:
-            yaml.dump({"format_version": 1, **{"verstr": verstr, "timestamp": stamp, "name": f"run-{i}"}}, f)
+            yaml.dump({"format_version": 1, "verstr": verstr, "timestamp": stamp, "name": f"run-{i}"}, f)
         self.log(verstr, 0)
         with open(os.path.join(folder, "run_state.yml"), "w") as f:
             f.write(run_state)

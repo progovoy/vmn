@@ -2,12 +2,13 @@
 log after ``finish()``, so the call appends and syncs at once, like
 ``vmn-exp add``; a remote that fails it never raises into the caller."""
 import os
+
 import pytest
 from vmn_exp.core.fold import fold_intent, fold_log
+from vmn_exp.core.real_io import RealClock, RealHost, RealRandom
 from vmn_exp.sdk.run import Run, _real_process_hooks
 from vmn_exp.snapshot import LocalSnapshotStorage
 from vmn_exp.storage.cached import CachedSnapshotStorage
-from vmn_exp.core.real_io import RealClock, RealHost, RealRandom
 
 APP = "app"
 VERSTR = "0.0.1-dev.aaaaaaa.bbbbbbb"

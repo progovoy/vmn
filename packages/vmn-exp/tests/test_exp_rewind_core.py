@@ -8,7 +8,6 @@ the series) has to agree to skip it.
 import random
 
 import pytest
-
 from vmn_exp.core.fold import (
     apply_entries,
     fold_rewinds,

@@ -2,19 +2,17 @@ import os
 import subprocess
 
 import pytest
-import yaml
 
 fastapi = pytest.importorskip("fastapi")
-from fastapi.testclient import TestClient
-
-from exp_helpers import (
+from exp_helpers import (  # noqa: E402
     _experiment,
     _init_app,
     _run_vmn_init,
     _stamp_app,
     extract_dev_verstr,
 )
-from vmn_exp.core.real_io import real_io
+from fastapi.testclient import TestClient  # noqa: E402
+from vmn_exp.core.real_io import real_io  # noqa: E402
 
 
 def _make_dirty(app_layout, filename, content):
@@ -160,7 +158,7 @@ def test_ui_workspace_invalid_name_rejected(app_layout, capfd):
 
 def test_ui_leaderboard_matches_cli_sort(app_layout, capfd):
     """API leaderboard order equals `vmn exp list --sort loss` (goal default max)."""
-    verstrs = _seed_experiments(app_layout, capfd, n=3)
+    _seed_experiments(app_layout, capfd, n=3)
     client = _client(app_layout)
 
     r = client.get(
@@ -174,9 +172,9 @@ def test_ui_leaderboard_matches_cli_sort(app_layout, capfd):
     capfd.readouterr()
     assert _experiment(app_layout.app_name, action="list", sort="loss") == 0
     cli_lines = [
-        l for l in capfd.readouterr().out.strip().split("\n") if l.startswith("[")
+        line for line in capfd.readouterr().out.strip().split("\n") if line.startswith("[")
     ]
-    cli_order = [l.split()[1] for l in cli_lines]
+    cli_order = [line.split()[1] for line in cli_lines]
     api_order = [row["verstr"] for row in rows]
     assert api_order == cli_order
 
@@ -210,9 +208,9 @@ def test_ui_leaderboard_sort_unschemad_key_matches_cli(app_layout, capfd):
     capfd.readouterr()
     _experiment(app_layout.app_name, action="list", sort="loss")
     cli_order = [
-        l.split()[1]
-        for l in capfd.readouterr().out.strip().split("\n")
-        if l.startswith("[")
+        line.split()[1]
+        for line in capfd.readouterr().out.strip().split("\n")
+        if line.startswith("[")
     ]
     assert api_order == cli_order
 

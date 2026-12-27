@@ -6,7 +6,6 @@ import threading
 
 import pytest
 import yaml
-
 from vmn_exp.core.lineage import artifact_ref_uri
 from vmn_exp.core.png import encode_png
 from vmn_exp.sdk import start_run

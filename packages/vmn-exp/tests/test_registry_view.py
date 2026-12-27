@@ -6,13 +6,11 @@ Three tests:
 - registered_runs excludes deleted versions
 """
 import pytest
-
-from vmn_exp.storage.local import LocalSnapshotStorage
-from vmn_exp.registry.store import ensure_model, register_version
-from vmn_exp.registry.log import set_alias, set_version_status
-from vmn_exp.registry.view import model_state, resolve_ref, registered_runs
 from vmn_exp.core.real_io import real_io
-
+from vmn_exp.registry.log import set_alias, set_version_status
+from vmn_exp.registry.store import ensure_model, register_version
+from vmn_exp.registry.view import model_state, registered_runs, resolve_ref
+from vmn_exp.storage.local import LocalSnapshotStorage
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -82,7 +80,7 @@ def test_model_state_with_aliases_and_statuses(tmp_path):
 def test_resolve_ref_alias_number_latest_deleted_skipped(tmp_path):
     storage = _storage(tmp_path)
     ensure_model(storage, "resnet")
-    v1 = register_version(storage, "resnet", _run_ref("myapp", "1.0.0"))
+    register_version(storage, "resnet", _run_ref("myapp", "1.0.0"))
     v2 = register_version(storage, "resnet", _run_ref("myapp", "2.0.0"))
     v3 = register_version(storage, "resnet", _run_ref("myapp", "3.0.0"))
 

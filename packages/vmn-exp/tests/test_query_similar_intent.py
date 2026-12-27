@@ -5,7 +5,13 @@ Neither field is on a lean row: a query reads them through ``filter_rows``'
 *extra* (``{key: of(verstr)}``), like ``outputs``. ``similar`` takes a
 resolver ``text -> verstrs`` the same way, asked once per distinct text."""
 import pytest
-from vmn_exp.core.query import ROW_FIELDS, QueryError, filter_rows, parse_query, query_roots
+from vmn_exp.core.query import (
+    ROW_FIELDS,
+    QueryError,
+    filter_rows,
+    parse_query,
+    query_roots,
+)
 from vmn_exp.ui.query_sql import compile_sql
 
 ROWS = [{"verstr": v, "status": s, "metrics": {}, "params": {}}

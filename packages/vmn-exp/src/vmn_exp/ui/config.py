@@ -10,7 +10,6 @@ from dataclasses import dataclass
 from typing import Optional, Tuple
 
 import yaml
-
 from vmn_exp.ui.auth.oidc import OIDCError, require_https
 
 DEFAULT_HOST = "127.0.0.1"

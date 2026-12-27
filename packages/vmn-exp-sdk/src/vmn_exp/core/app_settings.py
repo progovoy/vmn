@@ -12,7 +12,6 @@ A checkout's conf beats them, per metric name and per
 import re
 
 import yaml
-
 from vmn_exp.core.metric_schema import CHARTS
 from vmn_exp.core.metric_summary import GOALS, SUMMARIES
 from vmn_exp.core.query import QueryError, compile_query

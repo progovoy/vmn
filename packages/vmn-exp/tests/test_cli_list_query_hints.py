@@ -2,7 +2,6 @@
 when the row field's value sits under ``tags.<field>`` instead."""
 from exp_helpers import _bootstrap, _exp, _storage
 from similar_seed import WRITER, seed, verstr
-
 from vmn_exp.core.writer import create_tags_entry
 
 HINT = 'kind = "launch" matches nothing; did you mean tags.kind?'

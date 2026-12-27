@@ -7,12 +7,12 @@ snapshots and ``vmn snapshot create`` records, whose code objects live in the
 experiment store). A record without a code snapshot (e.g. an MLflow import) is
 refused.
 """
+from version_stamp.api import VMN_LOGGER
 from vmn_exp.cli.provenance import refuse_no_code
 from vmn_exp.core.code_store import CODE_MISSING, resolve_code
 from vmn_exp.core.storage_resolve import _get_experiment_storage, store_uri
 from vmn_exp.core.writer import STORAGE_ENV
 from vmn_exp.snapshot import _get_storage
-from version_stamp.api import VMN_LOGGER
 
 
 def load_code_record(vcs, params, verstr, app_name=None, exp_storage=None, *, clock, env):

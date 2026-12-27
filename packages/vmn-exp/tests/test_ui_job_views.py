@@ -11,7 +11,6 @@ from vmn_exp.ui.failure_signature import signature
 from vmn_exp.ui.job_views import JobViews
 from vmn_exp.ui.leaderboard_cache import LeaderboardCache
 
-
 SCHEMA = {"loss": {"goal": "min", "primary": True}}
 
 

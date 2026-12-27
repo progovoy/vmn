@@ -1,4 +1,5 @@
 """``vmn-exp sweep create`` and ``status``, and the command's dispatch."""
+from version_stamp.api import VMN_LOGGER
 from vmn_exp.cli.experiment import (
     _experiment_create_core,
     _resolve_parent,
@@ -13,7 +14,6 @@ from vmn_exp.core.sweep.claims import claimed_trials
 from vmn_exp.core.sweep.spec import SpecError, load_spec, metric_definition, parse_spec
 from vmn_exp.core.sweep.summary import summarize, trial_rows
 from vmn_exp.core.writer import append_to_log, flush_log, get_writer_id
-from version_stamp.api import VMN_LOGGER
 
 
 def handle_sweep(vmn_ctx, io):

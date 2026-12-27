@@ -8,12 +8,12 @@ import hashlib
 import logging
 
 import pytest
-
 from vmn_exp._base import now_iso
 from vmn_exp.core.fold import fold_inputs_dict, fold_log
 from vmn_exp.core.inputs import create_input_entry
 from vmn_exp.core.lineage import artifact_ref_uri
 from vmn_exp.core.log import load_log
+from vmn_exp.core.real_io import real_io
 from vmn_exp.core.writer import create_log_entry
 from vmn_exp.registry.log import read_entries, read_uses, set_alias
 from vmn_exp.registry.names import USES_RECORD
@@ -21,7 +21,6 @@ from vmn_exp.registry.store import ensure_model, register_version, registry_stor
 from vmn_exp.sdk.models import get_model_version, register_model
 from vmn_exp.sdk.usage import use_dataset, use_model
 from vmn_exp.storage.local import LocalSnapshotStorage
-from vmn_exp.core.real_io import real_io
 
 
 @pytest.fixture(autouse=True)

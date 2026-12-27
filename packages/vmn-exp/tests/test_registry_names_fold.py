@@ -4,17 +4,13 @@ Eight tests: latest wins, tie-break independent of order, tombstone removal,
 chunking-invariant fold, skew bump, parse refs, name validation, audit ordered.
 """
 import random
-import pytest
 
-from vmn_exp.registry.names import (
-    valid_model_name,
-    valid_alias_name,
-    version_record_name,
-    parse_version_record,
-    parse_ref,
-)
 from vmn_exp.registry.fold import fold_registry, next_ts
-
+from vmn_exp.registry.names import (
+    parse_ref,
+    valid_alias_name,
+    valid_model_name,
+)
 
 # ---------------------------------------------------------------------------
 # 1. latest wins

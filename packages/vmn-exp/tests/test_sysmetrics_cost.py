@@ -12,16 +12,13 @@
 import os
 import threading
 import time
-import types
 
 import pytest
-
-from vmn_exp.sdk import start_run, sysmetrics
 from exp_helpers import _PY, _bootstrap, _experiment
-
 from fakes.clock import FakeClock
-from test_fix_sysmetrics import _FakeProc, _fake_psutil, _use
+from test_fix_sysmetrics import _fake_psutil, _FakeProc, _use
 from vmn_exp.core.real_io import RealClock
+from vmn_exp.sdk import start_run, sysmetrics
 
 _MB = 1024 * 1024
 

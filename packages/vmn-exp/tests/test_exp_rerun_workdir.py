@@ -10,7 +10,6 @@ import tempfile
 from types import SimpleNamespace
 
 import pytest
-
 from version_stamp.core.logging import ensure_logger
 from version_stamp.devversion.untracked import _collect_untracked_tarball
 from vmn_exp.cli import rerun_workdir

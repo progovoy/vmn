@@ -4,7 +4,6 @@ request are tallied per thread name in ``s3.by_thread``."""
 import threading
 
 import pytest
-
 from vmn_exp.storage import s3_stats
 from vmn_exp.storage.s3_stats import S3Call
 from vmn_exp.ui import diag

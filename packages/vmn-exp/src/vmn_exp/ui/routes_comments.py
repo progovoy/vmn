@@ -5,7 +5,6 @@ Targets are ``run:<app>:<verstr>`` or ``report:<rid>``. Reads need
 author or an admin. Mutations are refused under ``--read-only``.
 """
 from fastapi import HTTPException, Request
-
 from vmn_exp.reports import comments
 from vmn_exp.ui.auth.authz import require
 from vmn_exp.ui.auth.principal import EDITOR, VIEWER

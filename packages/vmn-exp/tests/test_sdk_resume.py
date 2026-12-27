@@ -3,13 +3,12 @@
 A requeued job must continue the run it was, not start a new one: same verstr,
 running again, heartbeating, and appending to the same log.
 """
-from datetime import datetime, timezone
 import os
 import time
+from datetime import datetime, timezone
 
 import pytest
 from exp_helpers import _bootstrap, _storage
-
 from vmn_exp.core.status import RUNNING, derive_status, load_run_state
 from vmn_exp.sdk import manage, start_run
 from vmn_exp.sdk.resume import ReopenRefusedError

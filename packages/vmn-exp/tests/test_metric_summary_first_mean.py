@@ -8,7 +8,6 @@ import json
 import sqlite3
 
 import pytest
-
 from vmn_exp.core.fold import apply_entries, fold_log, fold_row, new_fold
 from vmn_exp.core.index_store import SCHEMA_VERSION, IndexStore
 from vmn_exp.core.log import experiment_row

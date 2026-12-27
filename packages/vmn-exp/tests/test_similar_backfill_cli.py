@@ -2,7 +2,6 @@
 (before plan 18, or after a failed capture) the ``features`` entry their code
 implies, under this host's writer id — and leave everything else alone."""
 import pytest
-from fakes.clock import FakeClock
 from backfill_helpers import (
     BACKFILLER,
     COMMITS,
@@ -17,6 +16,7 @@ from backfill_helpers import (
     set_state,
 )
 from exp_helpers import _bootstrap, _exp, _storage
+from fakes.clock import FakeClock
 from vmn_exp.cli import similar_backfill
 from vmn_exp.core.features import FEATURES_VERSION
 from vmn_exp.core.index import indexed_snapshot

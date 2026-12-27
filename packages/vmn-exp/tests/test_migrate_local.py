@@ -5,14 +5,19 @@ import os
 
 import pytest
 import yaml
-
 from migrate_fixtures import (
-    APP, LocalRaw, expected_v2_keys, local_key, log_paths, v1_records, write_v1,
+    APP,
+    LocalRaw,
+    expected_v2_keys,
+    local_key,
+    log_paths,
+    v1_records,
+    write_v1,
 )
 from vmn_exp.cli import migrate as migrate_mod
 from vmn_exp.cli.migrate import run_migrate
-from vmn_exp.storage.store_marker import StoreLayoutError, forget_checked
 from vmn_exp.core.real_io import RealClock, real_io
+from vmn_exp.storage.store_marker import StoreLayoutError, forget_checked
 
 
 @pytest.fixture(autouse=True)

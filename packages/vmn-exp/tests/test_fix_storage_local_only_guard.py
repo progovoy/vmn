@@ -9,6 +9,7 @@ next host claiming that name inherits, or, when the remote holds a different
 run of the same name, writes into that foreign record.
 """
 import os
+import time
 
 import pytest
 import yaml
@@ -21,7 +22,6 @@ from s3_helpers import (
     record_calls,
     s3_storage,
 )
-
 from vmn_exp.core.alerts.transitions import ALERTS_FILE, alert_transition
 from vmn_exp.core.manage import tag_run
 from vmn_exp.core.output_log import OUTPUT_LOG_PATH, OutputArtifact
@@ -30,7 +30,6 @@ from vmn_exp.core.writer import append_to_log, flush_log, save_artifact, save_ru
 from vmn_exp.sdk.media_uploads import MediaUploads, staging_dir
 from vmn_exp.sdk.state_publisher import RunStatePublisher
 from vmn_exp.storage.local import LocalSnapshotStorage
-import time
 from writer_args import process_writer
 
 APP = "app"

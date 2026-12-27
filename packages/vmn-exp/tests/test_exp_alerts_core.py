@@ -5,12 +5,13 @@ must never raise into the run that fired the alert.
 """
 import json
 import os
+import subprocess
 import sys
 import time
+import urllib.error
 
 import pytest
 from alert_helpers import WebhookReceiver, dead_url
-
 from vmn_exp.core.alerts import (
     Alerter,
     CommandSink,
@@ -72,7 +73,7 @@ def test_slack_sink_posts_a_slack_payload():
 
 def test_http_error_status_raises_from_the_sink_itself():
     with WebhookReceiver(status=500) as hook:
-        with pytest.raises(Exception):
+        with pytest.raises(urllib.error.HTTPError):
             WebhookSink(hook.url).send(_alert())
 
 
@@ -94,7 +95,7 @@ def test_command_sink_gets_the_alert_in_its_environment(tmp_path):
 
 
 def test_failing_command_raises_from_the_sink_itself():
-    with pytest.raises(Exception):
+    with pytest.raises(subprocess.CalledProcessError):
         CommandSink("exit 3", os.environ).send(_alert())
 
 

@@ -2,10 +2,9 @@
 re-exports version_stamp.store.marker and adapts the Clock its callers hand it."""
 import pytest
 import yaml
-
+from fakes.clock import FakeClock
 from version_stamp.store import marker as core
 from version_stamp.store import marker_roots as core_roots
-from fakes.clock import FakeClock
 from vmn_exp.storage import store_marker as sdk
 
 SHARED = ("MARKER", "LAYOUT", "LocalRoot", "ObjectRoot", "root_of", "require_store",

@@ -6,7 +6,6 @@ the ui readers and the web frontend all agree on.
 import datetime
 
 import pytest
-
 from vmn_exp.core import status as st
 from vmn_exp.core import tree as tr
 

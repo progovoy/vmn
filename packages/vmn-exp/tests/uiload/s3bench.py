@@ -30,8 +30,8 @@ sys.path[1:1] = [d for d in SRC_DIRS if d not in sys.path]
 import httpx  # noqa: E402
 
 from uiload import s3bench_load, s3bench_seed  # noqa: E402
-from uiload.s3bench_coldload import ColdLoadProbe  # noqa: E402
 from uiload.probe import API, wait_indexed  # noqa: E402
+from uiload.s3bench_coldload import ColdLoadProbe  # noqa: E402
 from uiload.ui_server import UIServer, free_port  # noqa: E402
 
 BUCKET, ROOT = "bench", "vmn-exp"

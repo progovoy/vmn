@@ -52,7 +52,7 @@ def _statuses(index):
     return {r["verstr"]: snapshot.status_of(r["verstr"], now) for r in snapshot.rows}
 
 
-def test_a_throttled_listing_is_followed_by_no_full_listing(s3, tmp_path, monkeypatch):
+def test_a_throttled_listing_is_followed_by_no_full_listing(s3, tmp_path, monkeypatch):  # noqa: F811
     s3.save(APP, W, meta(W), {})
     s3.save_file(APP, W, "run_state.yml", DONE)
     index = ExperimentIndex(s3_storage(), APP, os.path.join(tmp_path, "i.sqlite"),
@@ -108,7 +108,7 @@ class _SaveFailsOnce:
 def test_a_failed_save_after_the_check_relists_and_persists_what_it_found(
     tmp_path, monkeypatch
 ):
-    clock = FakeClock(start=datetime.now(timezone.utc), monotonic=1000.0)
+    clock = FakeClock(start=datetime.now(timezone.utc), monotonic=1000.0)  # noqa: F811
     st = LocalSnapshotStorage(str(tmp_path / "store"), area="runs")
     runs = [_make(st, i) for i in range(10)]
     cache = str(tmp_path / "i.sqlite")

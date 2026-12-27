@@ -6,13 +6,12 @@ makes the SDK's handler raise ``SystemExit(143)`` in the main thread once the
 runs are finalized, instead of re-killing the process, so the workload's
 ``finally`` blocks and context managers still run.
 """
-from datetime import datetime, timezone
 import os
+from datetime import datetime, timezone
 
 import pytest
 from exp_helpers import _bootstrap, _storage
 from test_sdk_sigterm import _spawn, _terminate, _wait_for_file
-
 from vmn_exp.core.status import CREATED, FAILED, derive_status, load_run_state
 from vmn_exp.sdk import start_run
 from vmn_exp.sdk.context import open_runs

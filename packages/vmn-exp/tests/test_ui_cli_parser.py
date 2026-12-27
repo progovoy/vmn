@@ -4,7 +4,6 @@ the handlers still read the `ui_args` list they read before."""
 import argparse
 
 import pytest
-
 from vmn_exp.ui.cli_parser import add_ui_parser
 
 

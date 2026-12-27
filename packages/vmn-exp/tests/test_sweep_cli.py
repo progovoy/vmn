@@ -6,14 +6,13 @@ import textwrap
 
 import pytest
 import yaml
-
 from exp_helpers import _PY, _SRC_PATH, _bootstrap, _storage, extract_dev_verstr
 from version_stamp.core.logging import reset_logger
 from vmn_exp.cli.main import vmn_exp_run
+from vmn_exp.core.real_io import real_io
 from vmn_exp.core.status import load_run_state
 from vmn_exp.core.sweep.claims import list_claims
 from vmn_exp.sdk.reader import list_runs
-from vmn_exp.core.real_io import real_io
 
 TRAIN = textwrap.dedent(
     """

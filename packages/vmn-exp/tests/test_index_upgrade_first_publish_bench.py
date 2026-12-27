@@ -10,7 +10,6 @@ from bench_timing import fastest
 from test_index_upgrade_records_19 import _as_records_19
 from uiload import seeder
 from vmn_exp.core.index import FIRST_ROWS_MAX, ExperimentIndex
-
 from vmn_exp.snapshot import LocalSnapshotStorage
 
 APP = "benchapp"

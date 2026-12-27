@@ -9,11 +9,10 @@ paying for it, so without one (an embedded ``create_app``) the route is a
 from fastapi.responses import JSONResponse, StreamingResponse
 from starlette.concurrency import run_in_threadpool
 from vmn_exp.core.status import MIN_STALE_SEC
+from vmn_exp.ui import live_events
 from vmn_exp.ui.api_errors import error_body
 from vmn_exp.ui.auth.authz import require
 from vmn_exp.ui.auth.principal import VIEWER
-
-from vmn_exp.ui import live_events
 
 NO_LIVE_EVENTS = "no_live_events"
 TOO_MANY_STREAMS = "too_many_streams"

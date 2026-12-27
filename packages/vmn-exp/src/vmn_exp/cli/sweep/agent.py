@@ -9,6 +9,7 @@ import copy
 import json
 import threading
 
+from version_stamp.api import VMN_LOGGER
 from vmn_exp.cli.run import _create_experiment, _Supervision
 from vmn_exp.cli.supervised_env import adopt_requested
 from vmn_exp.core.app_conf import experiment_conf
@@ -22,7 +23,6 @@ from vmn_exp.core.sweep.spec import metric_definition
 from vmn_exp.core.sweep.summary import history, retry_slots, trial_rows
 from vmn_exp.core.writer import append_to_log, get_writer_id
 from vmn_exp.sdk.sweep import SWEEP_PARAMS_ENV
-from version_stamp.api import VMN_LOGGER
 
 _FINISHED = (SUCCEEDED, FAILED)  # a finished trial's points never change
 

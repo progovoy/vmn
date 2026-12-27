@@ -9,12 +9,11 @@ import boto3
 import pytest
 import yaml
 from moto import mock_aws
-
+from version_stamp.core.logging import init_stamp_logger
+from vmn_exp.core.real_io import RealClock, real_io
 from vmn_exp.snapshot import LocalSnapshotStorage
 from vmn_exp.storage.cached import CachedSnapshotStorage
 from vmn_exp.storage.s3 import S3SnapshotStorage
-from version_stamp.core.logging import init_stamp_logger
-from vmn_exp.core.real_io import RealClock, real_io
 from writer_args import process_suffix
 
 
@@ -80,7 +79,7 @@ def test_append_log_multiple_entries_same_writer(exp_storage):
     log_path = os.path.join(snap_dir, "log/pod-1.jsonl")
     os.makedirs(os.path.dirname(log_path), exist_ok=True)
     with open(log_path) as f:
-        lines = [l for l in f.read().strip().split("\n") if l.strip()]
+        lines = [line for line in f.read().strip().split("\n") if line.strip()]
     assert len(lines) == 2
     assert json.loads(lines[0])["type"] == "metrics"
     assert json.loads(lines[1])["type"] == "note"
@@ -177,7 +176,7 @@ def test_s3_append_log_entry():
         Key="exp/app/1.0.0-dev.aaa.bbb/log/writer.jsonl",
     )
     content = resp["Body"].read().decode("utf-8")
-    lines = [l for l in content.strip().split("\n") if l.strip()]
+    lines = [line for line in content.strip().split("\n") if line.strip()]
     assert len(lines) == 1
     assert json.loads(lines[0])["type"] == "metrics"
 
@@ -199,7 +198,7 @@ def test_s3_append_log_entry_appends_to_existing():
         Key="exp/app/1.0.0-dev.aaa.bbb/log/writer.jsonl",
     )
     content = resp["Body"].read().decode("utf-8")
-    lines = [l for l in content.strip().split("\n") if l.strip()]
+    lines = [line for line in content.strip().split("\n") if line.strip()]
     assert len(lines) == 2
 
 

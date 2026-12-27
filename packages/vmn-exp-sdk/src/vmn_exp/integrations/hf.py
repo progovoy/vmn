@@ -39,8 +39,7 @@ def _build_vmn_callback():
     if _vmn_callback_class is not None:
         return _vmn_callback_class
 
-    import transformers  # noqa: PLC0415 — intentionally lazy
-
+    import transformers
     from vmn_exp.integrations.hf_core import (
         is_world_process_zero,
         params_from,

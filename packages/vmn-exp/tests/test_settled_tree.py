@@ -8,6 +8,7 @@ ancestor's own status: succeeded, failed or stuck (a container that never
 ran passes its parent's verdict on).
 """
 from datetime import datetime, timezone
+
 from vmn_exp.core.query import filter_rows
 from vmn_exp.core.status import CREATED, FAILED, RUNNING, STUCK, SUCCEEDED
 from vmn_exp.core.tree import annotate_tree, fleet_summary, run_status, subtree_status

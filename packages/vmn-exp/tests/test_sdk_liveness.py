@@ -16,13 +16,12 @@ import time
 
 import pytest
 from bench_timing import fastest
-from exp_helpers import _SRC_PATH, _PY, _bootstrap, _storage
-
-from vmn_exp.snapshot import LocalSnapshotStorage
-from vmn_exp.storage.cached import CachedSnapshotStorage
+from exp_helpers import _PY, _SRC_PATH, _bootstrap, _storage
 from vmn_exp.core import status as st
 from vmn_exp.sdk import start_run
+from vmn_exp.snapshot import LocalSnapshotStorage
 from vmn_exp.storage.areas import local_store_root
+from vmn_exp.storage.cached import CachedSnapshotStorage
 
 NOW = datetime.datetime(2026, 9, 21, 12, 0, 0, tzinfo=datetime.timezone.utc)
 

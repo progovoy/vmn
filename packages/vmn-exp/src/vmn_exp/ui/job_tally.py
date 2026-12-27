@@ -22,8 +22,8 @@ from vmn_exp.core.settle import counted_status
 from vmn_exp.core.status import (
     CREATED,
     FAILED,
-    RUNNING,
     RELEASED,
+    RUNNING,
     STUCK,
     SUCCEEDED,
     parse_iso,

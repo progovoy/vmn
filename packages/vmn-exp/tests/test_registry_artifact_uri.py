@@ -6,7 +6,6 @@ import json
 from types import SimpleNamespace
 
 import pytest
-
 from vmn_exp.registry.store import artifact_uri_of, ensure_model, register_version
 from vmn_exp.storage.local import LocalSnapshotStorage
 

@@ -6,21 +6,20 @@ is written directly, with no heartbeat and no ``running`` state first. A run
 another attempt is still heartbeating (by both clocks), or one that already
 finished, is refused unless forced.
 """
-from datetime import datetime, timezone
 import os
 import time
+from datetime import datetime, timezone
 
 import pytest
 import yaml
 from s3_helpers import cached_host, meta, mocked_bucket, s3_storage
-
 from vmn_exp.core.log import experiment_row
+from vmn_exp.core.real_io import RealClock, RealHost, RealRandom
 from vmn_exp.core.status import RUN_STATE_FILE, load_run_state, status_fields
 from vmn_exp.sdk import manage
 from vmn_exp.sdk.run import Run, _real_process_hooks
 from vmn_exp.snapshot import LocalSnapshotStorage
 from vmn_exp.storage.cached import CachedSnapshotStorage
-from vmn_exp.core.real_io import RealClock, RealHost, RealRandom
 
 APP = "app"
 VERSTR = "0.0.1-dev.aaaaaaa.bbbbbbb"
@@ -244,7 +243,11 @@ def test_finish_and_note_reach_the_remote_with_no_heartbeat(tmp_path, monkeypatc
 
 
 def test_a_refusal_builds_from_a_message_alone_like_any_value_error():
-    from vmn_exp.sdk.manage import FinishRefusedError, ReopenRefusedError, RunRefusedError
+    from vmn_exp.sdk.manage import (
+        FinishRefusedError,
+        ReopenRefusedError,
+        RunRefusedError,
+    )
 
     for cls in (RunRefusedError, FinishRefusedError, ReopenRefusedError):
         err = cls("refused")

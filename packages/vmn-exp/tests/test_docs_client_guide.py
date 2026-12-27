@@ -12,10 +12,10 @@ QUICKSTART = "docs/vmn-exp/README.md"
 GLOSSARY_TERMS = ("verstr", "ref", "outer", "inner", "single", "store",
                   "writer id", "git mode", "git-free", "tree_status")
 
-_SECTION = re.compile(r"^## (.+)$", re.M)
-_TOC_ENTRY = re.compile(r"^- \[([^\]]+)\]\(#([^)]+)\)$", re.M)
+_SECTION = re.compile(r"^## (.+)$", re.MULTILINE)
+_TOC_ENTRY = re.compile(r"^- \[([^\]]+)\]\(#([^)]+)\)$", re.MULTILINE)
 _LINK = re.compile(r"\]\(((?:experiments|sdk)\.md)#([^)]+)\)")
-_PYTHON = re.compile(r"^```python\n(.*?)^```$", re.M | re.S)
+_PYTHON = re.compile(r"^```python\n(.*?)^```$", re.MULTILINE | re.DOTALL)
 
 
 def _read(relpath):

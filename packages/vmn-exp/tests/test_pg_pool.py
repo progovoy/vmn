@@ -9,7 +9,6 @@ psycopg = pytest.importorskip("psycopg")
 pytest.importorskip("psycopg_pool")
 
 from pg_locks import table_locked, terminate, wait_for_waiters  # noqa: E402
-
 from vmn_exp.ui import migrations, pg_pool  # noqa: E402
 from vmn_exp.ui.cache_pg import PostgresStore  # noqa: E402
 from vmn_exp.ui.control_plane_pg import PostgresControlPlane  # noqa: E402
@@ -25,7 +24,7 @@ def in_thread(fn):
         start = time.monotonic()
         try:
             out["value"] = fn()
-        except Exception as exc:  # noqa: BLE001 - the test inspects it
+        except Exception as exc:  # the test inspects it
             out["error"] = exc
         out["elapsed"] = time.monotonic() - start
 

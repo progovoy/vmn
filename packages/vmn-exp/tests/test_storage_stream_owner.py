@@ -13,14 +13,13 @@ from s3_helpers import cached_host, meta, mocked_bucket, s3_storage
 from vmn_exp.core import writer
 from vmn_exp.core.manage import tag_run
 from vmn_exp.core.metric_compact import compact_writer
+from vmn_exp.core.real_io import RealClock, real_io
 from vmn_exp.core.streams import display_writer, stream_key
 from vmn_exp.core.writer import get_writer_id, own_stream
 from vmn_exp.storage import buffered
 from vmn_exp.storage.buffered import BufferedRemoteStorage
 from vmn_exp.storage.cached import CachedSnapshotStorage
 from vmn_exp.storage.local import LocalSnapshotStorage
-from vmn_exp.core.real_io import RealClock
-from vmn_exp.core.real_io import real_io
 from writer_args import process_writer
 
 APP, V = "app", "0.0.1-dev.aaa1111.bbb2222"

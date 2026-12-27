@@ -5,10 +5,9 @@ import asyncio
 import time
 
 import pytest
-
+from vmn_exp.core.real_io import real_io
 from vmn_exp.ui import diag
 from vmn_exp.ui.diag import latency, registry
-from vmn_exp.core.real_io import real_io
 
 
 @pytest.fixture(autouse=True)
@@ -81,7 +80,6 @@ def test_a_loop_probe_sees_a_blocked_event_loop():
 def test_the_server_runs_the_loop_probe_and_reports_both_probes(tmp_path):
     pytest.importorskip("fastapi")
     from fastapi.testclient import TestClient
-
     from vmn_exp.ui.server import create_app
     from vmn_exp.ui.workspaces import WorkspaceManager
 

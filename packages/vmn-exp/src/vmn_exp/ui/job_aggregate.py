@@ -23,8 +23,8 @@ from bisect import bisect_left
 from collections import Counter, namedtuple
 
 from vmn_exp.core.app_settings import check_job_aggregate, job_aggregate_of
-from vmn_exp.core.metric_summary import policy_mix
 from vmn_exp.core.metric_schema import higher_is_better, metric_goal, with_resolved_goals
+from vmn_exp.core.metric_summary import policy_mix
 from vmn_exp.ui.job_rollup_cache import _SplitRollups
 from vmn_exp.ui.job_rollup_payload import count_fields, metric_fields, policy_fields
 from vmn_exp.ui.job_units import UnitSpec, UnitValue, carriers_below, jobs_above

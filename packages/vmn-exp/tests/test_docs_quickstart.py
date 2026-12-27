@@ -7,7 +7,6 @@ import re
 import subprocess
 
 from exp_helpers import _PROJECT_ROOT, _PY, _SRC_PATH, _storage
-
 from vmn_exp.sdk.reader import list_runs
 
 DOCS_README = "docs/vmn-exp/README.md"
@@ -15,7 +14,7 @@ PACKAGE_README = "packages/vmn-exp/README.md"
 QUICKSTARTS = (DOCS_README, PACKAGE_README)
 QUICKSTART_APP = "my_app"
 
-FENCE = re.compile(r"^```(\w*)\n(.*?)^```", re.M | re.S)
+FENCE = re.compile(r"^```(\w*)\n(.*?)^```", re.MULTILINE | re.DOTALL)
 UI_COMMAND = re.compile(r"^vmn-exp ui\b")
 PIP_INSTALL = re.compile(r"^pip install\b")
 

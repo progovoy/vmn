@@ -1,6 +1,5 @@
 """ControlPlaneStore contract, on SQLite and Postgres."""
 import pytest
-
 from vmn_exp.ui.control_plane import SQLiteControlPlane
 
 

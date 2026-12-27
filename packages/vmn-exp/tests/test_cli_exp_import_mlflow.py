@@ -12,7 +12,6 @@ Tests cover:
 """
 from __future__ import annotations
 
-import os
 import sys
 import time
 import types
@@ -24,9 +23,9 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from bench_timing import fastest
 from mlflow_fixtures import MlflowFixtureBuilder
-from vmn_exp.storage.local import LocalSnapshotStorage
 from vmn_exp.cli.checkout_store import CwdCheckout
 from vmn_exp.core.real_io import real_io
+from vmn_exp.storage.local import LocalSnapshotStorage
 
 # ---------------------------------------------------------------------------
 # Constants
@@ -364,7 +363,7 @@ def test_exit_1_on_failure(tmp_path, capsys):
 
 
 # ---------------------------------------------------------------------------
-# 8. Bench: 1k runs × 1k steps (must complete in < 60 s)
+# 8. Bench: 1k runs x 1k steps (must complete in < 60 s)
 # ---------------------------------------------------------------------------
 
 @pytest.mark.serial

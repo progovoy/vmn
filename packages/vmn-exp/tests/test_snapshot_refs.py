@@ -1,9 +1,8 @@
 """vmn's ``resolve_snapshot_ref`` behaves exactly like vmn-exp's ``_resolve_verstr``."""
 import pytest
-
-from vmn_exp.core.resolve_ref import _resolve_verstr
 from version_stamp.snapshot.local_store import LocalRecordStore
 from version_stamp.snapshot.refs import resolve_snapshot_ref
+from vmn_exp.core.resolve_ref import _resolve_verstr
 
 RESOLVERS = pytest.mark.parametrize("resolve", [resolve_snapshot_ref, _resolve_verstr])
 

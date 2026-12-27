@@ -6,7 +6,6 @@ import json
 import threading
 
 import pytest
-
 from vmn_exp.core import series_reader
 from vmn_exp.core.index_logs import update_logs
 from vmn_exp.core.index_record import new_record

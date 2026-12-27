@@ -6,8 +6,15 @@ from unittest.mock import MagicMock
 import pytest
 import yaml
 from s3_helpers import meta
-from supervisor_fakes import APP, V, WAIT_SEC, FakeRemote, FakeWait, local_first, remote_state
-
+from supervisor_fakes import (
+    APP,
+    WAIT_SEC,
+    FakeRemote,
+    FakeWait,
+    V,
+    local_first,
+    remote_state,
+)
 from vmn_exp.cli import supervisor
 from vmn_exp.cli.supervisor import supervision_guard
 from vmn_exp.cli.supervisor_state import StateUploads

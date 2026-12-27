@@ -1,13 +1,12 @@
 """``subtree_rows_direct``: an outer run's rows found through its child
 markers — no listing of the app's records, so an outer run's page answers
 while the index of a 46k-run store is still loading."""
-from datetime import datetime, timezone
 import threading
 import time
+from datetime import datetime, timezone
 
 import pytest
 import yaml
-
 from vmn_exp.core.status import RUN_STATE_FILE
 from vmn_exp.core.subtree_direct import subtree_rows_direct
 from vmn_exp.core.tree import annotate_rows

@@ -11,9 +11,8 @@ from bench_timing import fastest, fastest_each
 from fakes.clock import FakeClock
 from leaderboard_fleet import T0, finished, running
 from search_fleet import TextFleet
-from vmn_exp.ui.search_index import SearchIndex
-
 from vmn_exp.ui import leaderboard_cache as lb
+from vmn_exp.ui.search_index import SearchIndex
 
 JOBS, TRIALS, SINGLES = 20, 4500, 10_000
 N = JOBS * (TRIALS + 1) + SINGLES

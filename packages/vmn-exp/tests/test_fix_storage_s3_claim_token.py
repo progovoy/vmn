@@ -2,9 +2,8 @@
 claimer's token, so a claimer that crashed before writing the metadata can
 resume its own claim — and nobody else's (S3, GCS and Azure alike)."""
 import pytest
-from s3_helpers import mocked_bucket, s3_storage
-
 from object_store_fakes import FakeContainerClient, FakeGCSClient, MatchConditions
+from s3_helpers import mocked_bucket, s3_storage
 from vmn_exp.storage.s3_records import CLAIM_FILE
 
 APP = "app"

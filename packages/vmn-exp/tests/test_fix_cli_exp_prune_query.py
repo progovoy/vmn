@@ -11,10 +11,8 @@ Semantics (decision D17):
 - preview lists at most 20 runs, then "... and N more"
 """
 import yaml
-import pytest
 from exp_helpers import _bootstrap, _exp, _storage
 from version_stamp.core.utils import now_iso
-
 
 # ---- helpers ----------------------------------------------------------------
 

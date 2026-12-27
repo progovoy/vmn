@@ -5,10 +5,9 @@ import os
 import pytest
 import yaml
 from exp_helpers import _storage
-
-from vmn_exp.snapshot import LocalSnapshotStorage, _resolve_verstr
 from vmn_exp.core import index as experiment_index
 from vmn_exp.core.refs import resolve_experiment
+from vmn_exp.snapshot import LocalSnapshotStorage, _resolve_verstr
 
 APP_RUNS = [
     ("0.0.1-dev.aaaa111.bbbb222", "2026-09-21T12:00:01Z"),

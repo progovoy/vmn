@@ -6,7 +6,6 @@ import logging
 import threading
 
 import pytest
-
 from object_store_fakes import FakeContainerClient, FakeGCSClient, MatchConditions
 from vmn_exp.storage.object_client import ObjectClient
 

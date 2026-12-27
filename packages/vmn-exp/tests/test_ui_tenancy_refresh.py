@@ -9,9 +9,9 @@ from vmn_exp.core.real_io import RealClock
 
 pytest.importorskip("psycopg")
 
-from vmn_exp.storage.areas import RUNS  # noqa: E402
-from vmn_exp.storage.open import open_storage  # noqa: E402
-from vmn_exp.ui.tenancy import org_context  # noqa: E402
+from vmn_exp.storage.areas import RUNS
+from vmn_exp.storage.open import open_storage
+from vmn_exp.ui.tenancy import org_context
 
 APP = "app"
 V = "0.0.1-dev.abc.r1"

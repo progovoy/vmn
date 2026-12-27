@@ -4,9 +4,9 @@ conf / store settings schema plus what its runs declare, and its
 default pages warm."""
 from test_ui_board_warm import DEFAULT, TOPS, _Builds, _fleet, frozen  # noqa: F401
 from vmn_exp.core.metric_schema import effective_schema
+from vmn_exp.core.real_io import real_io
 from vmn_exp.ui.job_rollup_cache import JobRollupCache
 from vmn_exp.ui.leaderboard_cache import LeaderboardCache
-from vmn_exp.core.real_io import real_io
 
 SCHEMA = {"loss": {"goal": "min"}, "acc": {"goal": "max"}}
 UI = {"progress": {"done": "acc", "total": "loss"}}
@@ -17,7 +17,7 @@ def _request_inputs(snap):
     return board, effective_schema(SCHEMA, board.declared_schema())
 
 
-def test_a_warmed_generation_answers_a_request_under_the_apps_settings(frozen, monkeypatch):
+def test_a_warmed_generation_answers_a_request_under_the_apps_settings(frozen, monkeypatch):  # noqa: F811
     snap = _fleet().snapshot()
     cache = LeaderboardCache(conf_of=lambda s: (SCHEMA, UI))
     builds = _Builds(monkeypatch)
@@ -33,7 +33,7 @@ def test_a_warmed_generation_answers_a_request_under_the_apps_settings(frozen, m
     assert builds.calls == []
 
 
-def test_without_settings_the_warm_up_sorts_by_what_runs_declare(frozen, monkeypatch):
+def test_without_settings_the_warm_up_sorts_by_what_runs_declare(frozen, monkeypatch):  # noqa: F811
     snap = _fleet().snapshot()
     cache = LeaderboardCache()
     cache.warm(snap)

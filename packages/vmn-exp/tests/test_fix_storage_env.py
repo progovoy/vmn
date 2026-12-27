@@ -4,7 +4,6 @@ A pod has no conf.yml and often no git checkout: ``VMN_EXPERIMENT_BUCKET`` /
 ``VMN_EXPERIMENT_PREFIX`` / ``VMN_EXPERIMENT_ENDPOINT_URL`` let both the CLI and
 ``start_run()`` record straight to S3.
 """
-from vmn_exp.storage.uri import s3_uri
 import os
 from types import SimpleNamespace
 
@@ -12,14 +11,14 @@ import boto3
 import pytest
 import yaml
 from moto import mock_aws
-
-from vmn_exp.snapshot import open_storage
+from vmn_exp.core.real_io import RealClock, real_io
 from vmn_exp.core.writer import (
     merge_conf_into_params,
     merge_env_into_params,
 )
 from vmn_exp.sdk import start_run
-from vmn_exp.core.real_io import RealClock, real_io
+from vmn_exp.snapshot import open_storage
+from vmn_exp.storage.uri import s3_uri
 
 BUCKET = "ml-exps"
 ENV_KEYS = (

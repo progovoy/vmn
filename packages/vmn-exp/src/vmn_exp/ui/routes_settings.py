@@ -6,7 +6,6 @@ parses to and who wrote it last. Reads need ``viewer``, writes ``editor``
 (like reports and comments); writes are refused under ``--read-only``.
 """
 from fastapi import HTTPException, Request
-
 from vmn_exp.core.app_settings import SettingsError, check_settings, parse_settings
 from vmn_exp.core.app_settings_store import (
     read_settings_text,

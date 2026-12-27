@@ -6,12 +6,12 @@ import textwrap
 import pytest
 import yaml
 from exp_helpers import _PY, _SRC_PATH
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.core.status import load_run_state
 from vmn_exp.sdk import run as run_module
 from vmn_exp.sdk import start_run
 from vmn_exp.sdk.ranks import NoOpRun
 from vmn_exp.snapshot import open_storage
-from vmn_exp.core.real_io import RealClock
 
 VERSTR = "0.0.1-dev.abc1234.def5678"
 

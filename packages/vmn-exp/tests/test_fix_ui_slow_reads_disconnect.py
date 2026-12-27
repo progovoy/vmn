@@ -8,7 +8,6 @@ import pytest
 
 pytest.importorskip("fastapi")
 from fastapi import Request
-
 from vmn_exp.ui.slow_reads import slow_read
 
 

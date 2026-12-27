@@ -4,15 +4,14 @@ import pytest
 
 pytest.importorskip("fastapi")
 
-from fastapi import FastAPI  # noqa: E402
-from fastapi.testclient import TestClient  # noqa: E402
-
-from vmn_exp.core.index import direct_snapshot  # noqa: E402
-from vmn_exp.core.writer import append_to_log, create_log_entry, flush_log  # noqa: E402
-from vmn_exp.snapshot import LocalSnapshotStorage  # noqa: E402
-from vmn_exp.ui import routes_search  # noqa: E402
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+from vmn_exp.core.index import direct_snapshot
 from vmn_exp.core.real_io import RealClock
 from vmn_exp.core.status import MIN_STALE_SEC
+from vmn_exp.core.writer import append_to_log, create_log_entry, flush_log
+from vmn_exp.snapshot import LocalSnapshotStorage
+from vmn_exp.ui import routes_search
 from writer_args import process_writer
 
 APP = "app"

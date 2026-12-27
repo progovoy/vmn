@@ -5,7 +5,6 @@ import datetime
 import random
 
 import pytest
-
 from fakes.clock import FakeClock
 from leaderboard_fleet import T0, Fleet, finished, running
 from vmn_exp.ui import leaderboard_cache as lb

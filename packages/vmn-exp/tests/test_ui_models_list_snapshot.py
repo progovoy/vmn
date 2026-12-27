@@ -8,12 +8,15 @@ import pytest
 
 pytest.importorskip("fastapi")
 
-from models_registry_fixture import (  # noqa: E402
-    MODELS, build_registry, registry_reads, store_client, store_storage,
+from models_registry_fixture import (
+    MODELS,
+    build_registry,
+    registry_reads,
+    store_client,
+    store_storage,
 )
-
-from vmn_exp.registry.store import ensure_model, register_version  # noqa: E402
-from vmn_exp.ui import registry_snapshot  # noqa: E402
+from vmn_exp.registry.store import ensure_model, register_version
+from vmn_exp.ui import registry_snapshot
 
 RECORD_READS = ("load_file", "load_logs_by_writer")  # a model's header, log, versions
 

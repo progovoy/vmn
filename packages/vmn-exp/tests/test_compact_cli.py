@@ -2,16 +2,15 @@
 writers that died before compacting; a rewind of a finished run rebuilds it
 (plan 12 §6, §5.2)."""
 import datetime
+import time
 
 import yaml
 from exp_helpers import _bootstrap, _exp, _experiment, _storage, extract_dev_verstr
-
 from vmn_exp.core.log import metric_series
 from vmn_exp.core.metric_compact import compact_record, record_compacted
 from vmn_exp.core.metric_files import is_indexed_file
 from vmn_exp.core.metric_stream import MetricWriter
 from vmn_exp.core.status import RUN_STATE_FILE
-import time
 
 T0 = 1_767_225_600_000_000
 

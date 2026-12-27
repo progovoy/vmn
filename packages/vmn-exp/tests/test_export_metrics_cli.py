@@ -2,13 +2,12 @@
 value)`` of runs' metric series, as Parquet (pyarrow) or CSV (plan 12 §8.3)."""
 import csv
 import sys
+import time
 
 import pytest
 from exp_helpers import _bootstrap, _exp, _experiment, _storage, extract_dev_verstr
-
 from vmn_exp.core.metric_stream import MetricWriter
 from vmn_exp.core.series_reader import SeriesReader
-import time
 
 T0 = 1_767_225_600_000_000
 COLUMNS = ["run", "writer", "key", "step", "ts", "value"]

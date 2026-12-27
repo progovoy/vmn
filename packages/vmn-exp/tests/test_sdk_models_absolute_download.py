@@ -7,7 +7,6 @@ import sys
 import boto3
 import pytest
 from s3_helpers import BUCKET, mocked_bucket
-
 from vmn_exp.sdk.models import download_model, register_model
 from vmn_exp.storage.local import LocalSnapshotStorage
 
@@ -42,7 +41,7 @@ def test_a_file_uri_is_read_from_disk(tmp_path):
 
 def test_a_missing_absolute_path_names_it(tmp_path):
     storage = _registered(tmp_path, "/no/such/clf.pt")
-    with pytest.raises(FileNotFoundError, match="'/no/such/clf.pt' not found") as err:
+    with pytest.raises(FileNotFoundError, match=r"'/no/such/clf\.pt' not found") as err:
         download_model("clf@1", storage=storage, record=False)
     assert "in storage" not in str(err.value)
 

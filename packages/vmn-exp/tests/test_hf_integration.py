@@ -12,7 +12,6 @@ import unittest.mock as mock
 
 import pytest
 
-
 # ---------------------------------------------------------------------------
 # Lazy-import boundary tests (no transformers needed)
 # ---------------------------------------------------------------------------
@@ -221,7 +220,6 @@ def test_callback_not_doubled_on_autolog():
         import vmn_exp.integrations.hf as hf_mod
         hf_mod._vmn_callback_class = None
 
-        from vmn_exp.sdk import autolog, autolog_disable
         from vmn_exp.sdk.autolog_hf import _maybe_add_callback
 
         # Simulate patching by applying _discover_hf and then calling _maybe_add_callback
@@ -277,25 +275,22 @@ def test_real_hf_trainer_autologs(tmp_path, monkeypatch):
     Uses VMN_SNAPSHOT_METADATA + VMN_EXPERIMENT_DIR so no Docker / git repo
     is required for this standalone test.
     """
-    import warnings
-
     # Disable TF backend before any transformers import to avoid Keras 3 conflict.
     import os as _os
+    import warnings
     _os.environ["USE_TF"] = "0"
 
     pytest.importorskip("transformers")
     torch = pytest.importorskip("torch")
     import yaml
-
-    from transformers import (  # noqa: PLC0415
+    from transformers import (
         BertConfig,
         BertForMaskedLM,
         Trainer,
         TrainingArguments,
     )
-
-    from vmn_exp.sdk import autolog, autolog_disable, start_run  # noqa: E402
-    from vmn_exp.sdk.reader import get_run, list_runs  # noqa: E402
+    from vmn_exp.sdk import autolog, autolog_disable, start_run
+    from vmn_exp.sdk.reader import get_run, list_runs
 
     # -- git-free setup -------------------------------------------------------
     image = tmp_path / "image"
@@ -360,7 +355,7 @@ def test_real_hf_trainer_autologs(tmp_path, monkeypatch):
         autolog_disable()
 
     # -- read back the recorded run -------------------------------------------
-    from vmn_exp.storage.local import LocalSnapshotStorage  # noqa: E402
+    from vmn_exp.storage.local import LocalSnapshotStorage
 
     storage = LocalSnapshotStorage(str(exp_dir), area="runs")
     detail = get_run("hf_autolog_test", verstr, storage=storage)
@@ -379,7 +374,7 @@ def test_real_hf_trainer_autologs(tmp_path, monkeypatch):
     )
 
     # Query language: metrics."train/loss" > 0 must match
-    from vmn_exp.core.query import compile_query  # noqa: E402
+    from vmn_exp.core.query import compile_query
 
     rows = list_runs("hf_autolog_test", storage=storage)
     assert rows, "no runs returned by list_runs"
@@ -395,7 +390,6 @@ def test_vmn_callback_log_checkpoints_uploads_saved_checkpoint_dir(
     """on_save with log_checkpoints=True uploads the just-saved checkpoint dir
     into a real git-free run (and not older checkpoints)."""
     import yaml
-
     from vmn_exp.sdk import start_run
     from vmn_exp.sdk.reader import get_run
     from vmn_exp.storage.local import LocalSnapshotStorage

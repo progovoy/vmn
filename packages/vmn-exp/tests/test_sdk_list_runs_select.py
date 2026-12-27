@@ -6,7 +6,6 @@ import dataclasses
 import os
 
 import pytest
-
 import vmn_exp.core.index as experiment_index
 from vmn_exp.core.load_progress import IndexingWarning
 from vmn_exp.sdk import reader

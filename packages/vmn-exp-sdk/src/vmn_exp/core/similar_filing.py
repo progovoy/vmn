@@ -73,10 +73,11 @@ def _commands_moved(conn, app, states):
     return {key: states[key] for key, (cmd,) in filed.items() if cmd != named[key]}
 
 
+_NO_LOCK = contextlib.nullcontext()
 FILE_CHUNK = 500  # runs :func:`file_lean` files per write transaction
 
 
-def lean_entries(conn, app, lock=contextlib.nullcontext()):
+def lean_entries(conn, app, lock=_NO_LOCK):
     """``({key: seqs}, entries, {key: command})`` of *app*'s runs, read from
     the lean tables in one transaction (under *lock*); *entries* yields their
     ``(key, doc)``, letting go of each run's lean row as it does."""
@@ -94,7 +95,7 @@ def lean_entries(conn, app, lock=contextlib.nullcontext()):
     return seqs, entries(), commands
 
 
-def file_lean(conn, app, lock=contextlib.nullcontext()):
+def file_lean(conn, app, lock=_NO_LOCK):
     """Refile every run of *app* from the index's lean tables (``exp_rows``,
     ``exp_sides``, ``exp_index_state``), :data:`FILE_CHUNK` runs per write
     transaction — skipping a run saved since they were read (its save filed

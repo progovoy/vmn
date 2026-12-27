@@ -6,12 +6,11 @@ from datetime import datetime, timezone
 import pytest
 from fakes.clock import FakeClock
 from s3_helpers import mocked_bucket, s3_storage
-
 from vmn_exp.core.index import ExperimentIndex
 from vmn_exp.core.log import load_log, metric_series
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.snapshot import open_storage
 from vmn_exp.ui.readers.parsed_logs import ParsedLogs
-from vmn_exp.core.real_io import RealClock
 
 APP = "app"
 V = "1.0.0-dev.a"

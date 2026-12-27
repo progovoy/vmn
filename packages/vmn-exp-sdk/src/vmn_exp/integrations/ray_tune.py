@@ -25,7 +25,7 @@ worker-side autolog is deferred; this is driver-only.
 from __future__ import annotations
 
 import logging
-from typing import Any, Dict, Optional
+from typing import Any
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -58,13 +58,13 @@ _RAY_BOOKKEEPING_KEYS = frozenset(
 )
 
 
-def _flatten_dict(d: Dict[str, Any], prefix: str = "") -> Dict[str, Any]:
+def _flatten_dict(d: dict[str, Any], prefix: str = "") -> dict[str, Any]:
     """Return a flat copy of *d* with nested keys joined by '.'.
 
     >>> _flatten_dict({"model": {"depth": 3}, "lr": 0.01})
     {'model.depth': 3, 'lr': 0.01}
     """
-    out: Dict[str, Any] = {}
+    out: dict[str, Any] = {}
     for key, value in d.items():
         full_key = f"{prefix}.{key}" if prefix else key
         if isinstance(value, dict):
@@ -74,7 +74,7 @@ def _flatten_dict(d: Dict[str, Any], prefix: str = "") -> Dict[str, Any]:
     return out
 
 
-def _filter_bookkeeping(result: Dict[str, Any]) -> Dict[str, Any]:
+def _filter_bookkeeping(result: dict[str, Any]) -> dict[str, Any]:
     """Return *result* with Ray bookkeeping keys removed.
 
     Numeric coercion and bool/non-numeric dropping are left to the SDK's
@@ -100,15 +100,15 @@ class TuneRecorder:
 
     def __init__(
         self,
-        app_name: Optional[str] = None,
-        experiment_name: Optional[str] = None,
+        app_name: str | None = None,
+        experiment_name: str | None = None,
         **start_run_kwargs: Any,
     ) -> None:
         self._app_name = app_name
         self._experiment_name = experiment_name
         self._kwargs = start_run_kwargs
         self._outer_run: Any = None
-        self._trial_runs: Dict[str, Any] = {}
+        self._trial_runs: dict[str, Any] = {}
 
     # ------------------------------------------------------------------
     # Outer run management
@@ -130,7 +130,7 @@ class TuneRecorder:
     # Trial lifecycle hooks
     # ------------------------------------------------------------------
 
-    def on_trial_start(self, trial_id: str, config: Dict[str, Any]) -> None:
+    def on_trial_start(self, trial_id: str, config: dict[str, Any]) -> None:
         """Open an inner run for *trial_id*, parented to the outer run.
 
         *config* is flattened (nested dicts joined with '.') and recorded as
@@ -150,7 +150,7 @@ class TuneRecorder:
         )
         self._trial_runs[trial_id] = inner
 
-    def on_trial_result(self, trial_id: str, result: Dict[str, Any]) -> None:
+    def on_trial_result(self, trial_id: str, result: dict[str, Any]) -> None:
         """Log numeric metrics from a Ray result dict to the trial's inner run.
 
         ``training_iteration`` (when present) is used as the step counter.
@@ -204,7 +204,7 @@ class TuneRecorder:
     # Context manager support
     # ------------------------------------------------------------------
 
-    def __enter__(self) -> "TuneRecorder":
+    def __enter__(self) -> TuneRecorder:
         return self
 
     def __exit__(self, exc_type: Any, exc_val: Any, exc_tb: Any) -> None:
@@ -222,7 +222,7 @@ def _build_callback_class() -> Any:
     if cached is not None:
         return cached
 
-    import ray.tune  # noqa: PLC0415  — intentionally deferred
+    import ray.tune
 
     class VmnTuneCallback(ray.tune.Callback):
         """Bridges Ray Tune driver callback hooks to :class:`TuneRecorder`.
@@ -233,7 +233,7 @@ def _build_callback_class() -> Any:
             tune.run(..., callbacks=[make_callback(recorder)])
         """
 
-        def __init__(self, rec: "TuneRecorder") -> None:
+        def __init__(self, rec: TuneRecorder) -> None:
             self._rec = rec
 
         def on_trial_start(self, iteration, trials, trial, **info):

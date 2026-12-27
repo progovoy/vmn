@@ -2,8 +2,7 @@
 (plan 44 G10), so its timing is tested without sleeping."""
 import pytest
 from fakes.clock import FakeClock
-from test_fix_sysmetrics import _FakeProc, _fake_psutil, _use
-
+from test_fix_sysmetrics import _fake_psutil, _FakeProc, _use
 from vmn_exp.sdk import sysmetrics
 
 
@@ -62,7 +61,7 @@ def test_tree_walk_is_skipped_until_its_duty_cycle_allows(monkeypatch):
 
 def test_sampler_waits_out_the_priming_interval_on_its_clock(monkeypatch):
     clock = _SleepRecordingClock()
-    monkeypatch.setattr(sysmetrics, "build_collector", lambda pid, clock: (lambda: {}))
+    monkeypatch.setattr(sysmetrics, "build_collector", lambda pid, clock: (dict))
     sampler = sysmetrics.Sampler(lambda values: None, False, clock=clock)
 
     sampler._build()  # what the init thread of an enabled sampler runs

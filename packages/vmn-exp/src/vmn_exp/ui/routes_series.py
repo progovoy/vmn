@@ -26,7 +26,6 @@ metric names (``prefix``, ``offset``, ``limit``).
 from concurrent.futures import ThreadPoolExecutor
 
 from fastapi import HTTPException, Request
-
 from vmn_exp.storage.thread_context import in_caller_context
 from vmn_exp.ui.auth.authz import require
 from vmn_exp.ui.auth.principal import VIEWER

@@ -21,7 +21,7 @@ _LOGGER = logging.getLogger("vmn_exp.ui")
 
 
 class UtcFormatter(logging.Formatter):
-    def formatTime(self, record, datefmt=None):  # noqa: N802 (logging's name)
+    def formatTime(self, record, datefmt=None):  # logging's name
         return utc_stamp(record.created)
 
 

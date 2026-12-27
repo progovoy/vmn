@@ -8,15 +8,14 @@ import re
 
 from fastapi import HTTPException, Request
 from fastapi.responses import JSONResponse
-
 from vmn_exp.reports import published, store
 from vmn_exp.reports.log import set_archived, set_pinned, set_title
 from vmn_exp.ui.auth.authz import require
 from vmn_exp.ui.auth.principal import ADMIN, EDITOR, VIEWER
 from vmn_exp.ui.http_params import page_of
-from vmn_exp.ui.security import safe_app_name
 from vmn_exp.ui.reports_publish import validate_publish
 from vmn_exp.ui.request_author import author_of
+from vmn_exp.ui.security import safe_app_name
 
 RID_RE = re.compile(r"^r[a-z2-7]{1,64}$")
 

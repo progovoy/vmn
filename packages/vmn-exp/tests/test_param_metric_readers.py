@@ -3,15 +3,14 @@ is a metric — the board's common metrics, a run's objectives (similar runs,
 baselines) and the run detail payload key on the logged metric, not the
 shared name."""
 from test_ui_diff_summary import _log_metrics, _log_params, _save_exp
-
 from vmn_exp.core.fold import fold_log
 from vmn_exp.core.index import snapshot_of_folds
 from vmn_exp.core.log import experiment_row
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.core.similar_profile import objective_names
 from vmn_exp.snapshot import LocalSnapshotStorage
 from vmn_exp.ui.leaderboard_facets import Facets
 from vmn_exp.ui.readers.experiment_detail import experiment_detail
-from vmn_exp.core.real_io import RealClock
 
 LOG = [
     {"timestamp": "2026-01-01T00:00:01Z", "type": "params", "params": {"acc": 3, "lr": 0.01}},

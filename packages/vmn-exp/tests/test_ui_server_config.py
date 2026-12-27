@@ -1,11 +1,12 @@
 import argparse
+import dataclasses
 
 import pytest
 
 pytest.importorskip("fastapi")
 
-from vmn_exp.ui.config import ConfigError, load_config, resolve_config
 from vmn_exp.core.real_io import RealRandom
+from vmn_exp.ui.config import ConfigError, load_config, resolve_config
 
 FULL = """
 server:
@@ -63,7 +64,7 @@ def test_parses_every_key(tmp_path):
     ws = cfg.workspaces[0]
     assert (ws.name, ws.store, ws.downloads, ws.reconcile_sec) == (
         "ml-team", "file:///tmp/s", "redirect", 60)
-    with pytest.raises(Exception):
+    with pytest.raises(dataclasses.FrozenInstanceError):
         cfg.db = "x"  # frozen
 
 

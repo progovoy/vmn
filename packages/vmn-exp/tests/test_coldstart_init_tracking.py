@@ -3,7 +3,6 @@
 Unit tests on fakes: no git, no Docker.
 """
 import pytest
-
 from vmn_exp.gitmode.coldstart import init_tracking
 
 

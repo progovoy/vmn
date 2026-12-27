@@ -1,6 +1,5 @@
 """Query-language fixes: scientific notation, bounded nesting, list contains."""
 import pytest
-
 from vmn_exp.core.query import QueryError, compile_query, filter_rows
 
 

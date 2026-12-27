@@ -5,12 +5,11 @@ import os
 import boto3
 import pytest
 from moto import mock_aws
-
+from vmn_exp.core.real_io import RealClock, real_io
 from vmn_exp.registry.store import ensure_model, register_version
 from vmn_exp.storage.local import LocalSnapshotStorage
 from vmn_exp.storage.open import open_storage
 from vmn_exp.storage.s3 import S3SnapshotStorage
-from vmn_exp.core.real_io import RealClock, real_io
 
 REAL_APPS = ["my_app", "root/svc"]
 
@@ -63,7 +62,6 @@ def test_cached_storage_merges_local_and_remote_apps(bucket, tmp_path):
 def test_file_store_workspace_lists_its_apps(tmp_path):
     pytest.importorskip("fastapi")
     from fastapi.testclient import TestClient
-
     from vmn_exp.ui.server import create_app
     from vmn_exp.ui.workspaces import WorkspaceManager
 

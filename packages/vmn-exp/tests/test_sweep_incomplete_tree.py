@@ -8,6 +8,7 @@ the sweep outer's row as ``sweep_planned`` (from the metadata's ``sweep`` spec),
 and :mod:`vmn_exp.core.tree` stays pure: it reads only the rows.
 """
 from datetime import datetime, timezone
+
 from vmn_exp.core.log import experiment_row
 from vmn_exp.core.status import CREATED, FAILED, RUNNING, SUCCEEDED
 from vmn_exp.core.sweep.spec import parse_spec, planned_trials

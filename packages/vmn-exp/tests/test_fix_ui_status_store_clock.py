@@ -5,12 +5,11 @@ import time
 
 import pytest
 from test_fix_exp_status_store_clock import _running, _write_run
-
 from vmn_exp.storage.local import LocalSnapshotStorage
 
 fastapi = pytest.importorskip("fastapi")
-from fastapi.testclient import TestClient
-from vmn_exp.core.real_io import real_io
+from fastapi.testclient import TestClient  # noqa: E402
+from vmn_exp.core.real_io import real_io  # noqa: E402
 
 API = "/api/v1/workspaces/main/apps"
 

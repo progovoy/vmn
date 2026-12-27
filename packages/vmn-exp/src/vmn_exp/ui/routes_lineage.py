@@ -14,13 +14,12 @@ requests share one build. The payloads are :func:`vmn_exp.sdk.reader.get_lineage
 import threading
 
 from fastapi import HTTPException, Request
-
-from vmn_exp.ui.auth.authz import require
-from vmn_exp.ui.auth.principal import VIEWER
 from vmn_exp.core.lineage import DEFAULT_LIMIT, LineageIndex
 from vmn_exp.core.status import MIN_STALE_SEC
 from vmn_exp.registry.lineage import run_lineage, version_lineage
 from vmn_exp.registry.names import valid_model_name
+from vmn_exp.ui.auth.authz import require
+from vmn_exp.ui.auth.principal import VIEWER
 from vmn_exp.ui.leaderboard_delta import changed_slots, delta_limit, left_rows
 from vmn_exp.ui.memo import LRU
 from vmn_exp.ui.responses import json_response

@@ -2,6 +2,7 @@
 whatever code the child exited with; the real exit code is kept. The run
 state's ``end_reason`` is the one record of why it ended."""
 from datetime import datetime, timezone
+
 from vmn_exp.core.status import FAILED, STOPPED, SUCCEEDED, derive_status, status_fields
 
 

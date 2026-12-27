@@ -5,29 +5,28 @@ verstr scheme, same ``metadata.yml``, same per-writer log, same
 ``run_state.yml`` — so every reader (``vmn exp list/show``, the dashboard) works
 on it with no changes.
 """
-from datetime import datetime, timezone
 import logging
 import os
 import subprocess
 import sys
 import time
+from datetime import datetime, timezone
 
 import pytest
 import yaml
 from exp_helpers import (
-    _SRC_PATH,
     _PY,
+    _SRC_PATH,
     _bootstrap,
     _experiment,
     _storage,
     extract_dev_verstr,
 )
-
-from vmn_exp.core import status as st
 from version_stamp.core.constants import VMN_USER_NAME
+from vmn_exp.core import status as st
+from vmn_exp.core.real_io import real_io
 from vmn_exp.core.status import RUN_STATE_FILE, load_run_state
 from vmn_exp.sdk import Run, start_run
-from vmn_exp.core.real_io import real_io
 
 _RUN_STATE_KEYS = {
     "state",
@@ -62,7 +61,7 @@ def _meta(app_layout, verstr):
 
 def _sdk_script(app_name, body):
     """A python -c program that drives the SDK with no vmn CLI involvement."""
-    return "from vmn_exp.sdk import start_run\nAPP = %r\n%s" % (app_name, body)
+    return f"from vmn_exp.sdk import start_run\nAPP = {app_name!r}\n{body}"
 
 
 def _run_python(app_layout, script):

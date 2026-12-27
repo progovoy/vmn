@@ -8,8 +8,15 @@ import threading
 import time
 
 import pytest
-
-from journal_index_helpers import APP, FINISHED, Clock, FakeJournal, Spy, make, settle, storage
+from journal_index_helpers import (
+    APP,
+    Clock,
+    FakeJournal,
+    Spy,
+    make,
+    settle,
+    storage,
+)
 from vmn_exp.core import index_derive, index_store_schema, sqlite_files
 from vmn_exp.core.fold import fold_log
 from vmn_exp.core.index import ExperimentIndex

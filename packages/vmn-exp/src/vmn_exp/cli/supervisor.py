@@ -13,10 +13,10 @@ import signal
 import sys
 import threading
 
+from version_stamp.api import VMN_LOGGER
 from vmn_exp.core.background import Coalescing
 from vmn_exp.core.best_effort import BestEffort
 from vmn_exp.core.final_retry import FinalRetry
-from version_stamp.api import VMN_LOGGER
 
 # Signals a scheduler, a terminal or an operator uses to stop a job.
 FORWARDED_SIGNALS = ("SIGTERM", "SIGINT", "SIGHUP")

@@ -1,6 +1,5 @@
 """MetricWriter (plan 12 §4.1): per-key buffers, one block per flush."""
 import pytest
-
 from vmn_exp.core.metric_block import decode_blocks
 from vmn_exp.core.metric_stream import MetricWriter, stepless_twin
 

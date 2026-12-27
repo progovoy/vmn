@@ -7,14 +7,14 @@ from test_index_upgrade_derived import _as_older_derived
 from vmn_exp.core.index import ExperimentIndex
 
 
-def _offloaded(live_store, db, clock):
+def _offloaded(live_store, db, clock):  # noqa: F811
     index = ExperimentIndex(live_store.st, APP, cache_path=db, full_sweep_sec=FULL_SWEEP_SEC,
                             clock=clock)
     assert index.use_io_process()
     return index
 
 
-def test_an_offloaded_index_re_derives_in_the_helper(live_store, clock, fs_calls, tmp_path):
+def test_an_offloaded_index_re_derives_in_the_helper(live_store, clock, fs_calls, tmp_path):  # noqa: F811
     db = str(tmp_path / "idx.sqlite")
     first = _offloaded(live_store, db, clock)
     first.refresh()

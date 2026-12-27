@@ -4,11 +4,10 @@ import os
 import sqlite3
 
 import pytest
-
-from vmn_exp.snapshot import open_storage
 from vmn_exp.core import sqlite_conn
 from vmn_exp.core.index import ExperimentIndex, direct_rows
 from vmn_exp.core.real_io import RealClock
+from vmn_exp.snapshot import open_storage
 
 APP = "app"
 

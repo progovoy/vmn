@@ -1,12 +1,10 @@
 """An abandoned revision claim (claimed, body never written) never blocks saves."""
 import pytest
 from s3_helpers import mocked_bucket, s3_storage
-
+from vmn_exp.core.real_io import RealRandom, real_io
 from vmn_exp.reports import store as rstore
 from vmn_exp.storage.areas import REPORTS
 from vmn_exp.storage.local import LocalSnapshotStorage
-from vmn_exp.core.real_io import RealRandom
-from vmn_exp.core.real_io import real_io
 
 
 @pytest.fixture(autouse=True)

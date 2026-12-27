@@ -8,15 +8,11 @@ import os
 import subprocess
 
 from exp_helpers import _PY, _SRC_PATH, _bootstrap, _storage
-
 from vmn_exp.core.output_log import OUTPUT_LOG_PATH
 
 
 def _run_python(app_layout, body):
-    script = "from vmn_exp.sdk import start_run\nAPP = %r\n%s" % (
-        app_layout.app_name,
-        body,
-    )
+    script = f"from vmn_exp.sdk import start_run\nAPP = {app_layout.app_name!r}\n{body}"
     env = dict(os.environ)
     env["VMN_WORKING_DIR"] = app_layout.repo_path
     env["PYTHONPATH"] = _SRC_PATH

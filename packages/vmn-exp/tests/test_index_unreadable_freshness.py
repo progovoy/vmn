@@ -6,17 +6,17 @@ throttled store's stale or missing runs looked fresh."""
 import glob
 import os
 
+import vmn_exp.core.index as index_module
 from s3_helpers import meta
 from test_index_metric_reads_s3 import APP, V, _index, s3  # noqa: F401
 from test_index_store_throttled import throttled  # noqa: F401
-import vmn_exp.core.index as index_module
 from vmn_exp.core.index import ExperimentIndex
 from vmn_exp.snapshot import LocalSnapshotStorage
 
 W = "1.0.0-dev.w"
 
 
-def test_no_unreadable_record_leaves_freshness_without_it(s3, tmp_path):
+def test_no_unreadable_record_leaves_freshness_without_it(s3, tmp_path):  # noqa: F811
     index = _index(tmp_path).refresh()
     assert "unreadable" not in index.freshness()
 
@@ -32,7 +32,7 @@ def test_throttled_records_are_counted_as_store_errors(s3, tmp_path, throttled):
     assert "SlowDown" in unreadable["last_error"]
 
 
-def test_a_records_own_failure_is_not_a_store_error(s3, tmp_path, monkeypatch):
+def test_a_records_own_failure_is_not_a_store_error(s3, tmp_path, monkeypatch):  # noqa: F811
     real = index_module.refresh_record
 
     def refresh_record(key, *args, **kwargs):
@@ -48,7 +48,7 @@ def test_a_records_own_failure_is_not_a_store_error(s3, tmp_path, monkeypatch):
         "last_error": "TypeError(\"'NoneType' object is not subscriptable\")"}
 
 
-def test_a_long_error_is_cut_short(s3, tmp_path, monkeypatch):
+def test_a_long_error_is_cut_short(s3, tmp_path, monkeypatch):  # noqa: F811
     def refresh_record(key, *args, **kwargs):
         raise ValueError("x" * 500)
 

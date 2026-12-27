@@ -4,7 +4,6 @@ fixtures still apply."""
 import pathlib
 
 import pytest
-
 from unit_guard import no_real_io, refuse_docker_fixtures
 
 HERE = pathlib.Path(__file__).resolve().parent

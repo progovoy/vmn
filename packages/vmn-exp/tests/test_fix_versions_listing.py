@@ -6,9 +6,8 @@ import git
 import pytest
 import yaml
 from bench_timing import fastest
-
-from vmn_exp.ui.readers import versions as ver_reader
 from exp_helpers import _init_app, _run_vmn_init, _stamp_app
+from vmn_exp.ui.readers import versions as ver_reader
 
 
 def _git(repo, *args):

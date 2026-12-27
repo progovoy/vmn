@@ -2,11 +2,10 @@
 import boto3
 import pytest
 from botocore.exceptions import ClientError
-
 from s3_helpers import BUCKET, PREFIX, mocked_bucket
+from vmn_exp.core.real_io import RealRandom
 from vmn_exp.ui import onboarding
 from vmn_exp.ui.onboarding_probe import probe_role
-from vmn_exp.core.real_io import RealRandom
 
 ROLE = "arn:aws:iam::123456789012:role/vmn-exp-reader"
 EXT = "ext-123"

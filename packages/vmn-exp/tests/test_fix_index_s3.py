@@ -5,12 +5,11 @@ import pytest
 
 moto = pytest.importorskip("moto")
 import boto3  # noqa: E402
-
-from vmn_exp.storage.s3 import S3SnapshotStorage  # noqa: E402
 from vmn_exp.core.index import (  # noqa: E402
     ExperimentIndex,
     direct_rows,
 )
+from vmn_exp.storage.s3 import S3SnapshotStorage  # noqa: E402
 
 APP = "root/svc"
 # What a poll costs when it lists fully (full_sweep_sec=0): S3 signs no record,

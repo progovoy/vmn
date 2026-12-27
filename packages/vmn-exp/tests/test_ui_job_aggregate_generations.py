@@ -9,10 +9,9 @@ from fakes.clock import FakeClock
 from job_rollup_reference import annotated, jobs
 from job_rollup_reference import rolled as reference
 from leaderboard_fleet import T0, Fleet
+from vmn_exp.ui import job_rollup
 from vmn_exp.ui.job_aggregate import JobAgg
 from vmn_exp.ui.leaderboard_cache import LeaderboardCache
-
-from vmn_exp.ui import job_rollup
 
 SCHEMA = {"loss": {"goal": "min", "primary": True}, "acc": {"goal": "max"}}
 DATES = ["d1", "d2", "d3", "d4", None, None]

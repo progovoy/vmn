@@ -7,7 +7,6 @@ from types import SimpleNamespace
 import pytest
 from fastapi.responses import JSONResponse
 from fastapi.routing import APIRoute
-
 from vmn_exp.ui.audit import AuditRecorder
 from vmn_exp.ui.auth.authz import require
 from vmn_exp.ui.auth.principal import EDITOR, Principal

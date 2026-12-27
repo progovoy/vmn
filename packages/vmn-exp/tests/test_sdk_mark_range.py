@@ -9,9 +9,9 @@ import yaml
 from exp_helpers import _bootstrap, _storage
 from fastapi.testclient import TestClient
 from vmn_exp.core.ranges import MAX_RANGES, ranges_view
+from vmn_exp.core.real_io import real_io
 from vmn_exp.sdk import start_run
 from vmn_exp.sdk.ranks import NoOpRun
-from vmn_exp.core.real_io import real_io
 
 API = "/api/v1/workspaces/main/apps"
 
@@ -88,8 +88,7 @@ def _record(app_layout, verstr, entries):
                    "branch": "master", "timestamp": "2026-09-27T10:00:00Z",
                    "base_version": "0.0.1"}, f)
     with open(os.path.join(path, "log", "w0.jsonl"), "a") as f:
-        for entry in entries:
-            f.write(json.dumps(entry) + "\n")
+        f.writelines(json.dumps(entry) + "\n" for entry in entries)
 
 
 def test_run_detail_carries_the_ranges_bounded(app_layout):

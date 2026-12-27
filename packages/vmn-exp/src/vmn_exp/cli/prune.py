@@ -27,6 +27,7 @@ its code.
 import datetime
 from functools import partial
 
+from version_stamp.api import VMN_LOGGER
 from vmn_exp.cli.prune_guards import (
     registry_protected,
     skip_message,
@@ -40,7 +41,6 @@ from vmn_exp.core.children import unmark_parent
 from vmn_exp.core.code_store import drop_unused_code
 from vmn_exp.core.index import indexed_snapshot
 from vmn_exp.core.query import QueryError
-from vmn_exp.reports import comments
 from vmn_exp.core.status import (
     RUNNING,
     STUCK,
@@ -49,8 +49,8 @@ from vmn_exp.core.status import (
     parse_iso,
     run_state_observed_at,
 )
+from vmn_exp.reports import comments
 from vmn_exp.storage.journal import prune_journal
-from version_stamp.api import VMN_LOGGER
 
 _LIVE = (RUNNING, STUCK)
 

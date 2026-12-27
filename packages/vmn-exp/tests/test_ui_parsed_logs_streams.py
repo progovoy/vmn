@@ -1,15 +1,15 @@
 """The run-detail log cache reads metric streams too (plan 12 §5.5): a grown
 stream costs its new blocks, and the result equals a full parse."""
 import os
-import pytest
+import time
 
+import pytest
 from vmn_exp.core.log import load_log, metric_series
 from vmn_exp.core.metric_stream import MetricWriter
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.snapshot import open_storage
 from vmn_exp.ui.readers import parsed_logs
 from vmn_exp.ui.readers.parsed_logs import ParsedLogs
-from vmn_exp.core.real_io import RealClock
-import time
 from writer_args import process_writer
 
 APP = "app"

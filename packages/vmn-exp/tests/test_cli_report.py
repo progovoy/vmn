@@ -3,12 +3,11 @@ import json
 import os
 
 import pytest
-
-from vmn_exp.cli.main import vmn_exp_run
-from vmn_exp.reports import comments, published, store
 from vmn_exp.cli import report_export as rx
-from vmn_exp.storage.local import LocalSnapshotStorage
+from vmn_exp.cli.main import vmn_exp_run
 from vmn_exp.core.real_io import real_io
+from vmn_exp.reports import comments, published, store
+from vmn_exp.storage.local import LocalSnapshotStorage
 
 
 @pytest.fixture

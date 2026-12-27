@@ -14,15 +14,18 @@ import threading
 from dataclasses import dataclass
 from typing import Optional
 
+from version_stamp.api import VMN_LOGGER, now_iso
 from vmn_exp.cli import rerun_report as report
 from vmn_exp.cli.rerun_workdir import exit_on_termination, plan_workdir, prepare_workdir
 from vmn_exp.cli.rewind import _ref
-from vmn_exp.cli.run import _Supervision, _detect_python_exe
+from vmn_exp.cli.run import _detect_python_exe, _Supervision
 from vmn_exp.cli.supervised_env import adopt_requested
 from vmn_exp.core import rerun as core
 from vmn_exp.core.app_conf import experiment_conf
 from vmn_exp.core.code_store import (
-    find_code_key, resolve_code, stored_code,
+    find_code_key,
+    resolve_code,
+    stored_code,
 )
 from vmn_exp.core.env import capture_env_safe, should_capture
 from vmn_exp.core.fork import resolve_run
@@ -30,7 +33,6 @@ from vmn_exp.core.status import load_run_state, min_stale_sec
 from vmn_exp.core.storage_resolve import experiment_dir
 from vmn_exp.core.writer import create_run, get_writer_id, new_run_ids
 from vmn_exp.gitmode.features import rerun_features
-from version_stamp.api import VMN_LOGGER, now_iso
 
 
 @dataclass

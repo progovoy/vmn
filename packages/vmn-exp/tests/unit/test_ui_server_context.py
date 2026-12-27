@@ -3,11 +3,11 @@ the FastAPI app."""
 from types import SimpleNamespace
 
 import pytest
+from fakes.clock import FakeClock
+from fakes.env import FakeEnv
 from fastapi import HTTPException
 from vmn_exp.ui.memo import TTLCache
 from vmn_exp.ui.server_context import ServerContext
-from fakes.clock import FakeClock
-from fakes.env import FakeEnv
 
 
 class FakeManager:

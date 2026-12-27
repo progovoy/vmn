@@ -14,7 +14,6 @@ import json
 from fastapi import Request
 from fastapi.routing import APIRoute
 from starlette.concurrency import run_in_threadpool
-
 from vmn_exp.ui.auth.authz import route_role
 from vmn_exp.ui.auth.principal import VIEWER
 
@@ -91,7 +90,7 @@ class AuditRecorder:
             if message["type"] == "http.response.start":
                 try:
                     await self._record(scope, message["status"])
-                except Exception as exc:  # noqa: BLE001 -- re-raised below, outside the app
+                except Exception as exc:  # re-raised below, outside the app
                     failure = exc
                     return
             await send(message)

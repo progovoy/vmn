@@ -7,7 +7,6 @@ import subprocess
 import sys
 
 import pytest
-
 from vmn_exp.storage import ship_state
 
 _PROBE = """import fcntl, os, sys

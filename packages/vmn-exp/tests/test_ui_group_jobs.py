@@ -12,7 +12,6 @@ from leaderboard_fleet import T0, Fleet
 from vmn_exp.ui.leaderboard_cache import LeaderboardCache
 from vmn_exp.ui.leaderboard_group_fields import COUNT_KEYS, COUNT_OF
 
-
 SCHEMA = {"loss": {"goal": "min", "primary": True}}
 FAILED = ("failed", "stuck")
 

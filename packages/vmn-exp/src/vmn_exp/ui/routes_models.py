@@ -5,7 +5,9 @@ Mutations are executed in-process (the registry is git-free, no per-repo lock
 needed).  Origin / read-only guards run in the shared middleware layer.
 """
 from fastapi import HTTPException
-
+from vmn_exp.registry.log import remove_alias, set_alias, set_version_status
+from vmn_exp.registry.names import KINDS, valid_alias_name, valid_model_name
+from vmn_exp.registry.store import ensure_model, register_version
 from vmn_exp.ui.auth.authz import require
 from vmn_exp.ui.auth.principal import EDITOR, VIEWER
 from vmn_exp.ui.jobs_models import (
@@ -14,9 +16,6 @@ from vmn_exp.ui.jobs_models import (
     validate_status_body,
 )
 from vmn_exp.ui.readers.models import model_detail_response
-from vmn_exp.registry.log import remove_alias, set_alias, set_version_status
-from vmn_exp.registry.names import KINDS, valid_alias_name, valid_model_name
-from vmn_exp.registry.store import ensure_model, register_version
 
 
 def register(app, api_prefix, any_exp_storage, listings, io):

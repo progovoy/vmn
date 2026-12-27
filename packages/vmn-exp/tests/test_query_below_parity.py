@@ -6,12 +6,10 @@ rollups) agree on every job, generation after generation of a random fleet
 import pytest
 from fakes.clock import FakeClock
 from leaderboard_fleet import T0, Fleet
-from vmn_exp.ui.leaderboard_cache import LeaderboardCache
-from vmn_exp.ui.leaderboard_live_below import BELOW
-
 from vmn_exp.core.query import LIVE_BELOW_FIELDS, filter_rows
 from vmn_exp.core.query_below import below_extra
-
+from vmn_exp.ui.leaderboard_cache import LeaderboardCache
+from vmn_exp.ui.leaderboard_live_below import BELOW
 
 CLOCK = FakeClock(start=T0)
 

@@ -5,7 +5,6 @@ from datetime import datetime, timezone
 
 import pytest
 from fakes.clock import FakeClock
-
 from vmn_exp.core import index_store
 from vmn_exp.core.index import ExperimentIndex
 from vmn_exp.core.index_store import SqliteStore

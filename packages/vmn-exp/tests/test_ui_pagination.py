@@ -1,5 +1,4 @@
 """Tests for experiment list pagination."""
-import pytest
 from vmn_exp.ui.readers.experiments import sort_rows
 
 

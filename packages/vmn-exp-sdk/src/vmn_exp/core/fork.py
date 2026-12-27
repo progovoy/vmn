@@ -17,10 +17,15 @@ A rewind (:func:`rewind_run`) is the in-place counterpart: it appends a
 """
 import operator
 
+from vmn_exp.core.metric_entries import split_metric_entries
 from vmn_exp.core.resolve_ref import _resolve_verstr
 from vmn_exp.core.rewind import create_rewind_entry, entry_step
-from vmn_exp.core.status import MIN_STALE_SEC, RUNNING, derive_status, run_state_observed_at
-from vmn_exp.core.metric_entries import split_metric_entries
+from vmn_exp.core.status import (
+    MIN_STALE_SEC,
+    RUNNING,
+    derive_status,
+    run_state_observed_at,
+)
 from vmn_exp.core.writer import append_entries_to_log, append_metric_entries
 
 STEP_SUFFIX = "?_step="

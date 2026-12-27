@@ -9,10 +9,9 @@ An outer that DID run (has a run state: SDK parent, vmn-exp run orchestrator)
 still participates in the rollup: a failed orchestrator fails its tree.
 """
 from datetime import datetime, timezone
-import pytest
 
-from vmn_exp.core.tree import annotate_tree, annotate_rows, rollup_status
-from vmn_exp.core.status import CREATED, FAILED, RUNNING, STUCK, SUCCEEDED
+from vmn_exp.core.status import CREATED, FAILED, RUNNING, SUCCEEDED
+from vmn_exp.core.tree import annotate_rows, annotate_tree
 
 
 def _row(verstr, parent=None, status="created", **extra):

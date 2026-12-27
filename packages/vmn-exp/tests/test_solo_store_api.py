@@ -8,7 +8,7 @@ from run_code_seed import client
 
 pytest.importorskip("fastapi")
 
-from vmn_exp.sdk import start_run  # noqa: E402
+from vmn_exp.sdk import start_run
 
 RUNS = 12
 

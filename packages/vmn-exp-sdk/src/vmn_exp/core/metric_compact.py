@@ -19,11 +19,16 @@ import time
 from contextlib import nullcontext
 
 from vmn_exp._base import VMN_LOGGER
-from vmn_exp.core.metric_object_reads import relisted
 from vmn_exp.core.metric_columns import Columns
 from vmn_exp.core.metric_files import is_indexed_file, last_seq
 from vmn_exp.core.metric_index_file import build_index
-from vmn_exp.core.metric_stream import base_key, inherited_twin, is_inherited, stepless_twin
+from vmn_exp.core.metric_object_reads import relisted
+from vmn_exp.core.metric_stream import (
+    base_key,
+    inherited_twin,
+    is_inherited,
+    stepless_twin,
+)
 from vmn_exp.core.series_reader import hidden, rewind_markers, writer_source
 from vmn_exp.storage.per_process import PerProcessLock
 

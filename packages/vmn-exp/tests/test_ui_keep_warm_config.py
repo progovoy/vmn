@@ -21,7 +21,7 @@ def test_server_keep_warm_parses(tmp_path, value):
 
 
 def test_server_keep_warm_must_be_a_bool(tmp_path):
-    with pytest.raises(ConfigError, match="server.keep_warm"):
+    with pytest.raises(ConfigError, match=r"server\.keep_warm"):
         load_config(_write(tmp_path, "server: {keep_warm: maybe}\n"))
 
 

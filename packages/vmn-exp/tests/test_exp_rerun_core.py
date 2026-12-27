@@ -4,7 +4,7 @@ import os
 
 from vmn_exp.core import rerun
 from vmn_exp.core.code_store import CODE_MISSING
-from vmn_exp.core.rerun import Invocation, RUNNER_CLI, RUNNER_SDK
+from vmn_exp.core.rerun import RUNNER_CLI, RUNNER_SDK, Invocation
 
 CODE_FIELDS = {
     "base_version": "0.0.1",

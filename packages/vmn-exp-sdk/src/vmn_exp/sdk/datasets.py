@@ -24,7 +24,11 @@ Usage::
 from __future__ import annotations
 
 from vmn_exp.core.real_io import real_io
-from vmn_exp.registry.datasets import copied_fields, reference_fields, register_dataset_version
+from vmn_exp.registry.datasets import (
+    copied_fields,
+    reference_fields,
+    register_dataset_version,
+)
 from vmn_exp.registry.log import set_alias as _log_set_alias
 from vmn_exp.registry.view import resolve_ref
 from vmn_exp.sdk.models import _resolve_storage, _run_to_ref, check_model_name

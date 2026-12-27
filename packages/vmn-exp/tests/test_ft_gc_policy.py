@@ -17,8 +17,13 @@ from types import SimpleNamespace
 
 import pytest
 from vmn_exp.core.gc_pause import gc_paused, set_automatic
-from vmn_exp.core.gc_policy import (FREE_THREADED_LARGE_RECORDS, GC_MAX_INTERVAL_SEC,
-                                    GC_MIN_INTERVAL_SEC, MUCH_GARBAGE, GcPolicy)
+from vmn_exp.core.gc_policy import (
+    FREE_THREADED_LARGE_RECORDS,
+    GC_MAX_INTERVAL_SEC,
+    GC_MIN_INTERVAL_SEC,
+    MUCH_GARBAGE,
+    GcPolicy,
+)
 from vmn_exp.ui.refresher import Refresher
 
 LARGE = FREE_THREADED_LARGE_RECORDS

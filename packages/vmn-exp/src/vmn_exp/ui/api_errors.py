@@ -4,7 +4,6 @@ import logging
 
 from fastapi import HTTPException
 from starlette.exceptions import HTTPException as StarletteHTTPException
-
 from vmn_exp.core.resolve_ref import AMBIGUOUS_REF, INVALID_REF, RUN_NOT_FOUND
 from vmn_exp.ui.responses import SafeJSONResponse
 

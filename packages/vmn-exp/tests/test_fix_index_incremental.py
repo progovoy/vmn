@@ -1,15 +1,13 @@
 """Incremental refresh: a no-change refresh lists record names, then only the
 new and live records' files; a periodic full sweep is the safety net."""
 import os
-
 from datetime import datetime, timezone
 
 import pytest
 from fakes.clock import FakeClock
-
-from vmn_exp.snapshot import LocalSnapshotStorage
 from vmn_exp.core import index as experiment_index
 from vmn_exp.core.index import ExperimentIndex
+from vmn_exp.snapshot import LocalSnapshotStorage
 
 APP = "app"
 FINISHED = "state: finished\nexit_code: 0\n"

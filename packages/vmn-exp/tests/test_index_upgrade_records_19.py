@@ -6,6 +6,7 @@ check of their ``.vmx`` footers (:mod:`~vmn_exp.core.vmx_check`) — resumable,
 shown as ``checking`` — which folds again only those that need it."""
 import json
 import sqlite3
+import time
 
 import pytest
 from journal_index_helpers import APP, Clock, FakeJournal, Spy, make, settle, storage
@@ -15,7 +16,6 @@ from vmn_exp.core.index_store import SqliteStore
 from vmn_exp.core.metric_compact import compact_writer
 from vmn_exp.core.metric_stream import MetricWriter
 from vmn_exp.ui.journal_follow import WorkspaceJournal
-import time
 
 T0 = 1_700_000_000_000_001
 

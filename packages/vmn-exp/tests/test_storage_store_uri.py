@@ -7,12 +7,11 @@ import boto3
 import pytest
 import yaml
 from moto import mock_aws
-
+from vmn_exp.core.real_io import RealClock, real_io
 from vmn_exp.core.storage_resolve import resolve_experiment_storage
 from vmn_exp.core.writer import merge_conf_into_params, merge_env_into_params
 from vmn_exp.storage.open import open_storage
 from vmn_exp.storage.s3 import S3SnapshotStorage
-from vmn_exp.core.real_io import RealClock, real_io
 
 BUCKET = "ml-exps"
 APP = "trainer"

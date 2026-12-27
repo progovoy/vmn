@@ -6,7 +6,7 @@ CLI subprocesses.
 """
 from __future__ import annotations
 
-from vmn_exp.registry.names import valid_alias_name, valid_model_name
+from vmn_exp.registry.names import valid_alias_name
 
 MAX_DESCRIPTION_LEN = 512
 VALID_STATUSES = ("active", "deprecated", "deleted")

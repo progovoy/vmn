@@ -6,14 +6,12 @@ import os
 import pytest
 import yaml
 from exp_helpers import _bootstrap, _exp, _storage
-
 from version_stamp.core import utils as vmn_utils
 from vmn_exp import _base
 from vmn_exp.core.index_store_schema import SCHEMA_VERSION
+from vmn_exp.core.real_io import RealClock, real_io
 from vmn_exp.snapshot import LocalSnapshotStorage
 from vmn_exp.storage.files import METADATA_FILE
-from vmn_exp.core.real_io import RealClock
-from vmn_exp.core.real_io import real_io
 
 TOKEN = "glpat-SECRET"
 TOKEN_URL = f"https://oauth2:{TOKEN}@gitlab.example.com/group/repo.git"
@@ -94,8 +92,8 @@ def test_local_update_metadata_heals_an_older_record(tmp_path):
 
 
 def test_s3_storage_writes_and_reads_without_credentials(monkeypatch):
-    from s3_helpers import BUCKET, mocked_bucket, s3_storage
     import boto3
+    from s3_helpers import BUCKET, mocked_bucket, s3_storage
 
     with mocked_bucket(monkeypatch):
         storage = s3_storage()
@@ -149,7 +147,6 @@ def test_vmn_exp_create_records_the_remote_without_credentials(app_layout, monke
 
 def test_ui_versions_serve_tag_changesets_without_credentials(tmp_path, monkeypatch):
     import git
-
     from vmn_exp.ui.readers import versions
 
     git.Repo.init(str(tmp_path))

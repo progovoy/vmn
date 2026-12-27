@@ -25,13 +25,12 @@ import json
 
 from fastapi import HTTPException, Request
 from fastapi.responses import RedirectResponse
-
-from vmn_exp.ui.auth.authz import require
-from vmn_exp.ui.auth.principal import VIEWER
 from vmn_exp.core.tables import table_page
 from vmn_exp.storage.areas import RUNS
 from vmn_exp.storage.files import valid_artifact_path
 from vmn_exp.storage.registry import open_store
+from vmn_exp.ui.auth.authz import require
+from vmn_exp.ui.auth.principal import VIEWER
 from vmn_exp.ui.http_params import attachment, clamp_page, media_type
 from vmn_exp.ui.readers.experiment_detail import run_media
 from vmn_exp.ui.readers.histograms import histogram_of

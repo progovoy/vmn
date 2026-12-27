@@ -3,8 +3,8 @@
 record (plan 25 F1): a warm start's lean rows over lazy records, and point
 reads on ``exp_rows`` (:mod:`vmn_exp.core.index_point_sql`)."""
 import itertools
-import threading
 import json
+import threading
 
 from vmn_exp.core import index_point_sql
 from vmn_exp.core.index_intern import compact_state

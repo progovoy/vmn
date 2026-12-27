@@ -7,7 +7,6 @@ from leaderboard_fleet import T0, Fleet
 from vmn_exp.ui.leaderboard_cache import LeaderboardCache
 from vmn_exp.ui.leaderboard_scope import UnknownScope
 
-
 OUTER = "1.0.0-dev.outer"
 
 

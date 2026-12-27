@@ -9,8 +9,14 @@ from vmn_exp.registry.fold import fold_registry
 from vmn_exp.registry.log import read_entries
 from vmn_exp.registry.names import HEADER_RECORD
 from vmn_exp.registry.store import (
-    artifact_uri_of, complete_records, get_version, get_versions, header_kind, list_versions,
-    load_header, registry_storage,
+    artifact_uri_of,
+    complete_records,
+    get_version,
+    get_versions,
+    header_kind,
+    list_versions,
+    load_header,
+    registry_storage,
 )
 from vmn_exp.storage.s3_base import parallel_map
 from vmn_exp.ui.http_params import page_of

@@ -7,15 +7,14 @@ import pytest
 
 pytest.importorskip("fastapi")
 from fastapi.testclient import TestClient
-
-from vmn_exp.snapshot import open_storage
 from vmn_exp.core.index_snapshot import IndexSnapshot
 from vmn_exp.core.log import experiment_row
+from vmn_exp.core.real_io import RealClock, real_io
+from vmn_exp.snapshot import open_storage
+from vmn_exp.storage.areas import local_store_root
 from vmn_exp.ui import leaderboard_cache as lb
 from vmn_exp.ui import schema_cache
 from vmn_exp.ui.readers import experiments as exp_reader
-from vmn_exp.storage.areas import local_store_root
-from vmn_exp.core.real_io import RealClock, real_io
 
 APP = "app"
 BASE = f"/api/v1/workspaces/ws/apps/{APP}"
@@ -123,7 +122,6 @@ def _synthetic_client(rows):
     """The leaderboard routes alone, over a snapshot of *rows* (the index
     does not fold ``archived`` yet: the rows carry it directly)."""
     from fastapi import FastAPI
-
     from vmn_exp.ui import routes_leaderboard
 
     snap = IndexSnapshot.build(APP, 1, rows, {})

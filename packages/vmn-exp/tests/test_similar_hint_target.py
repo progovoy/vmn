@@ -14,11 +14,11 @@ from exp_helpers import _bootstrap, _exp, _storage, extract_dev_verstr
 from fakes.clock import FakeClock
 from similar_seed import TRAIN_STEP, WRITER, features, seed, verstr
 from vmn_exp.cli import similar_hint
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.core.status import RUN_STATE_FILE
 from vmn_exp.storage.areas import local_store_root
 from vmn_exp.storage.cached import CachedSnapshotStorage
 from vmn_exp.storage.local import LocalSnapshotStorage
-from vmn_exp.core.real_io import RealClock
 
 TRAIN = "def train_step():\n    a = 1\n    b = 2\n    c = 3\n    d = 4\n    return {}\n"
 CHANGES = features(["train.py"], [TRAIN_STEP], author="alice@x.io")

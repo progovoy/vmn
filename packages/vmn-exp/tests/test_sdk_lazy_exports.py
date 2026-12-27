@@ -4,7 +4,6 @@ import inspect
 import os
 
 import pytest
-
 import vmn_exp.sdk as sdk
 
 READER_NAMES = (
@@ -41,7 +40,7 @@ def test_dir_lists_the_lazy_names():
 
 def test_unknown_attribute_raises_attribute_error():
     with pytest.raises(AttributeError, match="no_such_name"):
-        sdk.no_such_name
+        _ = sdk.no_such_name
 
 
 def test_resolve_storage_takes_the_six_documented_keywords_only():

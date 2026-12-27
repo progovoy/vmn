@@ -1,25 +1,24 @@
 """``vmn-exp migrate`` converts v1 ``metrics`` log entries to compacted
 ``metrics/<writer>.vmx`` files (docs/plans/12-columnar-metrics.md §9)."""
-import os
 import json
 import math
+import os
 
 import boto3
 import pytest
 import yaml
-from moto import mock_aws
-
 from migrate_fixtures import APP, LocalRaw, ObjectRaw, local_key, object_key
+from moto import mock_aws
 from vmn_exp.cli import migrate as migrate_mod
 from vmn_exp.cli.migrate import run_migrate
 from vmn_exp.core.fold import fold_log, fold_metrics
 from vmn_exp.core.log import load_log, metric_series
 from vmn_exp.core.metric_files import indexed_name
 from vmn_exp.core.metric_time import us_to_iso
+from vmn_exp.core.real_io import RealClock, real_io
 from vmn_exp.core.rewind import drop_rewound
 from vmn_exp.storage.open import open_storage
 from vmn_exp.storage.store_marker import forget_checked
-from vmn_exp.core.real_io import RealClock, real_io
 
 T0 = 1_700_000_000_000_001
 
@@ -130,8 +129,8 @@ def test_metrics_entries_leave_the_jsonl_for_a_vmx_per_writer(tmp_path):
     for key in METRIC_KEYS:
         if f"{rec}/{key}" in names:
             lines = raw.get(f"{rec}/{key}").decode().splitlines()
-            assert all(json.loads(l)["type"] != "metrics" for l in lines)
-    types = [json.loads(l)["type"] for l in raw.get(f"{rec}/log/w1.jsonl").decode().splitlines()]
+            assert all(json.loads(line)["type"] != "metrics" for line in lines)
+    types = [json.loads(line)["type"] for line in raw.get(f"{rec}/log/w1.jsonl").decode().splitlines()]
     assert types == ["create", "params", "rewind"]
 
 

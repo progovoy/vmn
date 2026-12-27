@@ -9,7 +9,6 @@
 * an older entry's ``changed``/``commits`` survive when the code is gone.
 """
 import pytest
-from fakes.clock import FakeClock
 from backfill_helpers import (
     CODE,
     CREATOR,
@@ -22,6 +21,7 @@ from backfill_helpers import (
     seed_run,
 )
 from exp_helpers import _bootstrap, _exp, _storage
+from fakes.clock import FakeClock
 from vmn_exp.cli import similar_backfill
 from vmn_exp.core.code_store import code_storage
 from vmn_exp.core.features import FEATURES_VERSION

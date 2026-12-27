@@ -2,13 +2,12 @@
 the trial run itself, so the trial is its own metric source and the median
 rule reads its points (plan 38 A12). Real git."""
 import pytest
-
 from exp_helpers import _SRC_PATH, _storage
 from test_sweep_cli import _status, _trials, _vmn_exp
 from test_sweep_sdk_trials import _sdk_sweep
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.core.status import load_run_state
 from vmn_exp.core.sweep.summary import trial_rows
-from vmn_exp.core.real_io import RealClock
 
 
 @pytest.fixture(autouse=True)

@@ -5,26 +5,25 @@ sync that raises must never kill the supervisor — that orphans the child and
 leaves the run claiming ``running`` forever.
 """
 
-from datetime import datetime, timezone
 import os
 import subprocess
 import threading
 import time
+from datetime import datetime, timezone
 
 from exp_helpers import (
-    _SRC_PATH,
     _PY,
+    _SRC_PATH,
     _bootstrap,
     _experiment,
     _storage,
     extract_dev_verstr,
 )
-
 from vmn_exp.cli import run as runmod
-from vmn_exp.snapshot import LocalSnapshotStorage
-from vmn_exp.storage.cached import CachedSnapshotStorage
 from vmn_exp.core import status as st
 from vmn_exp.core.status import RUN_STATE_FILE, load_run_state
+from vmn_exp.snapshot import LocalSnapshotStorage
+from vmn_exp.storage.cached import CachedSnapshotStorage
 
 
 def _exp_run(app_name, run_cmd, extra=None):
@@ -172,7 +171,6 @@ def test_a_hung_state_upload_does_not_starve_metric_ingestion(
     app_layout, capfd, monkeypatch
 ):
     from s3_helpers import BUCKET, PREFIX, mocked_bucket
-
     from vmn_exp.storage.s3 import S3SnapshotStorage
     from vmn_exp.storage.uri import s3_uri
 

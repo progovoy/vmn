@@ -5,7 +5,6 @@ from unittest.mock import MagicMock
 
 import pytest
 from supervisor_fakes import FakeWait
-
 from vmn_exp.cli import supervisor
 from vmn_exp.cli.supervisor import BackgroundSync
 

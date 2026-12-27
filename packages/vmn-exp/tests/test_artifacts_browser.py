@@ -3,13 +3,11 @@
 import os
 
 import pytest
-
-from vmn_exp.snapshot import LocalSnapshotStorage
 from version_stamp.core.logging import init_stamp_logger
-from vmn_exp.ui.readers import experiments as exp_reader
+from vmn_exp.core.real_io import RealClock, real_io
+from vmn_exp.snapshot import LocalSnapshotStorage
 from vmn_exp.storage.areas import local_store_root
-from vmn_exp.core.real_io import real_io
-from vmn_exp.core.real_io import RealClock
+from vmn_exp.ui.readers import experiments as exp_reader
 
 
 @pytest.fixture(autouse=True)

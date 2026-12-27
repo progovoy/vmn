@@ -7,10 +7,9 @@ import yaml
 from exp_helpers import _bootstrap
 
 pytest.importorskip("fastapi")
-from fastapi.testclient import TestClient  # noqa: E402
-
-from vmn_exp.sdk import start_run  # noqa: E402
-from vmn_exp.core.real_io import real_io  # noqa: E402
+from fastapi.testclient import TestClient
+from vmn_exp.core.real_io import real_io
+from vmn_exp.sdk import start_run
 
 APP = "app"
 

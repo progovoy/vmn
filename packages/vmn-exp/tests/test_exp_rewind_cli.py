@@ -7,13 +7,12 @@ import pytest
 import yaml
 from exp_helpers import _bootstrap, _exp, _storage
 from moto import mock_aws
-
 from vmn_exp.core.index import ExperimentIndex
 from vmn_exp.core.log import latest_metrics, load_log, metric_series
+from vmn_exp.core.real_io import real_io
 from vmn_exp.core.status import RUN_STATE_FILE, load_run_state
 from vmn_exp.sdk import start_run
 from vmn_exp.sdk.reader import list_runs
-from vmn_exp.core.real_io import real_io
 
 
 @pytest.fixture(autouse=True)

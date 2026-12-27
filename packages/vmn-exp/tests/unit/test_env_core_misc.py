@@ -2,7 +2,6 @@
 sink read the Env they are given; index workers inherit the real one
 (plan 44 G12)."""
 import pytest
-
 from fakes.env import FakeEnv
 from vmn_exp.core import env as core_env
 from vmn_exp.core import index_workers, output_log

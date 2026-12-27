@@ -20,14 +20,9 @@ import json
 import os
 from types import SimpleNamespace
 
-import pytest
-
-from vmn_exp.storage.local import LocalSnapshotStorage
-from vmn_exp.registry.store import ensure_model, register_version
-from vmn_exp.registry.log import set_alias
 from vmn_exp.cli.checkout_store import CwdCheckout
 from vmn_exp.core.real_io import real_io
-
+from vmn_exp.storage.local import LocalSnapshotStorage
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -43,15 +38,6 @@ def _run_ref(app="myapp", verstr="1.0.0"):
 
 def _register_run(storage, app_name, verstr):
     """Create a stub experiment record so resolve_experiment can find verstr."""
-    from vmn_exp.core.writer import create_run
-
-    params = {
-        "backend": "local",
-        "bucket": None,
-        "prefix": "vmn-experiments",
-        "endpoint_url": None,
-        "experiment_dir": None,
-    }
     # Minimal create_run that writes metadata and claims the verstr.
     # We use the storage directly for simplicity.
     metadata = {

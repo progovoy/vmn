@@ -4,8 +4,6 @@ import json
 import os
 
 import pytest
-
-from vmn_exp.snapshot import LocalSnapshotStorage, open_storage
 from vmn_exp.core.log import (
     effective_params,
     last_metric_at,
@@ -13,9 +11,10 @@ from vmn_exp.core.log import (
     load_log,
     metric_series,
 )
+from vmn_exp.core.real_io import RealClock
+from vmn_exp.snapshot import LocalSnapshotStorage, open_storage
 from vmn_exp.ui.readers import parsed_logs
 from vmn_exp.ui.readers.parsed_logs import ParsedLogs
-from vmn_exp.core.real_io import RealClock
 
 APP = "app"
 V = "1.0.0-dev.a"

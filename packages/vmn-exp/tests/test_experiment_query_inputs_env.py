@@ -1,6 +1,5 @@
 """Tests for inputs/env query extensions in experiment_query.py."""
 import pytest
-
 from vmn_exp.core.query import QueryError, compile_query, filter_rows
 
 

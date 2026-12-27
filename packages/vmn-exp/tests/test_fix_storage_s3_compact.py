@@ -11,7 +11,6 @@ from s3_helpers import (
     raw_keys,
     s3_storage,
 )
-
 from vmn_exp.core.index import ExperimentIndex, direct_rows
 from vmn_exp.core.logfiles import (
     compacted_log_name,

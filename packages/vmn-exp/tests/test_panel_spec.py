@@ -2,8 +2,12 @@ import json
 from pathlib import Path
 
 import pytest
-
-from vmn_exp.core.panel_spec import PANEL_TYPES, json_schema, parse_panel, validate_panel
+from vmn_exp.core.panel_spec import (
+    PANEL_TYPES,
+    json_schema,
+    parse_panel,
+    validate_panel,
+)
 
 SCHEMA_FILE = (
     Path(__file__).resolve().parents[1]

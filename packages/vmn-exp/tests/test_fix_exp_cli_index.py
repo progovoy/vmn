@@ -5,7 +5,6 @@ import re
 
 import pytest
 from exp_helpers import _bootstrap, _exp, _storage
-
 from vmn_exp.snapshot import LocalSnapshotStorage
 
 _ROW_RE = re.compile(r"^\s*\[(\d+)\]\s+(\S+)")

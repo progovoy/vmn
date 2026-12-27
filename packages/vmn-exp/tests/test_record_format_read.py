@@ -4,7 +4,6 @@ warning."""
 import logging
 
 import pytest
-
 from vmn_exp.core import index as experiment_index
 from vmn_exp.core.record_format import RECORD_FORMAT_VERSION, record_format_version
 from vmn_exp.core.writer import append_to_log, create_log_entry, create_run
@@ -117,7 +116,10 @@ def test_get_run_refuses_a_future_format_record(tmp_path):
 def test_the_registry_skips_a_future_format_version_record(tmp_path, warnings):
     from vmn_exp.registry.names import version_record_name
     from vmn_exp.registry.store import (
-        ensure_model, get_version, register_version, registry_storage,
+        ensure_model,
+        get_version,
+        register_version,
+        registry_storage,
     )
 
     storage = _storage(tmp_path)

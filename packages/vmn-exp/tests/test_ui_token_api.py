@@ -4,12 +4,11 @@ import time
 import pytest
 
 fastapi = pytest.importorskip("fastapi")
-from fastapi.testclient import TestClient
-
-from vmn_exp.ui.auth import AuthenticatorChain
-from vmn_exp.ui.auth.principal import ADMIN, EDITOR, Principal
-from vmn_exp.ui.control_plane import SQLiteControlPlane
-from vmn_exp.core.real_io import RealRandom, real_io
+from fastapi.testclient import TestClient  # noqa: E402
+from vmn_exp.core.real_io import RealRandom, real_io  # noqa: E402
+from vmn_exp.ui.auth import AuthenticatorChain  # noqa: E402
+from vmn_exp.ui.auth.principal import ADMIN, EDITOR, Principal  # noqa: E402
+from vmn_exp.ui.control_plane import SQLiteControlPlane  # noqa: E402
 
 JSON = {"Content-Type": "application/json"}
 A = {**JSON, "Authorization": "Bearer a"}

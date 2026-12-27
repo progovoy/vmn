@@ -8,7 +8,6 @@ import json
 import os
 
 from exp_helpers import _bootstrap, _experiment, extract_dev_verstr
-
 from vmn_exp.core.log import latest_metrics
 
 

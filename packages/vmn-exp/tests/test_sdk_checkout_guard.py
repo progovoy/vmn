@@ -1,7 +1,6 @@
 """require_checkout: a run outside a git checkout fails with one clear error
 that names the directory and the ways out (plan 38 A3)."""
 import pytest
-
 from vmn_exp.sdk.checkout_guard import require_checkout
 
 

@@ -10,10 +10,9 @@ import time
 
 import pytest
 import yaml
-
+from exp_helpers import _PY, _bootstrap, _experiment, _storage, extract_dev_verstr
 from vmn_exp.sdk import start_run, sysmetrics
 from vmn_exp.sdk.ranks import NoOpRun
-from exp_helpers import _PY, _bootstrap, _experiment, _storage, extract_dev_verstr
 
 _FAKE_SAMPLE = {"sys_cpu_percent": 12.5, "sys_rss_mb": 64.0}
 _OPT_OUT_VALUES = ("0", "false", "no", "off")
@@ -194,6 +193,6 @@ def test_psutil_is_a_hard_dependency_and_pynvml_is_not():
     path = os.path.join(here, "..", "..", "..", "packages", "vmn-exp-sdk", "pyproject.toml")
     with open(path) as f:
         text = f.read()
-    deps = re.search(r"^dependencies = \[(.*?)\]", text, re.S | re.M).group(1)
+    deps = re.search(r"^dependencies = \[(.*?)\]", text, re.DOTALL | re.MULTILINE).group(1)
     assert "psutil" in deps
     assert "pynvml" not in deps

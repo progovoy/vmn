@@ -1,13 +1,10 @@
 """The index re-sorts only when order can change, and refreshes remote records
 concurrently."""
-import json
-import os
 import threading
 
 import pytest
-
-from vmn_exp.snapshot import LocalSnapshotStorage
 from vmn_exp.core.index import ExperimentIndex
+from vmn_exp.snapshot import LocalSnapshotStorage
 
 
 @pytest.fixture

@@ -10,7 +10,12 @@ from test_settled_rollup import _count_builds, _same_as_a_fresh_build
 from vmn_exp.core.query import filter_rows
 from vmn_exp.core.settle import closes, counted_status, settled_as
 from vmn_exp.core.status import CREATED, FAILED, RUNNING, STUCK, SUCCEEDED
-from vmn_exp.core.tree import annotate_tree, fleet_summary, subtree_status, sweep_unfinished
+from vmn_exp.core.tree import (
+    annotate_tree,
+    fleet_summary,
+    subtree_status,
+    sweep_unfinished,
+)
 from vmn_exp.ui.leaderboard_cache import LeaderboardCache
 from vmn_exp.ui.status_summary import status_summary
 

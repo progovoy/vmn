@@ -7,12 +7,12 @@ code that calls them into another module would make those patches silently
 stop applying; these tests fail first.
 """
 import os
-from s3_helpers import meta
 
-from vmn_exp.sdk import run as run_module
-from vmn_exp.snapshot import LocalSnapshotStorage
+from s3_helpers import meta
 from vmn_exp.core.real_io import RealClock, RealHost, RealRandom
+from vmn_exp.sdk import run as run_module
 from vmn_exp.sdk.run import _real_process_hooks
+from vmn_exp.snapshot import LocalSnapshotStorage
 
 APP = "app"
 VERSTR = "0.0.1-dev.aaaaaaa.bbbbbbb"

@@ -6,7 +6,6 @@ import threading
 import time
 
 import pytest
-
 from test_fix_index_io_process import FULL_SWEEP_SEC, fs_calls  # noqa: F401  (fixtures)
 from test_fix_index_refresh_scale import APP, clock, live_store  # noqa: F401  (fixtures)
 from test_index_upgrade_in_place import _as_records_18
@@ -39,7 +38,7 @@ def verstrs(snap):
     return {row["verstr"] for row in snap.rows}
 
 
-def upgraded(live_store, db, io, outdate, clock):
+def upgraded(live_store, db, io, outdate, clock):  # noqa: F811
     """``(index, its verstrs)``: an index over *db* once loaded, then
     *outdate(db)*; its I/O helper used when *io*."""
     first = ExperimentIndex(live_store.st, APP, cache_path=db, full_sweep_sec=FULL_SWEEP_SEC,
@@ -84,7 +83,7 @@ def serves_kept_rows_mid_derive(index, want, release):
 
 
 def test_an_offloaded_derive_serves_the_kept_rows_loading_from_the_helper(
-        live_store, clock, tmp_path, held, fs_calls):
+        live_store, clock, tmp_path, held, fs_calls):  # noqa: F811
     hold, release = held
     hold(ProcessIO, "derive")
     index, want = upgraded(live_store, str(tmp_path / "idx.sqlite"), True,
@@ -98,7 +97,7 @@ def test_an_offloaded_derive_serves_the_kept_rows_loading_from_the_helper(
     assert fs_calls["n"] == []
 
 
-def test_the_helper_reads_the_kept_rows_once(live_store, clock, tmp_path, monkeypatch):
+def test_the_helper_reads_the_kept_rows_once(live_store, clock, tmp_path, monkeypatch):  # noqa: F811
     from vmn_exp.core.index_io_process import _Helper
 
     reads = []

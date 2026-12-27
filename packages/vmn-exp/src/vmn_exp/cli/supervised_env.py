@@ -26,7 +26,9 @@ def supervised_env(base_env, verstr, app_name, metrics_path, samples_tree,
     """The child's env: *base_env* plus the run's variables, *extra_env* last
     (a None value removes the variable). An adoption token inherited from
     *base_env* is never passed on; the run's own is set when *adopt_pid* is."""
-    from vmn_exp.sdk.sysmetrics import SUPERVISOR_SAMPLES_ENV  # exp's __init__ imports the CLI
+    from vmn_exp.sdk.sysmetrics import (
+        SUPERVISOR_SAMPLES_ENV,  # exp's __init__ imports the CLI
+    )
 
     env = {k: v for k, v in base_env.items() if k not in (ADOPT_RUN_ID_ENV, ADOPT_PID_ENV)}
     env["VMN_EXPERIMENT_ID"] = verstr

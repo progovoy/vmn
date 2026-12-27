@@ -6,13 +6,12 @@ import json
 import re
 
 import pytest
-
 from similar_seed import seed, verstr
 from vmn_exp.cli.compare_view import compare_payload
 from vmn_exp.cli.experiment import experiment_compare
 from vmn_exp.cli.main import vmn_exp_run
-from vmn_exp.storage.local import LocalSnapshotStorage
 from vmn_exp.core.real_io import RealConsole, real_io
+from vmn_exp.storage.local import LocalSnapshotStorage
 
 APP = "app"
 

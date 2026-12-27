@@ -8,10 +8,8 @@ import pytest
 import yaml
 from exp_helpers import _storage
 from fakes.clock import FakeClock
-
+from vmn_exp.core.real_io import RealClock, real_io
 from vmn_exp.sdk.reader import get_run, list_runs
-from vmn_exp.core.real_io import RealClock
-from vmn_exp.core.real_io import real_io
 
 
 def _iso(dt):

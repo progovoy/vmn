@@ -12,7 +12,7 @@ for _dist in ("vmn-exp", "vmn-exp-sdk", "vmn"):
     sys.path.insert(0, str(_REPO / "packages" / _dist / "src"))
 
 import pytest  # noqa: E402
-
+from pg_fixture import pg_dsn, pg_rls_dsn, pg_server_dsn  # noqa: E402,F401
 from vmn_fixtures import (  # noqa: E402,F401  (fixtures and hooks pytest collects)
     app_layout,
     pytest_configure,
@@ -20,7 +20,6 @@ from vmn_fixtures import (  # noqa: E402,F401  (fixtures and hooks pytest collec
     session_uuid,
     vmn_env_guard,
 )
-from pg_fixture import pg_dsn, pg_rls_dsn, pg_server_dsn  # noqa: E402,F401
 
 
 @pytest.fixture(autouse=True)

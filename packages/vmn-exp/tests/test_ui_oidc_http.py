@@ -4,7 +4,6 @@ import json
 import threading
 
 import pytest
-
 from vmn_exp.ui.auth.oidc_http import UrllibHttp
 
 

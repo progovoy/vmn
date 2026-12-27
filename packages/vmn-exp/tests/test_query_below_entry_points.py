@@ -12,9 +12,8 @@ import yaml
 from exp_helpers import _bootstrap, _exp, _storage
 from fakes.clock import FakeClock
 from similar_seed import seed, verstr
-
-from vmn_exp.core.status import RUN_STATE_FILE
 from vmn_exp.core.real_io import real_io
+from vmn_exp.core.status import RUN_STATE_FILE
 
 TOP = "depth = 0 and "
 QUERIES = {

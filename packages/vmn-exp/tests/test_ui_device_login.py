@@ -8,17 +8,17 @@ import time
 import pytest
 
 fastapi = pytest.importorskip("fastapi")
-from fastapi.testclient import TestClient
-from oidc_test_keys import JWKS_URI, jwks
-from test_ui_auth_oidc import ISSUER, _jwt, _unsigned
-from vmn_exp.cli import login as login_cli
-from vmn_exp.ui.audit import AuditLog
-from vmn_exp.ui.auth import AuthenticatorChain
-from vmn_exp.ui.auth.jwks import JwksVerifier
-from vmn_exp.ui.auth.oidc import OIDCAuthenticator, OIDCConfig
-from vmn_exp.ui.auth.principal import EDITOR
-from vmn_exp.ui.control_plane import SQLiteControlPlane
-from vmn_exp.core.real_io import RealRandom, real_io
+from fastapi.testclient import TestClient  # noqa: E402
+from oidc_test_keys import JWKS_URI, jwks  # noqa: E402
+from test_ui_auth_oidc import ISSUER, _jwt, _unsigned  # noqa: E402
+from vmn_exp.cli import login as login_cli  # noqa: E402
+from vmn_exp.core.real_io import RealRandom, real_io  # noqa: E402
+from vmn_exp.ui.audit import AuditLog  # noqa: E402
+from vmn_exp.ui.auth import AuthenticatorChain  # noqa: E402
+from vmn_exp.ui.auth.jwks import JwksVerifier  # noqa: E402
+from vmn_exp.ui.auth.oidc import OIDCAuthenticator, OIDCConfig  # noqa: E402
+from vmn_exp.ui.auth.principal import EDITOR  # noqa: E402
+from vmn_exp.ui.control_plane import SQLiteControlPlane  # noqa: E402
 
 DEVICE_GRANT = "urn:ietf:params:oauth:grant-type:device_code"
 SERVER = "https://vmn.example"

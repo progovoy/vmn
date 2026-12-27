@@ -8,13 +8,12 @@ import datetime
 import os
 
 import pytest
-
-from vmn_exp.snapshot import LocalSnapshotStorage
 from vmn_exp.core.fold import apply_entries, fold_row, new_fold
 from vmn_exp.core.index import ExperimentIndex
 from vmn_exp.core.log import experiment_row, filter_archived
 from vmn_exp.core.query import QueryError, filter_rows
 from vmn_exp.core.writer import create_tags_entry
+from vmn_exp.snapshot import LocalSnapshotStorage
 
 META = {"verstr": "0.0.1-dev.a", "timestamp": "2026-01-01T00:00:00Z"}
 

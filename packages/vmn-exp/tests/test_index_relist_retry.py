@@ -6,7 +6,6 @@ one from the record names — under sustained throttling it never finished."""
 import threading
 
 import pytest
-
 from journal_index_helpers import APP, Spy, make, settle, storage, verstrs
 from vmn_exp.core import index_relist
 from vmn_exp.core.index import ExperimentIndex

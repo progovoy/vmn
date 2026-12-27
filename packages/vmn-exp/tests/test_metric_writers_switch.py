@@ -7,6 +7,7 @@ import json
 import os
 
 from vmn_exp.core.metric_block import decode_blocks
+from vmn_exp.core.real_io import RealClock, RealHost, RealRandom
 from vmn_exp.core.record_format import RECORD_FORMAT_VERSION
 from vmn_exp.core.writer import (
     append_entries_to_log,
@@ -17,7 +18,6 @@ from vmn_exp.core.writer import (
 )
 from vmn_exp.sdk.run import Run, _real_process_hooks
 from vmn_exp.snapshot import LocalSnapshotStorage
-from vmn_exp.core.real_io import RealClock, RealHost, RealRandom
 from writer_args import process_writer
 
 APP = "app"
@@ -108,7 +108,6 @@ def test_sdk_log_metrics_reach_the_stream_not_the_jsonl(tmp_path):
 
 def test_mlflow_import_records_metrics_as_a_stream(tmp_path):
     from mlflow_fixtures import MlflowFixtureBuilder
-
     from vmn_exp.importers.import_records import import_run, run_verstr
     from vmn_exp.importers.mlflow_filestore import iter_runs
 

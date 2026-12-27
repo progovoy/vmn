@@ -1,8 +1,8 @@
 """vmn core's code-store helpers reach a vmn-exp storage's ``code`` area."""
 import os
 
-from vmn_exp.storage.open import open_storage
 from vmn_exp.core.real_io import RealClock
+from vmn_exp.storage.open import open_storage
 
 
 def _runs(tmp_path):

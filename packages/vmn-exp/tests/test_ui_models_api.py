@@ -3,14 +3,12 @@
 Covers: list models, detail shape, register version, alias expect-mismatch,
 read-only 403, foreign Origin rejection, and /meta read_only field.
 """
-import os
 
 import pytest
 
 fastapi = pytest.importorskip("fastapi")
-from fastapi.testclient import TestClient
-from vmn_exp.core.real_io import real_io
-
+from fastapi.testclient import TestClient  # noqa: E402
+from vmn_exp.core.real_io import real_io  # noqa: E402
 
 # ---------------------------------------------------------------------------
 # Fixtures

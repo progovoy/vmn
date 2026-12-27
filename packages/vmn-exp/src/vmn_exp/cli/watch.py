@@ -8,12 +8,12 @@ sent again.
 """
 import time
 
+from version_stamp.api import VMN_LOGGER
 from vmn_exp.cli.compact import DEAD, compact_runs, runs_with_status
 from vmn_exp.cli.prune import _parse_duration
 from vmn_exp.core.alerts import Alerter, load_alert_config, watch_app
 from vmn_exp.core.app_conf import experiment_conf
 from vmn_exp.core.status import min_stale_sec
-from version_stamp.api import VMN_LOGGER
 
 DEFAULT_WITHIN = "1d"
 

@@ -5,13 +5,12 @@ backend without markers is checked against every run's ``parent`` field."""
 from types import SimpleNamespace
 
 import pytest
-import yaml
-
 import vmn_exp.core.index as experiment_index
-from vmn_exp.cli import prune as prune_mod
-from vmn_exp.storage.local import LocalSnapshotStorage
+import yaml
 from version_stamp.core.logging import init_stamp_logger
+from vmn_exp.cli import prune as prune_mod
 from vmn_exp.core.real_io import RealClock
+from vmn_exp.storage.local import LocalSnapshotStorage
 
 APP = "app"
 RUNS = [f"0.0.1-dev.abc1234.r{i}" for i in range(3)]

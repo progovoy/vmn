@@ -19,12 +19,11 @@ from multi_clone_helpers import (
 )
 from s3_helpers import cached_host, meta, s3_storage
 from vmn_exp.core.metric_compact import compact_record, compact_writer, seal_writer
+from vmn_exp.core.real_io import RealRandom, real_io
 from vmn_exp.core.status import RUN_STATE_FILE
 from vmn_exp.core.streams import new_owner, stream_key
 from vmn_exp.reports import log as report_log
 from vmn_exp.reports import store as report_store
-from vmn_exp.core.real_io import RealRandom
-from vmn_exp.core.real_io import real_io
 
 FINISHED = "state: finished\nexit_code: 0\n"
 

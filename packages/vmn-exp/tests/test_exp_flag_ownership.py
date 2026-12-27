@@ -6,7 +6,6 @@ right after parsing, before the repo or a store is touched, and exits 2.
 from types import SimpleNamespace
 
 import pytest
-
 from test_ui_job_argv_fuzz import BENIGN
 from version_stamp.cli.args import parse_user_commands
 from version_stamp.core.logging import init_stamp_logger
@@ -15,8 +14,8 @@ from vmn_exp.cli.exp_parser.build import flag_defaults
 from vmn_exp.cli.exp_parser.ownership import foreign_flags
 from vmn_exp.cli.experiment import handle_experiment
 from vmn_exp.cli.plugin import _exp_run_without_repo, register_all
-from vmn_exp.ui.jobs import build_command
 from vmn_exp.core.real_io import real_io
+from vmn_exp.ui.jobs import build_command
 
 # {dest: (option, default, group)}, as flag_defaults() gives them.
 DEFAULTS = {

@@ -6,12 +6,11 @@ import pytest
 
 pytest.importorskip("fastapi")
 from fastapi.testclient import TestClient
-
 from vmn_exp.core.png import encode_png
+from vmn_exp.core.real_io import RealClock, RealHost, RealRandom, real_io
 from vmn_exp.sdk.run import Run, _real_process_hooks
 from vmn_exp.snapshot import open_storage
 from vmn_exp.storage.areas import local_store_root
-from vmn_exp.core.real_io import RealClock, RealHost, RealRandom, real_io
 
 APP = "app"
 V = "1.0.0-dev.media"

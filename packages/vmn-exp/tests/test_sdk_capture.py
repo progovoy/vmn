@@ -9,9 +9,8 @@ import os
 import subprocess
 
 import pytest
-from exp_helpers import _SRC_PATH, _PY, _bootstrap, _storage
-
 import version_stamp.devversion.untracked as dv_untracked
+from exp_helpers import _PY, _SRC_PATH, _bootstrap, _storage
 from vmn_exp.sdk import start_run
 
 N_WORKERS = 8

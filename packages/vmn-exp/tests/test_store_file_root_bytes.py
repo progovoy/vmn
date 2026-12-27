@@ -4,9 +4,8 @@ for ``format_version``: core stamps 1, the SDK 2 (by design)."""
 import os
 
 import yaml
-
-from vmn_exp.storage.local import LocalSnapshotStorage
 from version_stamp.snapshot.local_store import LocalRecordStore
+from vmn_exp.storage.local import LocalSnapshotStorage
 
 APP = "root_app/svc"
 VERSTR = "0.0.1-dev.abcdef1.1234567"

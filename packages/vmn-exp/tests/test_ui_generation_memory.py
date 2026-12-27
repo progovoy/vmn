@@ -17,9 +17,8 @@ from leaderboard_fleet import APP, T0, Fleet
 from vmn_exp.core.index import ExperimentIndex
 from vmn_exp.core.index_snapshot import IndexSnapshot
 from vmn_exp.core.index_views import SchemaRows
-from vmn_exp.ui.leaderboard_cache import LeaderboardCache
-
 from vmn_exp.snapshot import LocalSnapshotStorage
+from vmn_exp.ui.leaderboard_cache import LeaderboardCache
 
 CLOCK = FakeClock(start=T0)
 SCHEMA = {"loss": {"goal": "min", "primary": True}}

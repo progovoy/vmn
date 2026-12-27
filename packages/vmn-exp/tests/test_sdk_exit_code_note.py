@@ -7,7 +7,6 @@ import threading
 from types import SimpleNamespace
 
 import pytest
-
 from vmn_exp.sdk.exit_code import ExitCodeNote
 
 

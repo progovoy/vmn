@@ -9,10 +9,8 @@ Tests are marked with their roadmap description for traceability.
 from __future__ import annotations
 
 import logging
-import os
 import sys
 from pathlib import Path
-from typing import List
 
 import pytest
 
@@ -21,7 +19,6 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from mlflow_fixtures import MlflowFixtureBuilder
 from vmn_exp.importers.mlflow_filestore import iter_runs
-
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -33,7 +30,7 @@ RUN_ID_C = "cccccccccccccccccccccccccccccccccccc"
 RUN_ID_D = "dddddddddddddddddddddddddddddddddddd"
 
 
-def _collect(mlruns_path, **kwargs) -> List[dict]:
+def _collect(mlruns_path, **kwargs) -> list[dict]:
     return list(iter_runs(mlruns_path, **kwargs))
 
 

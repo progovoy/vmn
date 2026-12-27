@@ -1,15 +1,23 @@
 """``vmn-exp rerun``: a run's recorded command, executed again against the
 run's own code in a throwaway workspace, recorded as a new linked run."""
-from datetime import datetime, timezone
 import os
+from datetime import datetime, timezone
 
 import pytest
 from exp_helpers import _PY, _bootstrap, _exp, _storage
 from rerun_helpers import (
-    TRAIN, code_objects, log, meta, metric_values, original_run, read, repo, rerun,
-    run_names, worktrees, write,
+    TRAIN,
+    code_objects,
+    meta,
+    metric_values,
+    original_run,
+    read,
+    repo,
+    rerun,
+    run_names,
+    worktrees,
+    write,
 )
-
 from vmn_exp.core.code_store import code_storage
 from vmn_exp.core.status import FAILED, derive_status, load_run_state
 

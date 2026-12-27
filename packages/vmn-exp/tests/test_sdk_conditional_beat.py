@@ -11,7 +11,6 @@ import time
 import pytest
 import yaml
 from s3_helpers import meta, mocked_bucket, record_calls, s3_storage
-
 from vmn_exp.core.status import RUN_STATE_FILE, load_run_state
 from vmn_exp.sdk.state_publisher import RunStatePublisher
 

@@ -6,7 +6,6 @@ import struct
 import zlib
 
 import pytest
-
 from vmn_exp.core.metric_columns import Columns
 from vmn_exp.core.metric_index_file import (
     CHUNK_POINTS,

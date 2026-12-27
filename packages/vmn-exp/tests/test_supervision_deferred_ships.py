@@ -9,15 +9,13 @@ from unittest.mock import MagicMock
 import pytest
 from deferred_ship_fakes import FakeBucket
 from s3_helpers import entry, meta
-from supervisor_fakes import APP, V, FakeWait
-
+from supervisor_fakes import APP, FakeWait, V
 from vmn_exp.cli import run as runmod
 from vmn_exp.cli import supervisor
 from vmn_exp.cli.run import _Supervision
-from vmn_exp.core.real_io import real_io
+from vmn_exp.core.real_io import RealClock, real_io
 from vmn_exp.storage import buffered
 from vmn_exp.storage.buffered import BufferedRemoteStorage
-from vmn_exp.core.real_io import RealClock
 
 
 @pytest.fixture(autouse=True)
@@ -87,7 +85,7 @@ def test_a_due_ship_becomes_a_sync_request(bucket):
 
 def test_ships_are_undeferred_before_the_final_sync(bucket):
     sup = _supervision(bucket)
-    sup.start, sup.tailer = 0.0, SimpleNamespace(poll=lambda: [])
+    sup.start, sup.tailer = 0.0, SimpleNamespace(poll=list)
     sup.run_state = {"state": "running", "attempt": "a1", "exit_code": None}
 
     sup._finish(SimpleNamespace(returncode=0), ["train"])

@@ -1,19 +1,18 @@
 """Direct-to-S3 experiments (a bucket, no local dir) buffer the log locally and
 ship new lines as segments: an append never reads and rewrites the log."""
-import os
 import functools
+import os
 
 import pytest
 import yaml
 from s3_helpers import entry, meta, mocked_bucket, raw_keys, record_calls, s3_storage
-
-from vmn_exp.storage import buffered as snapshot_storage_buffered
 from vmn_exp.cli.experiment import _get_experiment_storage
 from vmn_exp.core.logfiles import compacted_log_name
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.core.writer import append_entries_to_log
 from vmn_exp.sdk import log_buffer
 from vmn_exp.sdk.log_buffer import LogBuffer
-from vmn_exp.core.real_io import RealClock
+from vmn_exp.storage import buffered as snapshot_storage_buffered
 
 V = "v"
 PARAMS = {"bucket": "vmn-bucket", "prefix": "exps"}

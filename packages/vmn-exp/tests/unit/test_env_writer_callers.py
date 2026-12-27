@@ -3,7 +3,6 @@ from a writer id a root already resolved (plan 44 G12): journals, registry
 and comment logs, sweep claims and identities never read the process
 environment."""
 import pytest
-
 from fakes.env import FakeEnv
 from fakes.host import FakeHost
 from vmn_exp.core import identity, writer

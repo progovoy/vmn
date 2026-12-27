@@ -3,7 +3,7 @@ import re
 
 import yaml
 
-_PANEL_RE = re.compile(r"^```vmn-panel[ \t]*\n(.*?)^```[ \t]*$", re.M | re.S)
+_PANEL_RE = re.compile(r"^```vmn-panel[ \t]*\n(.*?)^```[ \t]*$", re.MULTILINE | re.DOTALL)
 
 
 def _spec(text):

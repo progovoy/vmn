@@ -1,11 +1,11 @@
 """A Run reads time and its process from the clock and host it is handed
 (plan 44 G10); start_run, the SDK's entry point, hands it the real ones."""
 import os
+
 import pytest
 from fakes.clock import FakeClock
 from fakes.host import FakeHost
 from fakes.random import FakeRandom
-
 from vmn_exp.core.real_io import RealClock, RealHost
 from vmn_exp.sdk import guest_run  # noqa: F401  (subclasses Run on import)
 from vmn_exp.sdk import run as run_module

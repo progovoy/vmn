@@ -27,10 +27,11 @@ import threading
 from concurrent.futures import ThreadPoolExecutor
 
 from vmn_exp._base import ensure_logger
+from vmn_exp.core.index_io_process import _read
+from vmn_exp.core.index_io_process import _read_raw as _receive_raw
+from vmn_exp.core.index_io_process import _write as _send
 from vmn_exp.core.index_record import refresh_record, update_record
 from vmn_exp.core.index_unreadable import StoreRefused, store_failed
-from vmn_exp.core.index_io_process import _read, _read_raw as _receive_raw
-from vmn_exp.core.index_io_process import _write as _send
 from vmn_exp.core.index_workers import _can_spawn, _cpus, _spawn, worker_command
 
 WORKERS = 4  # at most, and at most a CPU each but one

@@ -34,8 +34,17 @@ _CURRENT = contextvars.ContextVar("vmn_ui_diag_request", default=None)
 
 
 class RequestEntry:
-    __slots__ = ("method", "scope", "started", "run_started", "thread", "status",
-                 "duration", "response_bytes", "extra")
+    __slots__ = (
+        "duration",
+        "extra",
+        "method",
+        "response_bytes",
+        "run_started",
+        "scope",
+        "started",
+        "status",
+        "thread",
+    )
 
     def __init__(self, scope):
         self.method = scope.get("method")

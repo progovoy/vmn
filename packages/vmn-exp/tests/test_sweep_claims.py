@@ -3,7 +3,7 @@ import os
 import threading
 
 import pytest
-
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.core.sweep.claims import (
     attach_run,
     claim_next_trial,
@@ -14,7 +14,6 @@ from vmn_exp.core.sweep.claims import (
 from vmn_exp.core.sweep.spec import parse_spec
 from vmn_exp.core.sweep.suggest import grid_point
 from vmn_exp.snapshot import open_storage
-from vmn_exp.core.real_io import RealClock
 from writer_args import process_writer
 
 APP = "my_app"

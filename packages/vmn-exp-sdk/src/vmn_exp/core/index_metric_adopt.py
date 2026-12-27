@@ -11,9 +11,9 @@ in the record state next to the sums. Then the ``.vmx`` replaces those
 objects in the state for one footer read and nothing is folded; else the
 caller refolds the record.
 """
-from vmn_exp.core.index_metric_reads import object_read
 from vmn_exp.core.fold_blocks import footer_entries
 from vmn_exp.core.fold_sums import counts
+from vmn_exp.core.index_metric_reads import object_read
 from vmn_exp.core.metric_files import (
     covered_seq,
     is_indexed_file,

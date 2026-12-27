@@ -10,10 +10,14 @@ from types import SimpleNamespace
 
 import pytest
 from version_stamp.store.config import resolve_store_uri
-
-from vmn_exp.core.storage_resolve import drop_remote_if_offline, reader_params, store_uri
+from vmn_exp.core.storage_resolve import (
+    drop_remote_if_offline,
+    reader_params,
+    store_uri,
+)
 from vmn_exp.core.writer import merge_conf_into_params, merge_env_into_params
 from vmn_exp.storage.uri import s3_uri
+
 
 def _vcs(conf):
     """A vcs as core loads it: conf ``store`` and ``experiment`` attributes."""

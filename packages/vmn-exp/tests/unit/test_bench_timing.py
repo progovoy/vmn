@@ -5,8 +5,15 @@ fastest attempt kept."""
 import time
 
 import pytest
-from bench_timing import (BOX_CLOCKS, active_coverage, contention, fastest, fastest_each,
-                          fastest_until, untraced)
+from bench_timing import (
+    BOX_CLOCKS,
+    active_coverage,
+    contention,
+    fastest,
+    fastest_each,
+    fastest_until,
+    untraced,
+)
 
 QUIET = lambda: 1.0  # noqa: E731
 

@@ -6,7 +6,6 @@ import threading
 from datetime import datetime, timezone
 
 import pytest
-
 import vmn_exp.core.index as index_module
 from journal_index_helpers import APP, make, storage
 from vmn_exp.core import index_lean_store

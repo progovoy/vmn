@@ -5,13 +5,12 @@ run. Such a run is released (waiting, ``signal: SIGTERM``) instead of failed
 with 143, and the process still dies of the signal. Each run follows its own
 choice: a default run next to it still fails.
 """
-from datetime import datetime, timezone
 import os
 import signal
+from datetime import datetime, timezone
 
 from exp_helpers import _bootstrap, _storage
 from test_sdk_sigterm import _spawn, _terminate, _wait_for_file
-
 from vmn_exp.core.status import CREATED, FAILED, derive_status, load_run_state
 
 _TWO_RUNS = """

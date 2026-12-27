@@ -6,7 +6,6 @@ import datetime
 import pytest
 from botocore.utils import parse_timestamp
 from s3_helpers import meta, mocked_bucket, s3_storage
-
 from vmn_exp.storage import s3_base
 
 

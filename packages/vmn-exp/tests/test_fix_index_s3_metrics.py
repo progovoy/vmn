@@ -7,7 +7,6 @@ import pytest
 
 moto = pytest.importorskip("moto")
 import boto3  # noqa: E402
-
 from vmn_exp.core.index import ExperimentIndex  # noqa: E402
 from vmn_exp.core.metric_block import encode_block  # noqa: E402
 from vmn_exp.core.metric_columns import Columns  # noqa: E402

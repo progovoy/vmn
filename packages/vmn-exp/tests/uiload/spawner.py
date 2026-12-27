@@ -10,7 +10,11 @@ import time
 
 from uiload import scenario
 from uiload.worker import (
-    EventLog, is_stopped, killed_command, prepare_snapshot_env, worker_command,
+    EventLog,
+    is_stopped,
+    killed_command,
+    prepare_snapshot_env,
+    worker_command,
 )
 
 SPAWN_BATCH = 50  # top-level jobs per tick: creation is serialized by the repo lock

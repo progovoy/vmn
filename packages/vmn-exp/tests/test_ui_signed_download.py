@@ -6,13 +6,12 @@ import boto3
 import pytest
 
 pytest.importorskip("fastapi")
-from fastapi.testclient import TestClient  # noqa: E402
-
-from s3_helpers import BUCKET, PREFIX, mocked_bucket  # noqa: E402
-from vmn_exp.storage.areas import RUNS  # noqa: E402
-from vmn_exp.storage.open import open_storage  # noqa: E402
-from vmn_exp.storage.uri import s3_uri  # noqa: E402
+from fastapi.testclient import TestClient
+from s3_helpers import BUCKET, PREFIX, mocked_bucket
 from vmn_exp.core.real_io import RealClock, real_io
+from vmn_exp.storage.areas import RUNS
+from vmn_exp.storage.open import open_storage
+from vmn_exp.storage.uri import s3_uri
 
 APP = "my_app"
 V = "0.0.1-dev.abc.def"

@@ -7,15 +7,14 @@ import threading
 import types
 
 import pytest
-from fastapi import FastAPI
-from fastapi.testclient import TestClient
-
 from fakes.clock import FakeClock
 from fakes.console import FakeConsole
 from fakes.env import FakeEnv
 from fakes.host import FakeHost
 from fakes.processes import FakeProcesses
 from fakes.random import FakeRandom
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
 from vmn_exp.core.app_settings_store import write_settings
 from vmn_exp.core.ports import IO
 from vmn_exp.storage.local import LocalSnapshotStorage
@@ -33,7 +32,11 @@ from vmn_exp.ui.experiment_source import ExperimentSource
 from vmn_exp.ui.failure_streak import FailureStreak
 from vmn_exp.ui.journal_follow import WorkspaceJournal
 from vmn_exp.ui.refresher import Refresher
-from vmn_exp.ui.registry_snapshot import REFRESH_SEC, RegistryListings, RegistrySnapshots
+from vmn_exp.ui.registry_snapshot import (
+    REFRESH_SEC,
+    RegistryListings,
+    RegistrySnapshots,
+)
 from vmn_exp.ui.server import build_app
 from vmn_exp.ui.settings_cache import SettingsCache
 from vmn_exp.ui.store_upkeep import AppUpkeep, StoreUpkeep

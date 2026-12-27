@@ -29,9 +29,7 @@ Key design decisions
 
 from __future__ import annotations
 
-import os
 import pathlib
-from typing import Dict, List, Optional
 
 # Keys dropped from trainer logs regardless of prefix —
 # timing metadata / FLOPs are not per-step metrics.
@@ -50,7 +48,7 @@ def _is_summary_key(key: str) -> bool:
     return any(key.endswith(s) for s in _SUMMARY_SUFFIXES)
 
 
-def rewrite_logs(logs: Dict[str, object]) -> Dict[str, float]:
+def rewrite_logs(logs: dict[str, object]) -> dict[str, float]:
     """Rewrite an HF Trainer on_log dict into vmn metric namespaces.
 
     Args:
@@ -61,7 +59,7 @@ def rewrite_logs(logs: Dict[str, object]) -> Dict[str, float]:
         ``test/<name>``, or ``train/<name>``.  Non-numeric values and
         summary/timing keys are dropped.
     """
-    out: Dict[str, float] = {}
+    out: dict[str, float] = {}
     for key, value in logs.items():
         if not _is_numeric(value):
             continue
@@ -91,10 +89,10 @@ def _should_drop_arg(key: str) -> bool:
 
 
 def params_from(
-    args_dict: Dict[str, object],
-    model_config_dict: Optional[Dict[str, object]] = None,
-    default_config_dict: Optional[Dict[str, object]] = None,
-) -> Dict[str, object]:
+    args_dict: dict[str, object],
+    model_config_dict: dict[str, object] | None = None,
+    default_config_dict: dict[str, object] | None = None,
+) -> dict[str, object]:
     """Convert TrainingArguments and optional model config to flat params.
 
     Args:
@@ -108,7 +106,7 @@ def params_from(
     Returns:
         Flat dict suitable for ``run.log_params()``.
     """
-    params: Dict[str, object] = {}
+    params: dict[str, object] = {}
 
     for key, value in args_dict.items():
         if _should_drop_arg(key):
@@ -144,7 +142,7 @@ def is_world_process_zero(state_or_flag: object) -> bool:
     return bool(attr)
 
 
-def checkpoint_artifacts(output_dir: str) -> List[str]:
+def checkpoint_artifacts(output_dir: str) -> list[str]:
     """List checkpoint directories inside *output_dir*, sorted by step.
 
     Args:

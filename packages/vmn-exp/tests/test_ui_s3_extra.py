@@ -7,7 +7,7 @@ import pytest
 
 pytest.importorskip("fastapi")
 
-from test_ui_cli import _run_handle_ui  # noqa: E402
+from test_ui_cli import _run_handle_ui
 
 HINT = 'pip install "vmn-exp[ui,s3]"'
 

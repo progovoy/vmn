@@ -6,9 +6,8 @@ import json
 import os
 
 import yaml
-
-from vmn_exp.snapshot import LocalSnapshotStorage
 from vmn_exp.core.index import ExperimentIndex
+from vmn_exp.snapshot import LocalSnapshotStorage
 
 APP = "app"
 RUNS = 2000

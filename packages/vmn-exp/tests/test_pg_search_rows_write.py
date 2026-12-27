@@ -6,7 +6,7 @@ import pytest
 
 pytest.importorskip("psycopg")
 
-from vmn_exp.ui.search_pg import PgRowSearch  # noqa: E402
+from vmn_exp.ui.search_pg import PgRowSearch
 
 
 def _entry(verstr, pos):

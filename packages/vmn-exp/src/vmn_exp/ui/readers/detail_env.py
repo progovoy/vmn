@@ -3,7 +3,6 @@
 import time
 
 import yaml
-
 from vmn_exp.ui.memo import LRU
 from vmn_exp.ui.readers.listed_reads import store_identity
 

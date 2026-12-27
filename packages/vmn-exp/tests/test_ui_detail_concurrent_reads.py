@@ -6,12 +6,11 @@ import os
 import threading
 import time
 
-import pytest
 import detail_fixture as fx
-
+import pytest
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.storage.local import LocalSnapshotStorage
 from vmn_exp.ui.readers.experiment_detail import experiment_detail
-from vmn_exp.core.real_io import RealClock
 
 GOLDEN = os.path.join(os.path.dirname(__file__), "golden", "run_detail.json")
 LATENCY = 0.03

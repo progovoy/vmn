@@ -7,9 +7,8 @@ listed once per batch, never per run.
 """
 import boto3
 import pytest
-from moto import mock_aws
-
 import vmn_exp.sdk.create as sdk_create
+from moto import mock_aws
 from vmn_exp.core import run_hint
 from vmn_exp.sdk import RunExistsError, create_run, create_runs, start_run
 from vmn_exp.sdk.reader import list_runs

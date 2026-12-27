@@ -5,13 +5,13 @@ import pytest
 
 pytest.importorskip("fastapi")
 
+from vmn_exp.core.real_io import real_io
 from vmn_exp.ui.control_plane import SQLiteControlPlane
 from vmn_exp.ui.workspaces import (
     DbWorkspaceRegistry,
     WorkspaceManager,
     YamlWorkspaceRegistry,
 )
-from vmn_exp.core.real_io import real_io
 
 
 def test_default_registry_is_yaml_file(tmp_path):

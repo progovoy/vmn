@@ -11,14 +11,13 @@ import os
 import subprocess
 import sys
 import threading
+import time
 
 import pytest
 from exp_helpers import _PY, _SRC_PATH
-
 from vmn_exp.core.alerts import Alerter, make_alert
 from vmn_exp.core.alerts.config import AlertConfig
 from vmn_exp.sdk.background_gate import BackgroundGate
-import time
 
 needs_fork = pytest.mark.skipif(
     not hasattr(os, "register_at_fork") or sys.platform == "win32", reason="needs fork"

@@ -9,9 +9,8 @@ import shutil
 import subprocess
 
 import pytest
-from exp_helpers import _bootstrap, _experiment, _goto, _storage, extract_dev_verstr
-
 import version_stamp.devversion.untracked as dv_untracked
+from exp_helpers import _bootstrap, _experiment, _goto, _storage, extract_dev_verstr
 from vmn_exp.core.code_store import code_storage
 from vmn_exp.sdk import start_run
 from vmn_exp.storage.files import METADATA_FILE, PATCH_FILES

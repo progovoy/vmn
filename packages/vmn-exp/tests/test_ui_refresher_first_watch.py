@@ -9,7 +9,6 @@ import pytest
 
 moto = pytest.importorskip("moto")
 import boto3  # noqa: E402
-
 from vmn_exp.core.index import ExperimentIndex  # noqa: E402
 from vmn_exp.storage.s3 import S3SnapshotStorage  # noqa: E402
 from vmn_exp.ui.refresher import Refresher  # noqa: E402

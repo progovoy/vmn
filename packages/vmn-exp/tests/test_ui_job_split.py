@@ -7,13 +7,19 @@ import datetime
 
 import pytest
 from fakes.clock import FakeClock
-from job_rollup_reference import STATES, annotated, exact_quantile, jobs, members_of, settled_of
+from job_rollup_reference import (
+    STATES,
+    annotated,
+    exact_quantile,
+    jobs,
+    members_of,
+    settled_of,
+)
 from leaderboard_fleet import T0, Fleet
-from vmn_exp.ui.leaderboard_cache import LeaderboardCache
-from vmn_exp.ui.leaderboard_group_fields import key_of
-
 from vmn_exp.ui import job_rollup
 from vmn_exp.ui.job_split import MAX_VALUES, SplitSpec, SplitTallies, check_split
+from vmn_exp.ui.leaderboard_cache import LeaderboardCache
+from vmn_exp.ui.leaderboard_group_fields import key_of
 
 KINDS = ["trial", "refit", "refit_final", "assembler", "pod/train", "pod/eval", "study", None]
 

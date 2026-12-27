@@ -6,18 +6,17 @@ import time
 import boto3
 import pytest
 from moto import mock_aws
-
 from object_store_fakes import (
     FakeContainerClient,
     FakeGCSClient,
     MatchConditions,
 )
 from vmn_exp.core.journal_keys import JournalKey, encode_key, partition_of
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.storage.journal import JournaledStorage, prune_journal
 from vmn_exp.storage.journal_sinks import journal_list_fn, sink_for
 from vmn_exp.storage.local import LocalSnapshotStorage
 from vmn_exp.storage.open import open_storage
-from vmn_exp.core.real_io import RealClock
 
 APP = "trainer"
 V1 = "1.2.0-dev.abc1234.0000001"

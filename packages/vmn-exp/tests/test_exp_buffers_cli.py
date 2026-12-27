@@ -5,14 +5,21 @@ import json
 import os
 
 import pytest
-from buffer_recover_fakes import APP, V, FakeHost, RecordingBucket, down, kept_buffer, remote_steps
+from buffer_recover_fakes import (
+    APP,
+    FakeHost,
+    RecordingBucket,
+    V,
+    down,
+    kept_buffer,
+    remote_steps,
+)
 from s3_helpers import meta
-
 from vmn_exp.cli import main as main_module
 from vmn_exp.cli.buffers_cmd import buffers_main
+from vmn_exp.core.real_io import real_io
 from vmn_exp.core.status import parse_iso
 from vmn_exp.storage import buffer_owner, buffered
-from vmn_exp.core.real_io import real_io
 
 
 @pytest.fixture(autouse=True)

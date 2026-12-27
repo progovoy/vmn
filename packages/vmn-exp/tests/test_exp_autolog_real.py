@@ -17,12 +17,11 @@ import pytest
 
 sklearn = pytest.importorskip("sklearn")
 
+from exp_helpers import _bootstrap, _storage  # noqa: E402
 from vmn_exp.core.query import compile_query  # noqa: E402
 from vmn_exp.sdk import autolog, autolog_disable, start_run  # noqa: E402
 from vmn_exp.sdk import run as run_module  # noqa: E402
 from vmn_exp.sdk.reader import get_run  # noqa: E402
-
-from exp_helpers import _bootstrap, _storage  # noqa: E402
 
 # Four rows, two classes, one feature. Enough for any classifier to fit, small
 # enough to cost nothing and to need no download.

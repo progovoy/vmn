@@ -7,7 +7,6 @@ import symtable
 from pathlib import Path
 
 import pytest
-
 from fakes.clock import FakeClock
 from similar_seed import seed, verstr
 from vmn_exp.core import index as index_module

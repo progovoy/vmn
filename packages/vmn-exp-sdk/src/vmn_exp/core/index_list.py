@@ -19,12 +19,16 @@ on either keeps both, and every status is derived again from the run state.
 (A run state no status derives from — a hand-edited exit code — stores
 none: a status clause leaves it out, where a full listing fails on it.)
 """
-from vmn_exp.core import index_list_sql as sql
 from vmn_exp.core import index as experiment_index
+from vmn_exp.core import index_list_sql as sql
 from vmn_exp.core.index_point import index_path, shared_store
 from vmn_exp.core.index_rows import row_copies
-from vmn_exp.core.index_snapshot import IndexSnapshot, _observed_at, new_side_tables
-from vmn_exp.core.index_snapshot import put_side_tables
+from vmn_exp.core.index_snapshot import (
+    IndexSnapshot,
+    _observed_at,
+    new_side_tables,
+    put_side_tables,
+)
 from vmn_exp.core.index_views import runs_declared_schema
 from vmn_exp.core.log import filter_archived
 from vmn_exp.core.query import filter_rows, parse_query

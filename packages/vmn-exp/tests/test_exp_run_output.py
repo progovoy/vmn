@@ -9,14 +9,12 @@ import subprocess
 import time
 
 from exp_helpers import _PY, _bootstrap, _exp, _storage, extract_dev_verstr
-
-from vmn_exp.core.output_log import OUTPUT_CAP_ENV, OUTPUT_LOG_PATH
-
 from test_fix_exp_run_signals import (
     _finish,
     _start_supervisor,
     _wait_for_live_run,
 )
+from vmn_exp.core.output_log import OUTPUT_CAP_ENV, OUTPUT_LOG_PATH
 
 _CAP_0_01_MB = int(0.01 * 1024 * 1024)
 

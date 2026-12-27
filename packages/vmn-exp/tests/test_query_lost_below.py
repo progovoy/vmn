@@ -9,7 +9,6 @@ from vmn_exp.core.query import BELOW_FIELDS, filter_rows
 from vmn_exp.core.query_below import below_extra
 from vmn_exp.ui.leaderboard_cache import LeaderboardCache
 
-
 CLOCK = FakeClock(start=T0)
 
 

@@ -4,7 +4,7 @@ import pytest
 
 moto = pytest.importorskip("moto")
 import boto3  # noqa: E402
-
+from vmn_exp.core.real_io import real_io  # noqa: E402
 from vmn_exp.registry.lineage import RegistryLinks  # noqa: E402
 from vmn_exp.registry.log import set_alias  # noqa: E402
 from vmn_exp.registry.store import (  # noqa: E402
@@ -18,7 +18,6 @@ from vmn_exp.registry.view import model_state, models_for_run, run_models  # noq
 from vmn_exp.storage import s3_stats  # noqa: E402
 from vmn_exp.storage.s3 import S3SnapshotStorage  # noqa: E402
 from vmn_exp.ui.readers.models import list_models_response, model_detail_response  # noqa: E402
-from vmn_exp.core.real_io import real_io
 
 BUCKET = "vmn-bucket"
 APP = "app"

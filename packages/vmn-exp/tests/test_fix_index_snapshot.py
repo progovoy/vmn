@@ -8,8 +8,6 @@ from datetime import datetime, timezone
 
 import pytest
 from fakes.clock import FakeClock
-
-from vmn_exp.snapshot import LocalSnapshotStorage, _resolve_verstr
 from vmn_exp.core import index as experiment_index
 from vmn_exp.core.index import (
     ExperimentIndex,
@@ -18,6 +16,7 @@ from vmn_exp.core.index import (
     indexed_status_rows,
 )
 from vmn_exp.core.index_snapshot import IndexSnapshot
+from vmn_exp.snapshot import LocalSnapshotStorage, _resolve_verstr
 
 APP = "app"
 

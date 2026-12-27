@@ -4,7 +4,6 @@ Two runs that declare different goals for a metric get no direction: the
 delta says ``goal_conflict`` and names both goals."""
 from test_ui_diff_from_snapshot import _snap
 from test_ui_diff_summary import _log_define_metric, _log_metrics, _save_exp
-
 from vmn_exp.snapshot import LocalSnapshotStorage
 from vmn_exp.ui.readers import diffs as diff_reader
 

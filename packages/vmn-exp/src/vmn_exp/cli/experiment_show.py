@@ -4,6 +4,7 @@ Helpers that tests patch on :mod:`vmn_exp.cli.experiment`
 (``_resolve_experiment_version``, ``load_run_state``) are looked up there at
 call time, so such a patch still reaches this module (plan 44 G15). Its text
 goes to the given console (plan 44 G16)."""
+from version_stamp.api import VMN_LOGGER, measure_runtime_decorator, relative_timestamp
 from vmn_exp.cli import fork
 from vmn_exp.cli.duration_text import duration_text
 from vmn_exp.cli.list_layout import _lost_text
@@ -36,9 +37,13 @@ from vmn_exp.core.metric_entries import is_metric_entry
 from vmn_exp.core.metric_summary import SchemaPolicies
 from vmn_exp.core.output_log import OUTPUT_LOG_PATH
 from vmn_exp.core.refs import point_placement, storage_index, tree_links
-from vmn_exp.core.status import MIN_STALE_SEC, STUCK, run_state_observed_at, status_fields
+from vmn_exp.core.status import (
+    MIN_STALE_SEC,
+    STUCK,
+    run_state_observed_at,
+    status_fields,
+)
 from vmn_exp.core.tree import subtree_status
-from version_stamp.api import VMN_LOGGER, measure_runtime_decorator, relative_timestamp
 
 
 def _subtree(storage, app_name, verstr, metadata, snapshot=None, *, now, stale_sec=MIN_STALE_SEC):

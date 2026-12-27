@@ -3,17 +3,18 @@ the series SLOs (plan 12 §10 4b) measured against a real in-process server.
 The full profile is never run here, only its tiny variant."""
 import os
 import sys
+
 from vmn_exp.core.real_io import RealClock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-import pytest  # noqa: E402
-from uiload import probe_series, scenario, seed_series, slo  # noqa: E402
-from uiload.inproc_server import serve_root  # noqa: E402
+import pytest
+from uiload import probe_series, scenario, seed_series, slo
+from uiload.inproc_server import serve_root
 from vmn_exp.core.metric_files import indexed_name
-from vmn_exp.sdk.reader import list_runs  # noqa: E402
-from vmn_exp.snapshot import open_storage  # noqa: E402
-from vmn_exp.storage.areas import local_store_root  # noqa: E402
+from vmn_exp.sdk.reader import list_runs
+from vmn_exp.snapshot import open_storage
+from vmn_exp.storage.areas import local_store_root
 
 APP = "loadapp"
 

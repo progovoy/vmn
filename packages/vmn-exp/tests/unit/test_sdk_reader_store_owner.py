@@ -3,7 +3,6 @@ start_run's ``storage=``, ``register_model(run=<verstr>, app_name=)`` reads
 that app's conf store, and a reader naming no app reads the checkout's sole
 app's conf store, as ``start_run`` infers it."""
 import pytest
-
 from fakes.clock import FakeClock
 from fakes.env import FakeEnv
 from vmn_exp.registry.store import ensure_model, register_version

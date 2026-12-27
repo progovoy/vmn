@@ -8,7 +8,12 @@ through it, once per call.
 """
 
 from vmn_exp.core.refs import is_relative_ref, point_placement, resolve_experiment
-from vmn_exp.core.status import MIN_STALE_SEC, load_run_state, run_state_observed_at, status_fields
+from vmn_exp.core.status import (
+    MIN_STALE_SEC,
+    load_run_state,
+    run_state_observed_at,
+    status_fields,
+)
 from vmn_exp.storage.s3_base import parallel_map
 
 

@@ -7,14 +7,13 @@ import tempfile
 import pytest
 import yaml
 from s3_helpers import entry, meta, mocked_bucket, s3_storage
-
 from vmn_exp.core.metric_block import decode_blocks, encode_block
 from vmn_exp.core.metric_columns import Columns
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.core.writer import own_stream
 from vmn_exp.storage import buffered
 from vmn_exp.storage.buffered import BufferedRemoteStorage
 from vmn_exp.storage.local import LocalSnapshotStorage
-from vmn_exp.core.real_io import RealClock
 from writer_args import process_writer
 
 APP, V, W = "app", "v", "w"

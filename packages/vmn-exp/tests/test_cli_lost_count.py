@@ -1,11 +1,9 @@
 """Plan 34 §3 in the CLI: ``vmn-exp list`` and ``show`` print an outer run's
 lost runs (stuck under it once it ended) beside its tree status, as the board
 does: ``succeeded · 1 lost``. A tree with none prints no count."""
-from exp_helpers import _exp
+from exp_helpers import _bootstrap, _exp, _storage
 from similar_seed import seed, verstr
 from test_query_below_entry_points import _stuck
-
-from exp_helpers import _bootstrap, _storage
 
 
 def _seed(app_layout):

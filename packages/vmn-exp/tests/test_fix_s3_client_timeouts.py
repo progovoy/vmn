@@ -10,7 +10,7 @@ import pytest
 
 pytest.importorskip("boto3")
 
-from vmn_exp.storage.s3_base import boto3_client, sigv4_client  # noqa: E402
+from vmn_exp.storage.s3_base import boto3_client, sigv4_client
 
 
 @pytest.fixture(autouse=True)

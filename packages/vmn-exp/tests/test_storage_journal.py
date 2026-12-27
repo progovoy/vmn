@@ -4,7 +4,6 @@ import time
 
 import pytest
 import yaml
-
 from vmn_exp.core.journal_keys import decode_key
 from vmn_exp.storage.journal import JournaledStorage, journaled
 from vmn_exp.storage.local import LocalSnapshotStorage

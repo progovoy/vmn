@@ -11,7 +11,6 @@ import math
 
 import numpy as np
 import pytest
-
 from vmn_exp.core.log import latest_metrics, sort_by_metric
 from vmn_exp.core.series_reader import stream_entries
 from vmn_exp.core.writer import append_to_log

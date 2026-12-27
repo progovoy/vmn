@@ -2,15 +2,14 @@
 on an SDK resume of a run recorded without a remote."""
 import pytest
 from exp_helpers import _bootstrap, _storage
-
 from object_store_fakes import FakeContainerClient, FakeGCSClient, MatchConditions
 from vmn_exp.core.manage import tag_run
 from vmn_exp.core.status import RUN_STATE_FILE
 from vmn_exp.core.writer import save_artifact, save_run_state
 from vmn_exp.sdk import start_run
+from vmn_exp.storage.areas import local_store_root
 from vmn_exp.storage.cached import CachedSnapshotStorage
 from vmn_exp.storage.local import LocalSnapshotStorage
-from vmn_exp.storage.areas import local_store_root
 from writer_args import process_writer
 
 APP = "app"

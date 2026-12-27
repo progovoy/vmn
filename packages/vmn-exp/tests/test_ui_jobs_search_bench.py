@@ -14,7 +14,6 @@ from test_ui_search_index_bench import (
     _p95,
     _timed,
 )
-
 from vmn_exp.ui import leaderboard_cache as lb
 
 JOBS, TRIALS, LIVE, SINGLES = 20, 4500, 4000, 10_000

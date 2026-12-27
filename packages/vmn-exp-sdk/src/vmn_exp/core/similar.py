@@ -161,7 +161,7 @@ class _Search:
         while True:
             asked = ("rank", scope.app, expression, tuple(sorted(self.query.columns.items())),
                      offset, size)
-            page, more = _memoized(scope, asked, lambda: rank(
+            page, more = _memoized(scope, asked, lambda offset=offset, size=size: rank(
                 conn, scope.app, expression, self.query.columns, offset, size))
             self._group(page, excluded, groups)
             if not more or len(groups) >= top:

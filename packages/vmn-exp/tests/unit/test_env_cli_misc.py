@@ -4,7 +4,6 @@ import argparse
 import os
 
 import pytest
-
 from fakes.env import FakeEnv
 from vmn_exp.cli import run_disabled, similar_hint
 from vmn_exp.ui.diag import gc_pauses

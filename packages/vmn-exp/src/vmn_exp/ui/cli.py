@@ -285,8 +285,7 @@ def handle_ui(args, io):
 
         return cache_cli.handle_cache(args, io.env)
     try:
-        import uvicorn  # noqa: F401
-
+        import uvicorn
         from vmn_exp.ui.server import create_app  # noqa: F401
     except ImportError:
         VMN_LOGGER.error(

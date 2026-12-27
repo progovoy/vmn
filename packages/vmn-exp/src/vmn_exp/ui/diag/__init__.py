@@ -8,9 +8,17 @@ Other modules add sections with :func:`register_section`.
 from vmn_exp.core.activity import background_section
 from vmn_exp.core.traced_lock import locks_section
 from vmn_exp.ui.diag import gc_pauses, s3_attribution
-from vmn_exp.ui.diag.dump_files import install_signal_handler, start_periodic_dumps, write_dump
+from vmn_exp.ui.diag.dump_files import (
+    install_signal_handler,
+    start_periodic_dumps,
+    write_dump,
+)
 from vmn_exp.ui.diag.indexes import indexes_section
-from vmn_exp.ui.diag.latency import install_loop_probe, latency_section, start_thread_probe
+from vmn_exp.ui.diag.latency import (
+    install_loop_probe,
+    latency_section,
+    start_thread_probe,
+)
 from vmn_exp.ui.diag.logs import install_log_capture, logs_section
 from vmn_exp.ui.diag.pools import pools_section
 from vmn_exp.ui.diag.process import env_section, process_section, record_server_options

@@ -7,7 +7,8 @@ and the ``kind`` field of ``models_for_run``.
 import random
 
 import pytest
-
+from vmn_exp.core.real_io import real_io
+from vmn_exp.registry import view
 from vmn_exp.registry.fold import fold_registry, fold_uses
 from vmn_exp.registry.log import read_entries, read_uses, record_use
 from vmn_exp.registry.names import (
@@ -27,9 +28,7 @@ from vmn_exp.registry.store import (
     registry_storage,
 )
 from vmn_exp.registry.view import models_for_run, registered_runs
-from vmn_exp.registry import view
 from vmn_exp.storage.local import LocalSnapshotStorage
-from vmn_exp.core.real_io import real_io
 
 
 def _storage(tmp_path):

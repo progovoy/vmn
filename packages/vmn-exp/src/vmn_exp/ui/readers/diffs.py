@@ -10,7 +10,12 @@ import threading
 from types import SimpleNamespace
 
 from vmn_exp.core.fold import (
-    fold_definitions, fold_log, fold_metrics, fold_values, is_folded_param, logged_params,
+    fold_definitions,
+    fold_log,
+    fold_metrics,
+    fold_values,
+    is_folded_param,
+    logged_params,
 )
 from vmn_exp.core.log import load_log
 from vmn_exp.core.metric_schema import metric_goal, resolve_goal

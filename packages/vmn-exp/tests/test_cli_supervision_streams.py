@@ -7,8 +7,7 @@ from types import SimpleNamespace
 from unittest.mock import MagicMock
 
 import pytest
-from stream_fakes import APP, V, StreamRecorder
-
+from stream_fakes import APP, StreamRecorder, V
 from vmn_exp.cli import run as runmod
 from vmn_exp.cli import supervisor
 from vmn_exp.cli.run import _Supervision

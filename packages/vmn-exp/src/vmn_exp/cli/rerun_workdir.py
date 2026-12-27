@@ -35,7 +35,6 @@ import signal
 import tempfile
 from dataclasses import dataclass, field
 
-from vmn_exp.core.code_store import CODE_MISSING
 from version_stamp.api import (
     _apply_patches_to_workdir,
     _clone_at,
@@ -47,6 +46,7 @@ from version_stamp.api import (
     island_layout,
     remove_registered_worktree,
 )
+from vmn_exp.core.code_store import CODE_MISSING
 
 _PATCH_STEPS = ("local_commits", "working_tree", "untracked_files")
 _SETUP_SIGNALS = (signal.SIGTERM, signal.SIGHUP)

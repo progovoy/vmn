@@ -3,8 +3,8 @@ a reader reads the records any older SDK wrote in the same store layout and
 record format. Each format this reader accepts keeps one golden record, frozen
 as the SDK that last wrote it laid it out, under ``golden/record_format_<N>/``
 (plan 43 F11)."""
-from datetime import datetime, timezone
 import os
+from datetime import datetime, timezone
 
 from empty_storage import EmptyStorage
 from vmn_exp.core.fold import fold_log

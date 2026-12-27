@@ -6,7 +6,6 @@ import sys
 import zlib
 
 import pytest
-
 from vmn_exp.core import histogram as hist_mod
 from vmn_exp.core.histogram import histogram
 from vmn_exp.core.png import array_to_png, encode_png, png_size
@@ -56,7 +55,7 @@ def test_encode_png_rejects_a_size_mismatch():
 
 def test_encoded_png_opens_with_pil():
     image_mod = pytest.importorskip("PIL.Image")
-    pixels = bytes(range(0, 48))  # 4x4 RGB
+    pixels = bytes(range(48))  # 4x4 RGB
     img = image_mod.open(io.BytesIO(encode_png(pixels, 4, 4, 3)))
     assert img.size == (4, 4) and img.mode == "RGB"
     assert img.getpixel((1, 0)) == (3, 4, 5)

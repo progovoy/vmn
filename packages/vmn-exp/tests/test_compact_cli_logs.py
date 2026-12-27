@@ -13,7 +13,6 @@ from vmn_exp.core.real_io import RealClock
 
 moto = pytest.importorskip("moto")
 import boto3  # noqa: E402
-
 from vmn_exp.cli.compact import DEAD, compact_runs, runs_with_status  # noqa: E402
 from vmn_exp.core import status  # noqa: E402
 from vmn_exp.core.status import RUN_STATE_FILE  # noqa: E402

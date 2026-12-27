@@ -10,7 +10,6 @@ import inspect
 import json
 
 import pytest
-
 import test_experiment_query
 import test_experiment_query_inputs_env
 import test_fix_query
@@ -65,7 +64,7 @@ class _SqlTwin:
             assert self.positions(rows, text) == expected, text
         return result
 
-    @functools.lru_cache(maxsize=None)
+    @functools.lru_cache(maxsize=None)  # noqa: B019 (lives as long as its test)
     def compile_query(self, text):
         predicate = query.compile_query(text)
 

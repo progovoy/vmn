@@ -19,23 +19,24 @@ import tempfile
 
 from version_stamp.store.s3_reads import read_record
 from vmn_exp._base import VMN_LOGGER
+from vmn_exp.storage import host_dirs
 from vmn_exp.storage.base import NO_FILE, SnapshotStorage
 from vmn_exp.storage.child_markers import S3Children
 from vmn_exp.storage.files import (
+    FILE_TREES,
     METADATA_FILE,
     artifact_file_path,
-    FILE_TREES,
     artifact_name_for,
     valid_artifact_path,
 )
-from vmn_exp.storage import host_dirs
-from vmn_exp.storage.s3_base import put_condition, sigv4_client
 from vmn_exp.storage.s3_base import (  # noqa: F401  (re-exported)
     S3Base,
     app_key,
     error_code,
     is_missing,
     is_taken,
+    put_condition,
+    sigv4_client,
 )
 from vmn_exp.storage.s3_listing import S3Listing
 from vmn_exp.storage.s3_logs import S3Logs

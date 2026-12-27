@@ -4,7 +4,6 @@ import logging
 import os
 
 import pytest
-
 from version_stamp.core import utils as vmn_utils
 from vmn_exp import _base
 

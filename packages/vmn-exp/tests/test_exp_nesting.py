@@ -3,10 +3,9 @@ import os
 import subprocess
 
 import pytest
-
+from exp_helpers import _PY, _SRC_PATH, _bootstrap, _storage
 from vmn_exp.core.tree import INNER, OUTER, annotate_tree
 from vmn_exp.sdk import start_run
-from exp_helpers import _SRC_PATH, _PY, _bootstrap, _storage
 
 
 def _meta(app_layout, verstr):
@@ -76,7 +75,7 @@ def test_explicit_parent_wins_over_the_in_process_stack(app_layout):
     with start_run(app_layout.app_name, note="first") as first:
         pass
 
-    with start_run(app_layout.app_name, note="outer") as outer:
+    with start_run(app_layout.app_name, note="outer"):
         with start_run(
             app_layout.app_name, nested=True, parent=first.id
         ) as inner:
@@ -194,9 +193,9 @@ def test_stale_env_warning_survives_a_bare_python_process(app_layout):
             _PY,
             "-c",
             "from vmn_exp.sdk import start_run\n"
-            "with start_run(%r) as run:\n"
+            f"with start_run({app_layout.app_name!r}) as run:\n"
             "    pass\n"
-            "print(run.id)\n" % app_layout.app_name,
+            "print(run.id)\n",
         ],
         cwd=app_layout.repo_path,
         env=env,

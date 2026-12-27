@@ -18,8 +18,8 @@ import time
 
 import pytest
 import scale_store
-from bench_timing import fastest_until
 from bench_scale import SRC, checkout
+from bench_timing import fastest_until
 from uiload import seed_records
 from vmn_exp.core.real_io import RealClock
 

@@ -13,10 +13,9 @@ from fakes.clock import FakeClock
 from fastapi.testclient import TestClient
 from unit_deps import fake_deps
 from vmn_exp.core.app_settings_store import write_settings
-from vmn_exp.core.real_io import RealClock
+from vmn_exp.core.real_io import RealClock, real_io
 from vmn_exp.storage.areas import RUNS
 from vmn_exp.storage.open import open_storage
-from vmn_exp.core.real_io import real_io
 
 APP = "app"
 BASE = f"/api/v1/workspaces/ws/apps/{APP}"

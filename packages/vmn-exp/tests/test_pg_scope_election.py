@@ -7,9 +7,9 @@ from vmn_exp.core.real_io import RealClock
 
 pytest.importorskip("psycopg")
 
-from vmn_exp.storage.areas import RUNS  # noqa: E402
-from vmn_exp.storage.open import open_storage  # noqa: E402
-from vmn_exp.ui.refresher import InlineRefresher, Refresher  # noqa: E402
+from vmn_exp.storage.areas import RUNS
+from vmn_exp.storage.open import open_storage
+from vmn_exp.ui.refresher import InlineRefresher, Refresher
 
 APP = "app"
 

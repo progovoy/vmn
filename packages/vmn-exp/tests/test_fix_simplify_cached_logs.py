@@ -1,13 +1,12 @@
 """Local-first log reads fetch only what the remote has that local lacks."""
-from vmn_exp.storage.uri import s3_uri
 import os
 
 import boto3
 import pytest
 from moto import mock_aws
-
-from vmn_exp.snapshot import open_storage
 from vmn_exp.core.real_io import RealClock
+from vmn_exp.snapshot import open_storage
+from vmn_exp.storage.uri import s3_uri
 
 BUCKET = "vmn-bucket"
 V = "0.0.1-dev.aaa.bbb"

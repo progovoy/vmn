@@ -31,10 +31,10 @@ from vmn_exp.core.index_lean_store import apply_numbers, leans_of, renumbered, w
 from vmn_exp.core.index_store_conn import StoreConnection
 from vmn_exp.core.index_store_kv import KeyValues, joining
 from vmn_exp.core.index_store_reads import LeanReads
-from vmn_exp.core.index_vmx_check import list_chunk
 from vmn_exp.core.index_store_schema import SCHEMA_VERSION, ensure_schema  # noqa: F401
-from vmn_exp.core.similar_filing import file_records as file_similar
+from vmn_exp.core.index_vmx_check import list_chunk
 from vmn_exp.core.real_io import real_io
+from vmn_exp.core.similar_filing import file_records as file_similar
 from vmn_exp.core.sqlite_conn import connect, in_chunks, write_tx
 
 TOMBSTONE_TTL_SEC = 600

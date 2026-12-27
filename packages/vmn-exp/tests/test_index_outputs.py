@@ -12,7 +12,6 @@ import os
 import pytest
 import yaml
 from exp_helpers import _exp, _storage
-
 from vmn_exp.core.index import direct_snapshot, indexed_snapshot, indexed_status_rows
 from vmn_exp.core.lineage import LineageIndex
 from vmn_exp.core.query import filter_rows
@@ -40,8 +39,7 @@ def _write(app_layout, verstr, second, entries=()):
 def _append(app_layout, verstr, entries):
     os.makedirs(os.path.dirname(os.path.join(_exp_dir(app_layout, verstr), "log/w0.jsonl")), exist_ok=True)
     with open(os.path.join(_exp_dir(app_layout, verstr), "log/w0.jsonl"), "a") as f:
-        for entry in entries:
-            f.write(json.dumps(entry) + "\n")
+        f.writelines(json.dumps(entry) + "\n" for entry in entries)
     os.utime(_exp_dir(app_layout, verstr))  # as vmn's own append does
 
 

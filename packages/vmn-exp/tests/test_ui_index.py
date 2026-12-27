@@ -4,16 +4,15 @@ import subprocess
 import pytest
 
 fastapi = pytest.importorskip("fastapi")
-from fastapi.testclient import TestClient
-
-from exp_helpers import (
+from exp_helpers import (  # noqa: E402
     _experiment,
     _init_app,
     _run_vmn_init,
     _stamp_app,
     extract_dev_verstr,
 )
-from vmn_exp.core.real_io import RealClock, real_io
+from fastapi.testclient import TestClient  # noqa: E402
+from vmn_exp.core.real_io import RealClock, real_io  # noqa: E402
 
 
 def _make_dirty(app_layout, filename, content):
@@ -67,8 +66,8 @@ def test_index_experiments_parity(app_layout, capfd):
 
 def test_index_serves_from_cache(app_layout, capfd, monkeypatch):
     """After a warm read, unchanged data is served without re-reading storage."""
-    from vmn_exp.snapshot import LocalSnapshotStorage
     from vmn_exp.core import index as experiment_index
+    from vmn_exp.snapshot import LocalSnapshotStorage
 
     _seed(app_layout, capfd, n=2)
     idx = _index(app_layout)

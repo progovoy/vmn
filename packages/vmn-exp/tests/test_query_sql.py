@@ -1,6 +1,5 @@
 """``compile_sql``: the query language as a parameterized Postgres predicate."""
 import pytest
-
 from vmn_exp.core.query import QueryError
 from vmn_exp.ui.query_sql import compile_sql
 

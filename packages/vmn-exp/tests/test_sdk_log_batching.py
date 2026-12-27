@@ -16,16 +16,15 @@ import time
 
 import pytest
 from deferred_ship_fakes import WAIT_SEC, FakeBucket
-from exp_helpers import _SRC_PATH, _PY
-
+from exp_helpers import _PY, _SRC_PATH
 from vmn_exp.core.metric_block import read_headers
 from vmn_exp.core.real_io import RealClock, RealHost, RealRandom
+from vmn_exp.sdk import log_buffer
+from vmn_exp.sdk.run import Run, _real_process_hooks
 from vmn_exp.snapshot import LocalSnapshotStorage
 from vmn_exp.storage import buffered
 from vmn_exp.storage.buffered import BufferedRemoteStorage
 from vmn_exp.storage.cached import CachedSnapshotStorage
-from vmn_exp.sdk import log_buffer
-from vmn_exp.sdk.run import Run, _real_process_hooks
 
 APP = "app"
 VERSTR = "0.0.1-dev.aaaaaaa.bbbbbbb"

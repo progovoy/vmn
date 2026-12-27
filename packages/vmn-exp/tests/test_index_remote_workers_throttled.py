@@ -9,10 +9,9 @@ import os
 from collections import Counter
 
 import pytest
+import vmn_exp.core.index as index_module
 from botocore.exceptions import ClientError
 from cold_store import APP, ColdStore
-
-import vmn_exp.core.index as index_module
 from vmn_exp.core import index_remote_workers
 from vmn_exp.core.index import ExperimentIndex
 from vmn_exp.core.index_relist import Relisting

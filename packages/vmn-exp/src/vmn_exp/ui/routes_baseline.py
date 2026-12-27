@@ -64,8 +64,8 @@ def register(app, prefix, leaderboard_inputs, baselines, segment, attention_of):
 
     @app.get(f"{base}/experiments-baselines", dependencies=[require(VIEWER)])
     def experiment_baselines(request: Request, ws_name: str, app_tag: str,
-                             v: List[str] = Query(default=[]), match: str = None,
-                             by: str = None):
+                             v: List[str] = Query(default=[]),  # noqa: B008 (how FastAPI declares it)
+                             match: str = None, by: str = None):
         if len(v) > MAX_CHIPS:
             raise HTTPException(400, f"at most {MAX_CHIPS} runs a request")
         for verstr in v:

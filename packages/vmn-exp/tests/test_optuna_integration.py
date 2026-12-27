@@ -237,9 +237,9 @@ def test_best_logged_on_outer(app_layout):
 
 def test_autolog_in_objective_lands_in_trial(app_layout):
     """autolog() inside the objective records into the trial's run via current_run."""
-    sklearn = pytest.importorskip("sklearn")
-    from sklearn.linear_model import LinearRegression
+    pytest.importorskip("sklearn")
     import numpy as np
+    from sklearn.linear_model import LinearRegression
     from vmn_exp.sdk import autolog, autolog_disable, current_run
 
     _bootstrap(app_layout)

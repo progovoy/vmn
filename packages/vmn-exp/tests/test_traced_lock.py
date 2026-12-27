@@ -7,7 +7,6 @@ import time
 import uuid
 
 import pytest
-
 from vmn_exp.core.traced_lock import TracedLock, locks_section
 
 

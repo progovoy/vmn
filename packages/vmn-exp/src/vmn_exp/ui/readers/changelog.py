@@ -7,7 +7,6 @@ network. Reuses the same conventional-commit grouping the stamper uses.
 import os
 
 import git
-
 from version_stamp.api import VMN_USER_NAME, group_commits
 from vmn_exp.ui.readers.versions import list_versions
 

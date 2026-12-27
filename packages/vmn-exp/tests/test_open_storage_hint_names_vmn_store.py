@@ -1,6 +1,5 @@
 """With no store at all, open_storage's error names the preferred VMN_STORE."""
 import pytest
-
 from vmn_exp.storage.open import open_storage
 
 

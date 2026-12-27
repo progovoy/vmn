@@ -27,7 +27,7 @@ def yaml_safe_load(stream_or_text):
     return yaml.load(stream_or_text, Loader=_FAST_SAFE_LOADER)
 
 
-_URL_RE = re.compile(r"\A([A-Za-z][A-Za-z0-9+.-]*)://([^/?#]*)(.*)\Z", re.S)
+_URL_RE = re.compile(r"\A([A-Za-z][A-Za-z0-9+.-]*)://([^/?#]*)(.*)\Z", re.DOTALL)
 _SSH_SCHEMES = frozenset({"ssh", "git+ssh", "ssh+git"})
 
 

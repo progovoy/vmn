@@ -9,12 +9,17 @@ exported tree plus ``VMN_SNAPSHOT_METADATA`` where it has no git.
 import json
 import shlex
 
+from version_stamp.api import VMN_LOGGER, _predates_untracked_capture
 from vmn_exp.cli.provenance import _load_full_env
 from vmn_exp.core import rerun as core
 from vmn_exp.core.provenance import env_diff
-from vmn_exp.core.status import MIN_STALE_SEC, RUNNING, derive_status, run_state_observed_at
+from vmn_exp.core.status import (
+    MIN_STALE_SEC,
+    RUNNING,
+    derive_status,
+    run_state_observed_at,
+)
 from vmn_exp.storage.files import safe_verstr
-from version_stamp.api import VMN_LOGGER, _predates_untracked_capture
 
 
 def recipe(source):

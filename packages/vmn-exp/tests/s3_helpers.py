@@ -1,16 +1,15 @@
 """Shared helpers for the moto-backed S3 storage tests."""
-import os
-from vmn_exp.storage.uri import s3_uri
 import collections
 import contextlib
+import os
 import threading
 
 import boto3
 from moto import mock_aws
-
 from version_stamp.core.logging import init_stamp_logger
-from vmn_exp.storage.store_marker import forget_checked
 from vmn_exp.core.real_io import RealClock
+from vmn_exp.storage.store_marker import forget_checked
+from vmn_exp.storage.uri import s3_uri
 
 BUCKET = "vmn-bucket"
 PREFIX = "exps"

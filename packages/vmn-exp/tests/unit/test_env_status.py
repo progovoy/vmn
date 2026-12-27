@@ -6,14 +6,13 @@ from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 
 import pytest
-from fastapi.testclient import TestClient
-
 from fakes.clock import FakeClock
 from fakes.console import FakeConsole
 from fakes.env import FakeEnv
 from fakes.host import FakeHost
 from fakes.processes import FakeProcesses
 from fakes.random import FakeRandom
+from fastapi.testclient import TestClient
 from similar_seed import seed, verstr
 from version_stamp.cli.args import parse_user_commands
 from version_stamp.core.logging import init_stamp_logger
@@ -22,8 +21,8 @@ from vmn_exp.core import run_intervals, status, storage_resolve
 from vmn_exp.core.alerts.config import load_alert_config
 from vmn_exp.core.ports import IO
 from vmn_exp.storage.local import LocalSnapshotStorage
-from vmn_exp.ui.app_deps import real_deps
 from vmn_exp.ui import routes_search
+from vmn_exp.ui.app_deps import real_deps
 from vmn_exp.ui.search_rows_writer import SearchRowsWriter, search_rows
 from vmn_exp.ui.server import build_app
 from vmn_exp.ui.workspaces import WorkspaceManager

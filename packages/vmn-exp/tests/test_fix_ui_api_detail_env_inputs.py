@@ -13,8 +13,8 @@ import pytest
 import yaml
 
 fastapi = pytest.importorskip("fastapi")
-from fastapi.testclient import TestClient
-from vmn_exp.core.real_io import real_io
+from fastapi.testclient import TestClient  # noqa: E402
+from vmn_exp.core.real_io import real_io  # noqa: E402
 
 API = "/api/v1/workspaces/main/apps"
 
@@ -49,8 +49,7 @@ def _write_log(path, entries, writer="w0"):
     log_path = os.path.join(path, f"log/{writer}.jsonl")
     os.makedirs(os.path.dirname(log_path), exist_ok=True)
     with open(log_path, "a") as f:
-        for entry in entries:
-            f.write(json.dumps(entry) + "\n")
+        f.writelines(json.dumps(entry) + "\n" for entry in entries)
 
 
 def _client(app_layout):

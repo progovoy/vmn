@@ -11,13 +11,13 @@ its key. Pure apart from the duck-typed storage reads of :meth:`from_storage`.
 """
 import heapq
 
-from vmn_exp.core.metric_object_reads import object_read
 from vmn_exp.core.metric_block import decode_blocks, intact_length
 from vmn_exp.core.metric_columns import Columns
 from vmn_exp.core.metric_entries import is_metric_entry, points_to_entries
 from vmn_exp.core.metric_files import INDEXED_SUFFIX
 from vmn_exp.core.metric_index_reader import MetricIndexReader
 from vmn_exp.core.metric_lod import emit, summarize
+from vmn_exp.core.metric_object_reads import object_read
 from vmn_exp.core.metric_stream import base_key, inherited_twin, is_inherited
 from vmn_exp.core.metric_time import iso_to_us, us_to_iso
 from vmn_exp.core.rewind import rewind_step

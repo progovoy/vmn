@@ -6,11 +6,14 @@ import subprocess
 import sys
 
 import pytest
-
 from exp_helpers import _SRC_PATH
 from vmn_exp.core import index_store_schema
 from vmn_exp.core.index_store import SqliteStore
-from vmn_exp.core.index_store_schema import SCHEMA_VERSION, RecordsOutdated, ensure_schema
+from vmn_exp.core.index_store_schema import (
+    SCHEMA_VERSION,
+    RecordsOutdated,
+    ensure_schema,
+)
 from vmn_exp.core.sqlite_conn import connect
 
 APP = "app"

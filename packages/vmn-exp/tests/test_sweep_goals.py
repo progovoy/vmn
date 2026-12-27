@@ -3,7 +3,6 @@ outer run and each trial carry a ``define_metric`` with the spec's
 ``metric.goal``, so a store workspace without conf.yml ranks the sweep's
 metric the right way round (as the Optuna tracker does)."""
 import pytest
-
 from exp_helpers import _storage
 from test_sweep_cli import _clean_env, _create, _trials, _vmn_exp  # noqa: F401
 from vmn_exp.sdk.reader import list_runs

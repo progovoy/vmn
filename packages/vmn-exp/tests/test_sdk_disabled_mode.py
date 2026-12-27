@@ -10,9 +10,15 @@ import threading
 
 import pytest
 from exp_helpers import _bootstrap, _storage
-
-from vmn_exp.sdk import NoOpRun, Run, autolog, autolog_disable, current_run, start_run
-from vmn_exp.sdk import import_hooks
+from vmn_exp.sdk import (
+    NoOpRun,
+    Run,
+    autolog,
+    autolog_disable,
+    current_run,
+    import_hooks,
+    start_run,
+)
 
 # The package re-exports the autolog() function under the module's name.
 autolog_module = importlib.import_module("vmn_exp.sdk.autolog")

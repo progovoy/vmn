@@ -2,7 +2,6 @@
 Env and host they are given (plan 44 G12 stage C): a value only in the
 process environment is never read."""
 import pytest
-
 from fakes.env import FakeEnv
 from fakes.host import FakeHost
 from vmn_exp.core import writer

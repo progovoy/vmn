@@ -7,7 +7,6 @@ import json
 import sqlite3
 
 import pytest
-
 from journal_index_helpers import APP, Clock, FakeJournal, Spy, make, settle, storage
 from test_index_upgrade_derived import _NoReads
 from vmn_exp.core import sqlite_files

@@ -5,7 +5,6 @@ import argparse
 import json
 
 import pytest
-
 from empty_storage import EmptyStorage
 from fakes.clock import FakeClock
 from fakes.console import FakeConsole

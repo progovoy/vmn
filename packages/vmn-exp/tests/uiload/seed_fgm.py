@@ -30,13 +30,13 @@ from vmn_exp.core.real_io import RealClock
 if __package__ in (None, ""):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from vmn_exp.core.app_settings_store import write_settings
+from vmn_exp.core.real_io import real_io
 from vmn_exp.storage.areas import local_store_root
 from vmn_exp.storage.open import open_storage
 from vmn_exp.storage.store_marker import MARKER, new_marker
 
 from uiload import fgm_records, fgm_tree
 from uiload.seeder import _write
-from vmn_exp.core.real_io import real_io
 
 MANIFEST = "fgm-seed.json"
 LIVE_INTERVAL_SEC = 120 * 86400  # stale after 3 missed beats: a year

@@ -12,16 +12,15 @@ import pytest
 import yaml
 
 pytest.importorskip("fastapi")
-from fakes.clock import FakeClock  # noqa: E402
-from fastapi.testclient import TestClient  # noqa: E402
-from unit_deps import fake_deps  # noqa: E402
-
-from vmn_exp.core.index import ExperimentIndex  # noqa: E402
-from vmn_exp.core.index_sweep import Sweep  # noqa: E402
-from vmn_exp.storage.areas import RUNS  # noqa: E402
-from vmn_exp.storage.open import open_storage  # noqa: E402
-from vmn_exp.ui.freshness import STUCK_REFRESH_SEC, freshness, freshness_key  # noqa: E402
+from fakes.clock import FakeClock
+from fastapi.testclient import TestClient
+from unit_deps import fake_deps
+from vmn_exp.core.index import ExperimentIndex
+from vmn_exp.core.index_sweep import Sweep
 from vmn_exp.core.real_io import RealClock, real_io
+from vmn_exp.storage.areas import RUNS
+from vmn_exp.storage.open import open_storage
+from vmn_exp.ui.freshness import STUCK_REFRESH_SEC, freshness, freshness_key
 
 APP = "my_app"
 STATUS = f"/api/v1/workspaces/ws/apps/{APP}/experiments-status"

@@ -2,17 +2,18 @@
 sorted listing, and that vmn's own S3 reader reads the seeded records."""
 import os
 import sys
+
 from vmn_exp.core.real_io import RealClock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-import boto3  # noqa: E402
-import pytest  # noqa: E402
-from moto import mock_aws  # noqa: E402
-from uiload import s3bench_moto, s3bench_seed  # noqa: E402
-from vmn_exp.sdk.reader import list_runs  # noqa: E402
-from vmn_exp.storage.areas import RUNS  # noqa: E402
-from vmn_exp.storage.open import open_storage  # noqa: E402
+import boto3
+import pytest
+from moto import mock_aws
+from uiload import s3bench_moto, s3bench_seed
+from vmn_exp.sdk.reader import list_runs
+from vmn_exp.storage.areas import RUNS
+from vmn_exp.storage.open import open_storage
 
 PARAMS = {"runs": 80, "stuck": 6, "segments": 4, "seed": 0}
 NOW = 1_790_000_000.0

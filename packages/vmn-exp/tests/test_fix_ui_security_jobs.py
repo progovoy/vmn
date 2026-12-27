@@ -2,8 +2,8 @@
 import sys
 
 from job_wait import wait_job as _wait
-from vmn_exp.ui.jobs import MAX_JOB_LOG_BYTES, JobRunner, start_daemon
 from vmn_exp.core.real_io import RealProcesses, RealRandom
+from vmn_exp.ui.jobs import MAX_JOB_LOG_BYTES, JobRunner, start_daemon
 
 
 def _py(code):

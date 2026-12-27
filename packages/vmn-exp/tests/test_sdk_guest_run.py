@@ -1,19 +1,17 @@
 """The run ``vmn-exp run``'s child adopts (plan 38 A5) is a guest on the
 supervisor's record: it appends to a stream of its own and never writes the
 run's state, its ``run`` entry or its finish alerts."""
-import os
 import logging
+import os
 
 import pytest
-from stream_fakes import APP, V, StreamRecorder
-
-from vmn_exp.core.real_io import RealClock, RealHost, RealRandom
+from stream_fakes import APP, StreamRecorder, V
+from vmn_exp.core.real_io import RealClock, RealHost, RealRandom, real_io
 from vmn_exp.core.streams import guest_writer_id
 from vmn_exp.core.writer import set_default_writer_id
 from vmn_exp.sdk import run as run_module
 from vmn_exp.sdk.guest_run import GuestRun
 from vmn_exp.sdk.run import Run
-from vmn_exp.core.real_io import real_io
 
 GUEST = guest_writer_id("host")
 

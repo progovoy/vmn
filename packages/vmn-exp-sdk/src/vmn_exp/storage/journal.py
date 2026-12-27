@@ -16,9 +16,13 @@ import time
 import weakref
 
 import yaml
-
 from vmn_exp._base import VMN_LOGGER
-from vmn_exp.core.journal_keys import JOURNAL_PREFIX, JournalKey, encode_key, partition_of
+from vmn_exp.core.journal_keys import (
+    JOURNAL_PREFIX,
+    JournalKey,
+    encode_key,
+    partition_of,
+)
 from vmn_exp.core.status import RUN_STATE_FILE
 from vmn_exp.storage.areas import app_key
 from vmn_exp.storage.journal_sinks import journal_sinks, sink_for

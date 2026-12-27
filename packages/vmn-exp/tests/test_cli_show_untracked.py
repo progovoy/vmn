@@ -5,9 +5,8 @@ import io
 import tarfile
 
 from vmn_exp.cli.experiment import experiment_show
-from vmn_exp.core.real_io import RealConsole
+from vmn_exp.core.real_io import RealClock, RealConsole
 from vmn_exp.storage.local import LocalSnapshotStorage
-from vmn_exp.core.real_io import RealClock
 
 APP = "app"
 VERSTR = "0.0.1-dev.aaaaaaa.0000001"

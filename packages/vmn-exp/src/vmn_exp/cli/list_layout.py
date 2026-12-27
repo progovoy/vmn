@@ -6,8 +6,15 @@ Its text goes to the given console (plan 44 G16)."""
 from types import SimpleNamespace
 
 import vmn_exp.core.index_list as index_list
+from version_stamp.api import VMN_LOGGER, measure_runtime_decorator, relative_timestamp
 from vmn_exp.cli.list_hints import print_query_hints
-from vmn_exp.cli.views import dumps, format_number, metrics_schema, shown_policies, with_policy
+from vmn_exp.cli.views import (
+    dumps,
+    format_number,
+    metrics_schema,
+    shown_policies,
+    with_policy,
+)
 from vmn_exp.core.field_sort import field_sort
 from vmn_exp.core.load_progress import incomplete_text
 from vmn_exp.core.log import DATE_SORTS, IDX_SORT, filter_archived, sort_by_metric
@@ -16,7 +23,6 @@ from vmn_exp.core.metric_summary import SchemaPolicies
 from vmn_exp.core.query import QueryError
 from vmn_exp.core.status import CREATED, MIN_STALE_SEC
 from vmn_exp.core.tree import sweep_incomplete
-from version_stamp.api import VMN_LOGGER, measure_runtime_decorator, relative_timestamp
 
 
 def list_layout(rows):

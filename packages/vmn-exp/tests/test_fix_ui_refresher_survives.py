@@ -6,7 +6,6 @@ import logging
 import time
 
 import pytest
-
 from vmn_exp.ui.refresher import Refresher
 
 

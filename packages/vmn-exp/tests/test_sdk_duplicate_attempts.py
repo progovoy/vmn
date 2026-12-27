@@ -11,11 +11,10 @@ import time
 import pytest
 from exp_helpers import _bootstrap, _storage
 from s3_helpers import cached_host, meta, mocked_bucket, s3_storage
-
+from vmn_exp.core.real_io import RealClock, RealHost, RealRandom
 from vmn_exp.core.status import load_run_state
 from vmn_exp.sdk import start_run
 from vmn_exp.sdk.run import Run, _real_process_hooks
-from vmn_exp.core.real_io import RealClock, RealHost, RealRandom
 
 APP = "app"
 X = "0.0.1-dev.abc1234.0000001"

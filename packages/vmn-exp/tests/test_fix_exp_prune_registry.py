@@ -11,16 +11,12 @@ Tests:
 8. the producer of a copied dataset is kept
 9. a consumer run may be pruned; version lineage then marks it missing
 """
-import pytest
 import vmn_exp.registry.view as _reg_view
 from exp_helpers import _bootstrap, _exp, _storage
-
+from vmn_exp.core.real_io import RealClock, real_io
+from vmn_exp.registry.lineage import app_indexes
 from vmn_exp.registry.log import set_version_status
 from vmn_exp.registry.store import ensure_model, register_version
-from vmn_exp.core.real_io import RealClock
-from vmn_exp.registry.lineage import app_indexes
-from vmn_exp.core.real_io import real_io
-
 
 # ---------------------------------------------------------------------------
 # Helpers

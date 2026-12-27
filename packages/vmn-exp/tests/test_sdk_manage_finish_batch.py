@@ -8,7 +8,6 @@ import time
 
 import pytest
 import yaml
-
 from vmn_exp.core.status import RUN_STATE_FILE, load_run_state
 from vmn_exp.sdk import manage
 from vmn_exp.snapshot import LocalSnapshotStorage

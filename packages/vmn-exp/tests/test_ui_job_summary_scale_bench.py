@@ -14,7 +14,6 @@ from vmn_exp.ui.job_views import JobViews
 from vmn_exp.ui.leaderboard_cache import LeaderboardCache
 from vmn_exp.ui.leaderboard_delta import MAX_DELTA_SHARE
 
-
 INNERS, SINGLES, LIVE = 27_000, 19_000, 50
 CHUNK = 500  # records a cold load publishes at a time (core/index.py _REMOTE_CHUNK)
 CHUNKS = 40

@@ -9,7 +9,12 @@ each touched record last changed. The live and pending sets travel as they
 are; a record that went live since was written to, which moved its signature.
 What makes a record no longer live is :func:`_settled`'s call.
 """
-from vmn_exp.core.status import MIN_STALE_SEC, RUNNING, derive_status, observed_at_from_mtime
+from vmn_exp.core.status import (
+    MIN_STALE_SEC,
+    RUNNING,
+    derive_status,
+    observed_at_from_mtime,
+)
 
 
 class SweepState:

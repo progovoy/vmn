@@ -4,6 +4,7 @@ All pure-unit or fake-storage tests; no Docker required.
 """
 import os
 import types
+
 import pytest
 from empty_storage import EmptyStorage
 from version_stamp.core.logging import init_stamp_logger
@@ -235,6 +236,7 @@ def test_diff_inputs_change():
 
 def test_diff_imported_no_code(monkeypatch, caplog):
     import logging
+
     from vmn_exp.cli import experiment as exp_mod
 
     meta = _imported_meta(source_commit="deadbeef123")
@@ -260,6 +262,7 @@ def test_diff_imported_no_code(monkeypatch, caplog):
 
 def test_restore_imported_refuses_with_commit_hint(monkeypatch, caplog):
     import logging
+
     from vmn_exp.cli import experiment as exp_mod
 
     meta = _imported_meta(source_commit="deadbeef123")
@@ -286,6 +289,7 @@ def test_restore_imported_refuses_with_commit_hint(monkeypatch, caplog):
 
 def test_export_imported_refuses(monkeypatch, caplog):
     import logging
+
     from vmn_exp.cli import experiment as exp_mod
 
     meta = _imported_meta()

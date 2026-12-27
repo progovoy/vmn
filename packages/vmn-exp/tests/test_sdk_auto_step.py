@@ -6,7 +6,6 @@ from types import SimpleNamespace
 
 import pytest
 from exp_helpers import _bootstrap, _storage
-
 from vmn_exp.sdk import start_run, sysmetrics
 from vmn_exp.sdk.autolog import _log_final_metrics, _log_metric_series
 from vmn_exp.sdk.ranks import NoOpRun

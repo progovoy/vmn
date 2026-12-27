@@ -18,6 +18,7 @@ import subprocess
 import sys
 import tempfile
 import time
+
 from vmn_exp.core.real_io import RealClock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -91,8 +92,8 @@ def child(store, path, kind, verstr):
     """This fresh process's imports, then (unless *kind* is ``import``) two
     queries: ``{imported_at, cold_at, in_process, warm, rss_mb, items}``
     (``*_at`` wall clock readings)."""
-    import vmn_exp.cli.main  # noqa: F401  (what every vmn-exp command imports)
-    import vmn_exp.core.similar_search  # noqa: F401
+    import vmn_exp.cli.main
+    import vmn_exp.core.similar_search
     import vmn_exp.snapshot  # noqa: F401
 
     out = {"imported_at": time.time()}

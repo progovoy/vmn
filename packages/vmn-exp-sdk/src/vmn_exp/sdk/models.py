@@ -25,9 +25,8 @@ from vmn_exp.core.real_io import real_io
 from vmn_exp.registry.log import remove_alias as _log_remove_alias
 from vmn_exp.registry.log import set_alias as _log_set_alias
 from vmn_exp.registry.names import absolute_artifact_path, valid_model_name
-from vmn_exp.registry.store import ensure_model
+from vmn_exp.registry.store import ensure_model, register_version
 from vmn_exp.registry.store import list_models as _list_models
-from vmn_exp.registry.store import register_version
 from vmn_exp.registry.view import resolve_ref
 from vmn_exp.storage.registry import location_local_path
 

@@ -16,7 +16,7 @@ _ENTRIES = {}  # (name, key) -> _Entry
 
 
 class _Entry:
-    __slots__ = ("runs", "running", "last_sec", "max_sec", "last_ok", "last_error")
+    __slots__ = ("last_error", "last_ok", "last_sec", "max_sec", "running", "runs")
 
     def __init__(self):
         self.runs = 0

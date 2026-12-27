@@ -7,9 +7,15 @@ import shutil
 
 import boto3
 import pytest
+from exp_helpers import (
+    _experiment,
+    _goto,
+    _init_app,
+    _run_vmn_init,
+    _stamp_app,
+    extract_dev_verstr,
+)
 from moto import mock_aws
-
-from exp_helpers import _experiment, _goto, _init_app, _run_vmn_init, _stamp_app, extract_dev_verstr
 from vmn_exp.storage.areas import local_store_root
 
 BUCKET = "goto-exp-bkt"

@@ -19,10 +19,10 @@ from test_features_capture_gitfree import (  # noqa: F401
 from vmn_exp.core import from_snapshot, identity, snapshot_features
 from vmn_exp.core.features import FEATURES_VERSION
 from vmn_exp.core.fold import fold_features, fold_log
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.sdk import create as sdk_create
 from vmn_exp.sdk import start_run
 from vmn_exp.snapshot import open_storage
-from vmn_exp.core.real_io import RealClock
 
 
 def test_export_writes_the_runs_features_to_a_file_of_their_own(app_layout, capfd, tmp_path):

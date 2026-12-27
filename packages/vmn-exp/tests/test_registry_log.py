@@ -6,8 +6,7 @@ test_expect_mismatch_raises, status deprecate,
 test_delete_version_with_alias_refused.
 """
 import pytest
-
-from vmn_exp.storage.local import LocalSnapshotStorage
+from vmn_exp.core.real_io import real_io
 from vmn_exp.registry.fold import fold_registry
 from vmn_exp.registry.log import (
     read_entries,
@@ -15,8 +14,7 @@ from vmn_exp.registry.log import (
     set_alias,
     set_version_status,
 )
-from vmn_exp.core.real_io import real_io
-
+from vmn_exp.storage.local import LocalSnapshotStorage
 
 # ---------------------------------------------------------------------------
 # helpers

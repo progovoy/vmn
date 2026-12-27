@@ -11,10 +11,9 @@ import os
 import pytest
 
 fastapi = pytest.importorskip("fastapi")
-from fastapi.testclient import TestClient
-
-from exp_helpers import _SRC_PATH, _PY, _bootstrap, _exec_script, _exp
-from vmn_exp.core.real_io import real_io
+from exp_helpers import _PY, _SRC_PATH, _bootstrap, _exec_script, _exp  # noqa: E402
+from fastapi.testclient import TestClient  # noqa: E402
+from vmn_exp.core.real_io import real_io  # noqa: E402
 
 API = "/api/v1/workspaces/main/apps"
 

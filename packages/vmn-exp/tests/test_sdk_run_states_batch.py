@@ -5,11 +5,10 @@ import datetime
 
 import boto3
 import pytest
-import yaml
-from moto import mock_aws
-
 import vmn_exp.core.index as experiment_index
 import vmn_exp.core.refs as refs
+import yaml
+from moto import mock_aws
 from vmn_exp.core.status import RUN_STATE_FILE
 from vmn_exp.sdk import reader, run_states
 from vmn_exp.storage.s3 import S3SnapshotStorage

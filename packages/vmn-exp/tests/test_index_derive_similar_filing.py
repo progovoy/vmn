@@ -11,19 +11,30 @@ import pytest
 from journal_index_helpers import APP
 from similar_fixtures import similar_runs
 from similar_seed import seed, verstr
-from test_index_upgrade_derived import OLDER, _as_older_derived, _derived, _query, _record
-from vmn_exp.core import (index_derive, index_store_schema, similar_corpus, similar_filing,
-                          similar_fts)
+from test_index_upgrade_derived import (
+    OLDER,
+    _as_older_derived,
+    _derived,
+    _query,
+    _record,
+)
+from vmn_exp.core import (
+    index_derive,
+    index_store_schema,
+    similar_corpus,
+    similar_filing,
+    similar_fts,
+)
 from vmn_exp.core.index import ExperimentIndex
 from vmn_exp.core.index_point import shared_store
 from vmn_exp.core.index_store import SqliteStore
+from vmn_exp.core.real_io import RealClock
 from vmn_exp.core.similar import SimilarDeadlineExceeded
 from vmn_exp.core.similar_corpus import file_scope, needs_filing
 from vmn_exp.core.similar_doc import PROFILE_VERSION
 from vmn_exp.core.sqlite_conn import connect
 from vmn_exp.snapshot import open_storage
 from vmn_exp.ui.similar_corpora import SimilarCorpora
-from vmn_exp.core.real_io import RealClock
 
 pytestmark = pytest.mark.skipif(not similar_fts.fts5_available(),
                                 reason="no SQLite FTS5 here")

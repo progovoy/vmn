@@ -6,7 +6,6 @@ A local dir's token is its content's hash: a heartbeat on the token of its
 own last write is one locked read, no parse.
 """
 from test_storage_object_stores import _meta, store  # noqa: F401 (fixture)
-
 from vmn_exp.storage.base import NO_FILE
 from vmn_exp.storage.local import LocalSnapshotStorage
 

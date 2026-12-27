@@ -14,11 +14,10 @@ import pytest
 
 pytest.importorskip("fastapi")
 from starlette.testclient import TestClient
-
+from vmn_exp.core.real_io import RealClock, real_io
 from vmn_exp.ui import jobs as jobs_mod
 from vmn_exp.ui.server import create_app
 from vmn_exp.ui.workspaces import WorkspaceManager
-from vmn_exp.core.real_io import RealClock, real_io
 
 SECRET = "db_password=hunter2"
 

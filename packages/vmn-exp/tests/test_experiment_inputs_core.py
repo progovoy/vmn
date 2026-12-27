@@ -1,5 +1,4 @@
 """Pure-function tests for experiment_inputs.py — entry shapes, validation, defaults."""
-import pytest
 
 from vmn_exp.core.inputs import (
     create_input_entry,
