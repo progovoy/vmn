@@ -3,7 +3,7 @@
 Run with the muster venv (it has debug_router + pytest):
     .mtd/muster_venv/bin/pytest ci/test_pipeline.py -q
 
-Skipped elsewhere (the Docker test suite has no debug_router).
+The tests_ci stage runs it too. Skipped where there is no debug_router.
 """
 
 import importlib.util
@@ -64,13 +64,20 @@ def mod():
 # packages/vmn-exp/tests is vmn-exp.
 
 SUITES = {"tests_core": "tests", "tests_exp": "packages/vmn-exp/tests"}
+# Not the `pytest` script: under a long path it starts through /bin/sh, where
+# macOS drops the DYLD_LIBRARY_PATH that keeps one OpenMP runtime in a worker.
+PYTEST = ["python", "-m", "pytest"]
+
+
+def _pytest_calls(ctx):
+    return [cmd for cmd, _ in ctx.calls if cmd[:3] == PYTEST]
 
 
 @pytest.mark.parametrize("name,suite_dir", SUITES.items())
 def test_test_stage_runs_its_suite_on_exit_zero(mod, name, suite_dir):
     ctx = FakeCtx(run_returncode=0)
     getattr(mod, name)(ctx)  # green: no exception
-    assert ctx.calls and ctx.calls[0][0][:2] == ["pytest", suite_dir]
+    assert _pytest_calls(ctx)[0][3] == suite_dir
 
 
 @pytest.mark.parametrize("name", SUITES)
@@ -94,7 +101,7 @@ def test_each_suite_writes_its_own_reports(mod):
     ctxs = {name: FakeCtx() for name in SUITES}
     for name, ctx in ctxs.items():
         getattr(mod, name)(ctx)
-    core, exp = (ctxs[n].calls[0][0] for n in SUITES)
+    core, exp = (_pytest_calls(ctxs[n])[0] for n in SUITES)
     assert "--junitxml=reports/tests_core.xml" in core
     assert "--junitxml=reports/tests_exp.xml" in exp
 
@@ -342,15 +349,15 @@ def test_the_pipeline_runs_the_storage_emulator_stage(mod):
     ctx = FakeCtx()
     mod.tests_storage_emulators(ctx)
     cmd = ctx.calls[0][0]
-    assert cmd[:2] == ["pytest", "packages/vmn-exp/tests"]
-    assert cmd[cmd.index("-m") + 1] == "emulator"
+    assert cmd[:4] == [*PYTEST, "packages/vmn-exp/tests"]
+    assert cmd[cmd.index("-m", 3) + 1] == "emulator"
     assert "--junitxml=reports/tests_storage_emulators.xml" in cmd
     spec = mod.pipeline.get_stage("tests_storage_emulators")
     assert spec.deterministic is True and spec.outputs
 
     exp = FakeCtx()
     mod.tests_exp(exp)
-    markers = [cmd[cmd.index("-m") + 1] for cmd, _ in exp.calls if "-m" in cmd]
+    markers = [cmd[cmd.index("-m", 3) + 1] for cmd in _pytest_calls(exp)]
     assert markers == ["not serial and not emulator", "serial"]
     assert "tests_storage_emulators" in mod.pipeline.get_stage("stamp").after
 
@@ -367,9 +374,24 @@ def test_exp_unit_stage_exists_and_tests_exp_runs_after_it(mod):
     ctx = FakeCtx()
     mod.tests_exp_unit(ctx)
     cmd = ctx.calls[0][0]
-    assert cmd[:2] == ["pytest", "packages/vmn-exp/tests/unit"]
+    assert cmd[:4] == [*PYTEST, "packages/vmn-exp/tests/unit"]
     assert "--junitxml=reports/tests_exp_unit.xml" in cmd
     spec = mod.pipeline.get_stage("tests_exp_unit")
     assert spec.deterministic is True and spec.outputs
     # The unit conftest reuses the parent exp conftest and tests/'s fixtures.
     assert set(spec.inputs) == {"packages", "tests", "pyproject.toml"}
+
+
+def test_the_ci_stage_runs_these_tests_too(mod):
+    ctx = FakeCtx()
+    mod.tests_ci(ctx)
+    assert _pytest_calls(ctx)[0][3] == "ci"
+
+
+def test_exp_installs_the_browser_its_playwright_wants_before_the_tests(mod):
+    # Playwright is unpinned, and each release wants a chromium build of its own.
+    ctx = FakeCtx()
+    mod.tests_exp(ctx)
+    commands = [cmd for cmd, _ in ctx.calls]
+    install = commands.index(["python", "-m", "playwright", "install", "chromium"])
+    assert install < commands.index(_pytest_calls(ctx)[0])

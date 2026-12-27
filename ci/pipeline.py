@@ -110,8 +110,12 @@ def _pytest(ctx, suite_dir, report, workers=("-n", "29"), marker=None):
     # stage on any nonzero exit — test failures (exit 1) and pytest crashes
     # (exit >1) both go red. pytest writes the JUnit/HTML report as it runs, so a
     # red stage still carries the full output.
+    # Not the `pytest` script: under a long path it starts through /bin/sh, where
+    # macOS drops the DYLD_LIBRARY_PATH of _openmp_env.
     ctx.run(
         [
+            "python",
+            "-m",
             "pytest",
             suite_dir,
             *workers,
@@ -125,10 +129,10 @@ def _pytest(ctx, suite_dir, report, workers=("-n", "29"), marker=None):
     )
 
 
-# The scripts around this pipeline: ci/run_checks.py and the push gate.
+# This pipeline and the scripts around it: ci/run_checks.py and the push gate.
 @stage(requires=REQUIRES, when=_wanted("tests_ci"))
 def tests_ci(ctx):
-    _pytest(ctx, "ci/tests", "tests_ci", workers=())
+    _pytest(ctx, "ci", "tests_ci", workers=())
 
 
 # Two suites (vmn-exp will become a separate product): tests/ is core vmn and
@@ -186,6 +190,8 @@ def tests_exp(ctx):
     # The web bundle is build output, not committed: the dashboard/export tests
     # and the wheel test need it.
     ctx.run(["make", "_build_ui"])
+    # Playwright is unpinned and each release wants its own build; a no-op when present.
+    ctx.run(["python", "-m", "playwright", "install", "chromium"])
     _pytest(ctx, "packages/vmn-exp/tests", "tests_exp", marker="not serial and not emulator")
     # Timing benchmarks, alone: under 29 busy workers they measure contention.
     _pytest(ctx, "packages/vmn-exp/tests", "tests_exp_serial", workers=(), marker="serial")

@@ -80,7 +80,7 @@ Instead of waiting for the 2am daily run:
 ```mermaid
 graph LR
     lint["lint<br/><i>ruff check</i>"]
-    tests_ci["tests_ci<br/><i>pytest ci/tests</i>"]
+    tests_ci["tests_ci<br/><i>pytest ci</i>"]
     tests_core["tests_core<br/><i>pytest tests -n 29</i>"]
     tests_exp_unit["tests_exp_unit<br/><i>pytest packages/vmn-exp/tests/unit</i>"]
     tests_exp["tests_exp<br/><i>pytest packages/vmn-exp/tests -n 29</i>"]
@@ -111,10 +111,10 @@ graph LR
 | Stage | What it does | Cached? |
 |-------|-------------|---------|
 | `lint` | Runs `ruff check` on `version_stamp/` | No |
-| `tests_ci` | Runs the tests of `ci/all.sh` and the push gate, `pytest ci/tests` | No |
+| `tests_ci` | Runs the tests of the pipeline, `ci/all.sh`, the push gate and the release targets, `pytest ci` | No |
 | `tests_core` | Runs the core vmn suite, `pytest tests -n 29` (parallel, 29 workers; `vmn_exp` is unimportable in it), produces JUnit XML + HTML report | Yes, on `packages/vmn`, `tests`, `pyproject.toml` |
 | `tests_exp_unit` | Runs the vmn-exp unit lane, `pytest packages/vmn-exp/tests/unit` in one process (fakes only: its guard fails a test that sleeps, spawns a process or asks for Docker), produces JUnit XML + HTML report; its count and wall time track the IO-behind-interfaces migration | Yes, on `packages`, `tests`, `pyproject.toml` |
-| `tests_exp` | Builds the git-ignored web UI bundle (`make _build_ui`), then runs the vmn-exp suite, `pytest packages/vmn-exp/tests -n 29 -m "not serial and not emulator"`, then the `serial`-marked timing benchmarks alone (`tests_exp_serial` reports), produces JUnit XML + HTML reports | Yes, on `packages`, `tests`, `pyproject.toml` |
+| `tests_exp` | Builds the git-ignored web UI bundle (`make _build_ui`), installs the Chromium build Playwright wants (a download only when it is missing), then runs the vmn-exp suite, `pytest packages/vmn-exp/tests -n 29 -m "not serial and not emulator"`, then the `serial`-marked timing benchmarks alone (`tests_exp_serial` reports), produces JUnit XML + HTML reports | Yes, on `packages`, `tests`, `pyproject.toml` |
 | `tests_webui` | Builds the web UI (`make _build_ui`: `npm install`, `tsc -b`, `vite build`), then runs its vitest suite (`make _test_ui`, JUnit report `reports/tests_webui.xml`) and ESLint with `react-hooks/rules-of-hooks` and `react-hooks/exhaustive-deps` as errors (`make _lint_ui`). Blocking | Yes, on `packages/vmn-exp/webui` |
 | `tests_storage_emulators` | Runs the storage conformance kit against fake-gcs-server and Azurite containers through the real GCS and Azure SDKs, `pytest packages/vmn-exp/tests -m emulator` (one process; needs Docker), produces JUnit XML + HTML reports | Yes, on `packages`, `tests`, `pyproject.toml` |
 | `typecheck` | Runs `mypy` on `version_stamp/` | No |
