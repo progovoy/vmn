@@ -58,7 +58,8 @@ def test_an_s3_uri_downloads_through_the_s3_backend(tmp_path, monkeypatch):
 
 
 def test_a_scheme_without_its_extra_says_which_to_install(tmp_path, monkeypatch):
-    monkeypatch.setitem(sys.modules, "google.cloud.storage", None)
+    # The parent: once another test imported it, `storage` stays its attribute.
+    monkeypatch.setitem(sys.modules, "google.cloud", None)
     storage = _registered(tmp_path, "gs://bucket/models/clf.pt")
     with pytest.raises(ImportError, match=r"pip install 'vmn-exp-sdk\[gcs\]'"):
         download_model("clf@1", storage=storage, record=False)

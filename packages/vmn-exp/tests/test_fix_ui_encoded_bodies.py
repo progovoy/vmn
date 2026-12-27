@@ -9,12 +9,18 @@ import pytest
 
 pytest.importorskip("fastapi")
 from fastapi.testclient import TestClient
+from pg_locks import until
 from vmn_exp.core.real_io import real_io
 from vmn_exp.snapshot import LocalSnapshotStorage
 from vmn_exp.storage.areas import local_store_root
 from vmn_exp.ui import responses
 
 APP = "app"
+
+
+def _loaded(body, runs):
+    """Whether the index's first load is over: until then a list is short."""
+    return body["total"] == runs and "indexing" not in body
 
 
 def test_identical_list_requests_encode_their_body_once(tmp_path, monkeypatch):
@@ -37,7 +43,8 @@ def test_identical_list_requests_encode_their_body_once(tmp_path, monkeypatch):
     url = f"/api/v1/workspaces/ws/apps/{APP}/experiments?offset=0&limit=200"
     try:
         with TestClient(app) as client:
-            client.get(url.replace("limit=200", "limit=1"))  # the index's first load
+            first = url.replace("limit=200", "limit=1")
+            until(lambda: _loaded(client.get(first).json(), 300), timeout=30)
             renders.clear(), compressions.clear()
             bodies = [client.get(url, headers={"Accept-Encoding": "gzip"}) for _ in range(10)]
             plain = client.get(url, headers={"Accept-Encoding": "identity"})
