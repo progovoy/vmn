@@ -88,14 +88,14 @@ def test_real_non_numeric_hyperparameters_survive_and_are_queryable(app_layout):
 
     _bootstrap(app_layout)
     row = _fit_in_a_run(
-        app_layout, lambda: LogisticRegression(solver="lbfgs", penalty="l2").fit(X, Y)
+        app_layout, lambda: LogisticRegression(solver="lbfgs", class_weight="balanced").fit(X, Y)
     )
 
     assert row["params"]["sklearn_solver"] == "lbfgs"
-    assert row["params"]["sklearn_penalty"] == "l2"
+    assert row["params"]["sklearn_class_weight"] == "balanced"
 
     assert compile_query('params.sklearn_solver = "lbfgs"')(row)
-    assert compile_query('params.sklearn_penalty = "l2"')(row)
+    assert compile_query('params.sklearn_class_weight = "balanced"')(row)
     assert not compile_query('params.sklearn_solver = "saga"')(row)
     assert compile_query('params.sklearn_estimator ~ "logistic"')(row)
 
