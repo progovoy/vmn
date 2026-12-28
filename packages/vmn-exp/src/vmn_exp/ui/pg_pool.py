@@ -5,9 +5,11 @@ control plane and search.
 
 Every connection gets a ``connect_timeout`` and TCP keepalives. Pooled
 (request) connections also get a ``statement_timeout`` /
-``idle_in_transaction_session_timeout``; dedicated ones (:func:`connect`, for
-the migrations, the election's session locks and LISTEN) do not. Settings
-already in the DSN win over these defaults (``?options=-c statement_timeout=…``).
+``idle_in_transaction_session_timeout`` and ``jit=off`` (compiling a filter of
+thousands of clauses can take the database all its memory); dedicated ones
+(:func:`connect`, for the migrations, the election's session locks and LISTEN)
+do not. Settings already in the DSN win over these defaults
+(``?options=-c statement_timeout=…``).
 A pool checks a connection on checkout and replaces a broken one, so a
 restarted database is reconnected without a process restart. The migrations
 run once per DSN per process, before its pool opens, under their advisory
@@ -34,7 +36,7 @@ _lock = threading.Lock()
 
 def conninfo(dsn, *, request=False):
     """*dsn* with the default keepalives and connect timeout where it sets
-    none, plus the request timeouts when *request*."""
+    none, plus the request settings when *request*."""
     from psycopg.conninfo import conninfo_to_dict, make_conninfo
 
     params = conninfo_to_dict(dsn)
@@ -42,7 +44,8 @@ def conninfo(dsn, *, request=False):
         params.setdefault(key, value)
     if request:
         defaults = (f"-c statement_timeout={STATEMENT_TIMEOUT}"
-                    f" -c idle_in_transaction_session_timeout={IDLE_IN_TRANSACTION_TIMEOUT}")
+                    f" -c idle_in_transaction_session_timeout={IDLE_IN_TRANSACTION_TIMEOUT}"
+                    " -c jit=off")
         # Later -c settings win: the DSN's own options come last.
         params["options"] = f"{defaults} {params.get('options', '')}".strip()
     return make_conninfo(**params)

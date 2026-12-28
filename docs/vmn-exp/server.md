@@ -227,7 +227,8 @@ the per-workspace SQLite files, so several replicas can share one cache:
   - 1 to 10 connections, checked when taken from the pool;
   - `connect_timeout=5`;
   - TCP keepalives;
-  - `statement_timeout=30s` and `idle_in_transaction_session_timeout=60s`.
+  - `statement_timeout=30s` and `idle_in_transaction_session_timeout=60s`;
+  - `jit=off`: compiling a very long filter can take the database all its memory.
 
   Settings in the DSN win, e.g.
   `postgresql://vmn@db/vmn?options=-c%20statement_timeout%3D10s`. A restarted

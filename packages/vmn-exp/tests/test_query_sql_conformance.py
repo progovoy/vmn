@@ -15,6 +15,7 @@ import test_experiment_query_inputs_env
 import test_fix_query
 from pg_fixture import pg_dsn, pg_server_dsn  # noqa: F401
 from vmn_exp.core import query
+from vmn_exp.ui import pg_pool
 from vmn_exp.ui.query_sql import compile_sql
 
 CORPUS = (test_experiment_query, test_experiment_query_inputs_env, test_fix_query)
@@ -80,7 +81,8 @@ class _SqlTwin:
 def twin(pg_dsn):  # noqa: F811
     import psycopg
 
-    with psycopg.connect(pg_dsn, autocommit=True) as conn:
+    # The settings a search runs with.
+    with psycopg.connect(pg_pool.conninfo(pg_dsn, request=True), autocommit=True) as conn:
         yield _SqlTwin(conn)
 
 
