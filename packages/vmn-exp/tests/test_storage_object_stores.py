@@ -10,7 +10,7 @@ import threading
 
 import boto3
 import pytest
-from moto import mock_aws
+from atomic_moto import mock_aws
 from object_store_fakes import (
     FakeContainerClient,
     FakeGCSClient,

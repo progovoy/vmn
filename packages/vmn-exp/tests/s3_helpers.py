@@ -5,7 +5,7 @@ import os
 import threading
 
 import boto3
-from moto import mock_aws
+from atomic_moto import mock_aws
 from version_stamp.core.logging import init_stamp_logger
 from vmn_exp.core.real_io import RealClock
 from vmn_exp.storage.store_marker import forget_checked

@@ -148,7 +148,7 @@ def test_concurrent_register_distinct_numbers_local(tmp_path):
 # ---------------------------------------------------------------------------
 
 
-moto = pytest.importorskip("moto")
+atomic_moto = pytest.importorskip("atomic_moto")
 
 
 @pytest.fixture()
@@ -159,7 +159,7 @@ def s3_env(monkeypatch):
     monkeypatch.setenv("AWS_SECRET_ACCESS_KEY", "x")
     monkeypatch.setenv("AWS_DEFAULT_REGION", "us-east-1")
     monkeypatch.delenv("VMN_WRITER_ID", raising=False)
-    with moto.mock_aws():
+    with atomic_moto.mock_aws():
         boto3.client("s3").create_bucket(Bucket="vmn-test")
         yield
 
