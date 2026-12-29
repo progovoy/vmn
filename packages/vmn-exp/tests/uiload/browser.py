@@ -39,6 +39,15 @@ def _ms_since(t0):
     return (time.perf_counter() - t0) * 1000
 
 
+def board_read(url, lists):
+    """The parameters of *url* if it is the runs board's own read of the list
+    route *lists*, else None. A read with ``top`` is another view's first page,
+    which the board prefetches about a second after it opens."""
+    parsed = urlparse(url)
+    params = parse_qs(parsed.query)
+    return params if parsed.path == lists and "top" not in params else None
+
+
 def _settled(page, reads, quiet_ms=500, timeout_ms=30_000):
     """Wait until *reads* stops growing for *quiet_ms*. Not "networkidle":
     the board's live-events stream (plan 23) keeps a request open."""
@@ -112,8 +121,7 @@ class BrowserChecks:
         lists = urlparse(self.api_url).path + "/experiments"
 
         def is_answer(resp):
-            url = urlparse(resp.url)
-            return url.path == lists and parse_qs(url.query).get("status") == [status]
+            return (board_read(resp.url, lists) or {}).get("status") == [status]
 
         with self.page.expect_response(is_answer) as info:
             self._open_board(status=status)
@@ -166,8 +174,9 @@ class BrowserChecks:
         reads = []
 
         def note(request):
-            if urlparse(request.url).path == lists:
-                reads.append(request.url)
+            params = board_read(request.url, lists)
+            if params is not None:
+                reads.append(params)
 
         self.page.on("request", note)
         try:
@@ -176,11 +185,10 @@ class BrowserChecks:
             _settled(self.page, reads)
         finally:
             self.page.remove_listener("request", note)
-        before = parse_qs(urlparse(reads[-1]).query) if reads else None
+        before = reads[-1] if reads else None
 
         def is_answer(resp):
-            url = urlparse(resp.url)
-            return url.path == lists and parse_qs(url.query) != before
+            return board_read(resp.url, lists) not in (None, before)
 
         with self.page.expect_response(is_answer) as info:
             t0 = time.perf_counter()
