@@ -23,6 +23,9 @@ the folder.
 Muster is found through `MUSTER`, then `PATH`, then `.mtd/muster_venv` (made by
 `ci/start.sh`), then `../multi_target_debugger/.venv`.
 
+When `.mtd/muster_venv` lacks something newer Muster code needs, `ci/all.sh --ui`
+installs it first. It does not while a full run is going: wait for the run to end.
+
 ### The push gate
 
 With the hook on, a push to `master` is refused until every `tests_*` stage of a

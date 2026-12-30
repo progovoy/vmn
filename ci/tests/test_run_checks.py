@@ -3,6 +3,7 @@
 import json
 import os
 import re
+import subprocess
 
 import pytest
 import run_checks
@@ -30,6 +31,10 @@ class FakeMachine:
         return next((code for word, code in self.exits.items() if word in cmd), 0)
 
     def out(self, cmd, cwd):
+        if cmd[1:] == ["serve", "--help"]:
+            if self.exits.get("serve"):
+                raise subprocess.CalledProcessError(1, cmd)
+            return "usage"
         return {"rev-parse": self.head, "branch": self.branch, "status": self.dirty}[cmd[1]]
 
     def exists(self, path):
@@ -158,17 +163,44 @@ def test_the_web_page_shows_the_runs_of_all_sh():
     assert env["MTD_PIPELINE_STATE_DIR"] == f"{HOME}/runs"
 
 
+OWN_MUSTER = "/projects/vmn/.mtd/muster_venv/bin/muster"
+
+
+def test_an_own_muster_whose_page_cannot_start_is_stale():
+    # Its code is always the latest (an editable install), its dependencies are not.
+    broken = FakeMachine(exits={"serve": 1})
+    assert run_checks.muster_is_stale(broken, "/projects/vmn", OWN_MUSTER)
+    assert not run_checks.muster_is_stale(FakeMachine(), "/projects/vmn", OWN_MUSTER)
+
+
+def test_a_muster_from_elsewhere_is_never_ours_to_update():
+    broken = FakeMachine(exits={"serve": 1})
+    assert not run_checks.muster_is_stale(broken, "/projects/vmn", "/bin/muster")
+
+
+def test_updating_muster_installs_what_its_source_now_needs():
+    machine = FakeMachine()
+    run_checks.update_muster(machine, "/projects/vmn")
+    [(cmd, _, _)] = machine.calls
+    assert cmd == ["/projects/vmn/.mtd/muster_venv/bin/pip", "install", "--quiet", "-e",
+                   "/projects/multi_target_debugger"]
+
+
+def test_a_failed_muster_update_stops_with_the_reason():
+    with pytest.raises(SystemExit, match="update Muster"):
+        run_checks.update_muster(FakeMachine(exits={"install": 1}), "/projects/vmn")
+
+
 def test_muster_is_found_by_setting_then_path_then_known_folders():
     sibling = "/projects/multi_target_debugger/.venv/bin/muster"
-    own = "/projects/vmn/.mtd/muster_venv/bin/muster"
 
     def find(environ, on_path=None, files=()):
         machine = FakeMachine(files=dict.fromkeys(files, ""))
         return run_checks.find_muster(machine, "/projects/vmn", environ, on_path)
 
-    assert find({"MUSTER": "/x/muster"}, "/bin/muster", ["/x/muster", own]) == "/x/muster"
-    assert find({}, "/bin/muster", ["/bin/muster", own]) == "/bin/muster"
-    assert find({}, None, [own, sibling]) == own
+    assert find({"MUSTER": "/x/muster"}, "/bin/muster", ["/x/muster", OWN_MUSTER]) == "/x/muster"
+    assert find({}, "/bin/muster", ["/bin/muster", OWN_MUSTER]) == "/bin/muster"
+    assert find({}, None, [OWN_MUSTER, sibling]) == OWN_MUSTER
     assert find({}, None, [sibling]) == sibling
     with pytest.raises(SystemExit, match=re.escape("ci/start.sh")):
         find({})

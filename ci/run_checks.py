@@ -148,11 +148,37 @@ def web_ui(machine, home, muster):
     return machine.run([muster, "serve"], cwd=home, env={"MTD_PIPELINE_STATE_DIR": _runs(home)})
 
 
+def _own_bin(repo, name):
+    """A command of the Muster venv that ci/start.sh makes in *repo*."""
+    return os.path.join(repo, ".mtd", "muster_venv", "bin", name)
+
+
+def _muster_source(repo):
+    return os.path.join(os.path.dirname(repo), "multi_target_debugger")
+
+
+def muster_is_stale(machine, repo, muster):
+    """Whether the repo's own Muster can no longer start its web page: it is an
+    editable install, so its code moves on without the dependencies it adds."""
+    if muster != _own_bin(repo, "muster"):
+        return False
+    try:
+        machine.out([muster, "serve", "--help"], cwd=repo)
+    except subprocess.CalledProcessError:
+        return True
+    return False
+
+
+def update_muster(machine, repo):
+    _must(machine.run([_own_bin(repo, "pip"), "install", "--quiet", "-e", _muster_source(repo)], cwd=repo),
+          "update Muster: run ci/start.sh")
+
+
 def find_muster(machine, repo, environ, on_path):
     known = [
         environ.get("MUSTER") or on_path,
-        os.path.join(repo, ".mtd", "muster_venv", "bin", "muster"),
-        os.path.join(os.path.dirname(repo), "multi_target_debugger", ".venv", "bin", "muster"),
+        _own_bin(repo, "muster"),
+        os.path.join(_muster_source(repo), ".venv", "bin", "muster"),
     ]
     for path in filter(None, known):
         if machine.exists(path):
@@ -174,6 +200,10 @@ def main():
     run_id = datetime.datetime.now().strftime("%Y%m%d-%H%M%S-") + ("fast" if args.fast else "full")
     os.makedirs(home, exist_ok=True)
     if args.ui:
+        if muster_is_stale(machine, repo, muster):
+            machine.say("Muster here lacks packages its code now needs; installing them ...")
+            with take_lock(home):  # not under a run that is using this Muster
+                update_muster(machine, repo)
         return web_ui(machine, home, muster)
     if args.fast:
         return fast_run(machine, repo, home, muster, run_id, skip)
